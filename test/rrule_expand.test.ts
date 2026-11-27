@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
 import { expandEvent } from "../src/lib/rrule_expand.js";
 
 // All times in UTC for deterministic tests.
@@ -12,8 +13,10 @@ describe("expandEvent — non-recurring", () => {
       D("2026-06-02T00:00:00Z"),
     );
     expect(out).toHaveLength(1);
-    expect(out[0].isOccurrence).toBe(false);
-    expect(out[0].startsAt.toISOString()).toBe("2026-06-01T10:00:00.000Z");
+    const first = out[0];
+    assert.ok(first, "An overlapping master event must be returned");
+    expect(first.isOccurrence).toBe(false);
+    expect(first.startsAt.toISOString()).toBe("2026-06-01T10:00:00.000Z");
   });
 
   it("returns empty when the event is entirely outside the window", () => {
@@ -37,7 +40,9 @@ describe("expandEvent — non-recurring", () => {
       D("2026-06-02T00:00:00Z"),
     );
     expect(out).toHaveLength(1);
-    expect(out[0].isOccurrence).toBe(false);
+    const first = out[0];
+    assert.ok(first, "A malformed recurrence must retain the master event");
+    expect(first.isOccurrence).toBe(false);
   });
 });
 
@@ -55,10 +60,12 @@ describe("expandEvent — recurring", () => {
       D("2026-07-31T00:00:00Z"),
     );
     expect(out).toHaveLength(4);
-    expect(out[0].isOccurrence).toBe(false);
-    expect(out[1].isOccurrence).toBe(true);
+    const [first, second] = out;
+    assert.ok(first && second, "A weekly series must return its master and next occurrence");
+    expect(first.isOccurrence).toBe(false);
+    expect(second.isOccurrence).toBe(true);
     // Endings shift in lockstep with starts (duration preserved).
-    expect(out[1].endsAt.getTime() - out[1].startsAt.getTime()).toBe(60 * 60 * 1000);
+    expect(second.endsAt.getTime() - second.startsAt.getTime()).toBe(60 * 60 * 1000);
   });
 
   it("skips occurrences listed in exdates", () => {
@@ -109,7 +116,9 @@ describe("expandEvent — recurring", () => {
     // Five months later there should still be weekly occurrences.
     expect(out.length).toBeGreaterThanOrEqual(1);
     // First occurrence in the window has isOccurrence=true (master is in January).
-    expect(out[0].isOccurrence).toBe(true);
+    const first = out[0];
+    assert.ok(first, "The window must contain an occurrence of the earlier series");
+    expect(first.isOccurrence).toBe(true);
   });
 });
 

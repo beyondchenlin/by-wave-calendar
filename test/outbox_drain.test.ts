@@ -68,13 +68,14 @@ const reject400 = (message: string): Res =>
 const ok = (data: unknown = { id: "server-id" }): Res => ({ ok: true, status: 200, data });
 
 describe("isServerRejection — 哪些状态码是「再发一百次也是这个结果」", () => {
-  it("4xx 一律不重试", () => {
-    for (const s of [400, 401, 403, 404, 409, 413, 422]) {
+  it("业务规则明确拒绝的 4xx 不重试", () => {
+    for (const s of [400, 403, 404, 409, 413, 422]) {
       expect(core.isServerRejection(s), String(s)).toBe(true);
     }
   });
 
-  it("408 / 429 例外：它们的意思是「现在不行」，不是「这条不行」", () => {
+  it("401 / 408 / 429 例外：它们的意思是「现在不行」，不是「这条不行」", () => {
+    expect(core.isServerRejection(401)).toBe(false);
     expect(core.isServerRejection(408)).toBe(false);
     expect(core.isServerRejection(429)).toBe(false);
   });
@@ -227,5 +228,27 @@ describe("event-store.js 的出队循环确实走这套规则", () => {
     const fn = /async function rollbackLocal\([\s\S]*?\n  \}/.exec(STORE_SRC);
     expect(fn, "找不到 rollbackLocal").toBeTruthy();
     expect(fn![0]).toMatch(/delete .*\._dirty/);
+  });
+});
+
+describe("drainOutbox — 身份变化必须保全离线修改", () => {
+  it.each([
+    { ok: false, status: 401, data: { error: "unauthorized" } },
+    { ok: false, status: 409, data: { error: "account_mismatch" } },
+    { ok: false, status: 409, data: { error: { code: "account_mismatch" } } },
+    { ok: false, status: 403, data: { error: "csrf_invalid" } },
+  ])("身份响应 $status 暂停整队，既不回滚也不增加失败次数", async (response) => {
+    const h = harness(() => response);
+    const stats = await core.drainOutbox([item(1), item(2)], h.ctx);
+    expect(h.log).toEqual(["send:1"]);
+    expect(stats).toEqual({ sent: 0, rejected: 0, skipped: 0, blocked: true });
+  });
+
+  it("客户端在发送前发现账户改变也保留全部队列项", async () => {
+    const error = Object.assign(new Error("account_mismatch"), { code: "account_mismatch" });
+    const h = harness(() => error);
+    const stats = await core.drainOutbox([item(1), item(2)], h.ctx);
+    expect(h.log).toEqual(["send:1"]);
+    expect(stats.blocked).toBe(true);
   });
 });

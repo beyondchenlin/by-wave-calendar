@@ -37,7 +37,17 @@
   // 服务端明确拒绝：同样的 payload 再发一百次也是同一个结果，留在队列里只会挡后面的。
   // 408（请求超时）和 429（限流）例外 —— 它们的意思是「现在不行」，不是「这条不行」。
   function isServerRejection(status) {
-    return status >= 400 && status < 500 && status !== 408 && status !== 429;
+    return status >= 400 && status < 500 && status !== 401 && status !== 408 && status !== 429;
+  }
+
+  // 会话失效不是事件被业务规则拒绝：身份恢复前整队暂停，不能回滚或丢队列。
+  function isSessionFailure(res) {
+    if (!res) return false;
+    const error = res.data && res.data.error;
+    const code = typeof error === "string" ? error : error && error.code;
+    return res.status === 401 ||
+      (res.status === 409 && code === "account_mismatch") ||
+      (res.status === 403 && code === "csrf_invalid");
   }
 
   // 从服务端响应里抠出一句能直接给用户看的话。
@@ -76,7 +86,11 @@
         res = await ctx.send(item);
       } catch (e) {
         // 断网 / 超时 / 被 abort：这一条还有救，保序，等下一轮。
-        await ctx.fail(item, e);
+        if (!e || e.code !== "account_mismatch") await ctx.fail(item, e);
+        stats.blocked = true;
+        break;
+      }
+      if (isSessionFailure(res)) {
         stats.blocked = true;
         break;
       }
@@ -103,7 +117,7 @@
     return stats;
   }
 
-  globalThis.bwcOutboxCore = { isServerRejection, describeServerError, drainOutbox };
+  globalThis.bwcOutboxCore = { isServerRejection, isSessionFailure, describeServerError, drainOutbox };
 
   // ---- 本地镜像的纯逻辑（不碰 IndexedDB，测试直接打这里）----
   //
@@ -271,7 +285,36 @@
   const core = globalThis.bwcOutboxCore;
   const mirror = globalThis.bwcMirrorCore;
 
-  const DB_NAME = "bywave-events";
+  // 账户来自服务器页面，不能从旧缓存或第一个登录者猜归属。
+  // 旧 bywave-events 库没有账户字段，完整隔离保留，既不打开也不自动上传。
+  const accountId = window.__bwc && typeof window.__bwc.userId === "string"
+    ? window.__bwc.userId : "";
+  if (!accountId) return;
+  const DB_NAME = "bywave-events-account-" + encodeURIComponent(accountId);
+  let accountBlocked = false;
+
+  function isAccountCurrent() {
+    const guard = window.bwcAccount;
+    return !accountBlocked && (!guard || (guard.id === accountId && guard.isCurrent()));
+  }
+  function accountError() {
+    const error = new Error("account_mismatch");
+    error.code = "account_mismatch";
+    return error;
+  }
+  function blockAccount() {
+    if (accountBlocked) return;
+    accountBlocked = true;
+    emit("account-changed");
+    if (window.bwcAccount) window.bwcAccount.block();
+  }
+  function assertCurrentAccount() {
+    if (!isAccountCurrent()) {
+      blockAccount();
+      throw accountError();
+    }
+  }
+  window.addEventListener("bwc-account-changed", blockAccount);
   const DB_VERSION = 1;
   const STORE_EVENTS = "events";
   const STORE_OUTBOX = "outbox";
@@ -279,6 +322,7 @@
 
   let dbPromise = null;
   function openDB() {
+    assertCurrentAccount();
     if (dbPromise) return dbPromise;
     dbPromise = new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
@@ -304,6 +348,7 @@
 
   function tx(storeName, mode, fn) {
     return openDB().then((db) => new Promise((resolve, reject) => {
+      assertCurrentAccount();
       const t = db.transaction(storeName, mode);
       const s = t.objectStore(storeName);
       let result;
@@ -311,6 +356,23 @@
       t.oncomplete = () => resolve(result);
       t.onerror = () => reject(t.error);
       t.onabort = () => reject(t.error);
+    }));
+  }
+
+  // 跨对象仓库的写入同步入队：页面关闭、切号或任何请求失败都只能整笔提交/回滚。
+  // fn 不得返回 Promise；所有请求必须在同一个活跃事务内注册。
+  function atomicWrite(storeNames, fn) {
+    return openDB().then((db) => new Promise((resolve, reject) => {
+      assertCurrentAccount();
+      const transaction = db.transaction(storeNames, "readwrite");
+      transaction.oncomplete = () => resolve();
+      transaction.onerror = () => reject(transaction.error || new Error("storage_failed"));
+      transaction.onabort = () => reject(transaction.error || new Error("storage_aborted"));
+      try { fn(transaction); }
+      catch (error) {
+        try { transaction.abort(); } catch (_e) {}
+        reject(error);
+      }
     }));
   }
 
@@ -338,6 +400,7 @@
   // CSRF token header injection on writes, automatic JSON parsing,
   // and treats network errors as "offline" so we can flip the flag.
   async function http(method, url, body, extraHeaders) {
+    assertCurrentAccount();
     const csrf = (document.querySelector('meta[name="csrf-token"]') || {}).content || "";
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 6000);
@@ -345,7 +408,8 @@
       const resp = await fetch(url, {
         method,
         credentials: "same-origin",
-        headers: { ...(body ? { "Content-Type": "application/json" } : {}), "X-CSRF-Token": csrf, ...extraHeaders },
+        cache: "no-store",
+        headers: { ...(body ? { "Content-Type": "application/json" } : {}), "X-CSRF-Token": csrf, ...extraHeaders, "X-BWC-Account": accountId },
         body: body ? JSON.stringify(body) : undefined,
         signal: ctrl.signal,
       });
@@ -353,10 +417,16 @@
       const text = await resp.text();
       let data = null;
       if (text) { try { data = JSON.parse(text); } catch { data = text; } }
-      return { ok: resp.ok, status: resp.status, data, etag: resp.headers.get("ETag") };
+      const result = { ok: resp.ok, status: resp.status, data, etag: resp.headers.get("ETag") };
+      if (core.isSessionFailure(result)) {
+        blockAccount();
+        throw accountError();
+      }
+      assertCurrentAccount();
+      return result;
     } catch (e) {
       // Network error / timeout / aborted — treat as offline.
-      setReachable(false);
+      if (!e || e.code !== "account_mismatch") setReachable(false);
       throw e;
     } finally {
       clearTimeout(timer);
@@ -372,12 +442,14 @@
   // background. Added v1.3.9 to make prev/next/today navigation
   // feel instant instead of waiting on the network round-trip.
   async function getCached({ from, to, calendarIds }) {
+    assertCurrentAccount();
     const fromMs = +new Date(from);
     const toMs = +new Date(to);
     const local = await readLocalRange(fromMs, toMs);
     const filtered = calendarIds
       ? local.filter((e) => calendarIds.split(",").includes(e.calendarId))
       : local;
+    assertCurrentAccount();
     return { events: filtered, calendars: null, offline: !serverReachable };
   }
 
@@ -419,6 +491,7 @@
   }
 
   async function getAll({ from, to, calendarIds }) {
+    assertCurrentAccount();
     const fromMs = +new Date(from);
     const toMs = +new Date(to);
     let serverCalendars = null;
@@ -433,6 +506,7 @@
       ? local.filter((e) => calendarIds.split(",").includes(e.calendarId))
       : local;
 
+    assertCurrentAccount();
     return {
       events: filtered,
       calendars: serverCalendars,
@@ -576,8 +650,6 @@
     const tempId = isCreate ? "local-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) : event.id;
     const localCopy = { ...event, id: tempId, calendarId: calendarId || event.calendarId, _dirty: true };
 
-    await tx(STORE_EVENTS, "readwrite", (s) => s.put(localCopy));
-    invalidateFetch();
     const payload = { ...event, calendarId: calendarId || event.calendarId };
     // Idempotency key for creates. The outbox replays at-least-once: if a
     // create POST commits on the server but its response is lost, the item
@@ -587,44 +659,45 @@
     // server collapses retries onto the first row. Updates are keyed by event
     // id; 「所有事件」的平移不是幂等的，靠 payload 里的 seriesBase 防重发。
     if (isCreate) payload.clientUid = tempId;
-    await enqueue({
-      op: isCreate ? "create" : "update",
-      eventId: tempId,
-      payload,
+    await atomicWrite([STORE_EVENTS, STORE_OUTBOX], (transaction) => {
+      transaction.objectStore(STORE_EVENTS).put(localCopy);
+      enqueueInTransaction(transaction, {
+        op: isCreate ? "create" : "update", eventId: tempId, payload,
+      });
     });
+    invalidateFetch();
+    emit("outbox-changed", { count: await pendingCount() });
     emit("event-changed", { id: tempId, kind: isCreate ? "created" : "updated" });
     syncOutbox();  // best-effort immediate
     return localCopy;
   }
 
   async function remove(eventId) {
-    // Optimistic: tombstone the local copy, queue delete.
-    await tx(STORE_EVENTS, "readwrite", (s) => new Promise((resolve) => {
-      const r = s.get(eventId);
+    // 墓碑和删除队列是一笔事务，不能留下没有待发送操作的脏镜像。
+    await atomicWrite([STORE_EVENTS, STORE_OUTBOX], (transaction) => {
+      const events = transaction.objectStore(STORE_EVENTS);
+      const r = events.get(eventId);
       r.onsuccess = () => {
-        // 重复事件在镜像里只有「id@开始时刻」那些行，id 这个键上没有行，墓碑也要立起来。
-        s.put({ ...(r.result || { id: eventId }), _tombstone: true, _dirty: true });
-        resolve();
+        events.put({ ...(r.result || { id: eventId }), _tombstone: true, _dirty: true });
       };
-    }));
+      enqueueInTransaction(transaction, { op: "delete", eventId, payload: null });
+    });
     invalidateFetch();
-    await enqueue({ op: "delete", eventId, payload: null });
+    emit("outbox-changed", { count: await pendingCount() });
     emit("event-changed", { id: eventId, kind: "deleted" });
     syncOutbox();
   }
 
   // ---- outbox ----
 
-  async function enqueue(item) {
-    await tx(STORE_OUTBOX, "readwrite", (s) => s.add({
-      ...item,
-      attempts: 0,
-      createdAt: Date.now(),
-    }));
-    emit("outbox-changed", { count: await pendingCount() });
+  function enqueueInTransaction(transaction, item) {
+    transaction.objectStore(STORE_OUTBOX).add({
+      ...item, attempts: 0, createdAt: Date.now(),
+    });
   }
 
   async function pendingCount() {
+    if (!isAccountCurrent()) return 0;
     return tx(STORE_OUTBOX, "readonly", (s) => new Promise((resolve) => {
       const r = s.count();
       r.onsuccess = () => resolve(r.result);
@@ -635,6 +708,7 @@
   // table of stuck operations. Each item carries .attempts and
   // .lastError so the UI can explain why it's stuck.
   async function listOutbox() {
+    if (!isAccountCurrent()) return [];
     return tx(STORE_OUTBOX, "readonly", (s) => new Promise((resolve) => {
       const r = s.getAll();
       r.onsuccess = () => resolve(r.result || []);
@@ -674,45 +748,53 @@
   //               _dirty 是不覆盖的，不清掉的话页面会一直显示那份没存上的改动
   //   - "delete": 去掉 tombstone（本地撤销删除；服务端那份还在，无害）
   // 用户手动丢弃（discardItem）和服务端拒绝（syncOutbox 的 reject 路径）共用这一份。
-  async function rollbackLocal(item) {
-    invalidateFetch();
-    if (item.op === "create" && String(item.eventId).startsWith("local-")) {
-      await tx(STORE_EVENTS, "readwrite", (s) => s.delete(item.eventId));
-      return;
-    }
-    await tx(STORE_EVENTS, "readwrite", (s) => new Promise((resolve) => {
-      const r = s.get(item.eventId);
-      r.onsuccess = () => {
-        if (r.result) {
-          if (item.op === "delete") delete r.result._tombstone;
-          delete r.result._dirty;
-          // 重复事件的乐观副本 / 墓碑占的是 id 这个键，留着会和那些「id@开始时刻」的行一起显示。
-          // 删掉，旧的每一次会重新显示出来。
-          if (r.result.startsAt && !r.result.rrule) s.put(r.result);
-          else s.delete(item.eventId);
+  async function rollbackLocal(item, outboxId) {
+    let rolledBack = item;
+    const stores = outboxId === undefined ? [STORE_EVENTS] : [STORE_EVENTS, STORE_OUTBOX];
+    await atomicWrite(stores, (transaction) => {
+      const s = transaction.objectStore(STORE_EVENTS);
+      function rollback(target) {
+        if (target.op === "create" && String(target.eventId).startsWith("local-")) {
+          s.delete(target.eventId);
+          return;
         }
-        resolve();
-      };
-    }));
+        const r = s.get(target.eventId);
+        r.onsuccess = () => {
+          if (!r.result) return;
+          if (target.op === "delete") delete r.result._tombstone;
+          delete r.result._dirty;
+          // 系列的乐观副本撤销后，旧的每一次重新显示。
+          if (r.result.startsAt && !r.result.rrule) s.put(r.result);
+          else s.delete(target.eventId);
+        };
+      }
+      if (outboxId === undefined) rollback(item);
+      else {
+        const outbox = transaction.objectStore(STORE_OUTBOX);
+        const request = outbox.get(outboxId);
+        request.onsuccess = () => {
+          rolledBack = request.result || null;
+          if (!rolledBack) return;
+          outbox.delete(outboxId);
+          rollback(rolledBack);
+        };
+      }
+    });
+    if (rolledBack) invalidateFetch();
+    return rolledBack;
   }
 
-  // Discard a stuck outbox item. Also rolls back the local mirror so
-  // the user doesn't keep seeing the ghost optimistic edit.
+  // 手动丢弃同时撤销乐观镜像；任一写入失败都保留整笔原记录。
   async function discardItem(outboxId) {
-    const item = await tx(STORE_OUTBOX, "readonly", (s) => new Promise((resolve) => {
-      const r = s.get(outboxId);
-      r.onsuccess = () => resolve(r.result);
-    }));
+    const item = await rollbackLocal(null, outboxId);
     if (!item) return;
-    await tx(STORE_OUTBOX, "readwrite", (s) => s.delete(outboxId));
-    await rollbackLocal(item);
     emit("event-changed", { id: item.eventId, kind: "discarded" });
     emit("outbox-changed", { count: await pendingCount() });
   }
 
   let syncing = false;
   async function syncOutbox() {
-    if (syncing || !navigator.onLine) return;
+    if (syncing || !navigator.onLine || !isAccountCurrent()) return;
     syncing = true;
     try {
       const items = await listOutbox();
@@ -724,15 +806,26 @@
         reject: rejectOne,
       });
       if (stats.sent > 0) emit("outbox-synced", { sent: stats.sent });
+    } catch (error) {
+      // 背景同步不产生未处理拒绝；身份变化保留队列，其他存储失败供界面诊断。
+      if (error && error.code === "account_mismatch") blockAccount();
+      else emit("sync-error", { reason: error && error.message });
     } finally {
       syncing = false;
-      emit("outbox-changed", { count: await pendingCount() });
+      if (isAccountCurrent()) {
+        try { emit("outbox-changed", { count: await pendingCount() }); }
+        catch (error) {
+          if (error && error.code === "account_mismatch") blockAccount();
+          else emit("sync-error", { reason: error && error.message });
+        }
+      }
     }
   }
 
   // 把一条队列项发出去。只负责发，不判断成败：返回 { ok, status, data }，
   // 网络层面的失败照旧 throw（http() 已经把超时/断网折进去了），由 drainOutbox 定夺。
   async function sendOne(item) {
+    assertCurrentAccount();
     if (item.op === "create") {
       return http("POST", "/api/events", item.payload);
     }
@@ -778,6 +871,7 @@
   // 可重试的失败：记一次，攒够 5 次就放弃并在冲突面板里请用户处理。
   // 放弃的条目从此不再挡后面的（见 drainOutbox 里的 giveUp 分支）。
   async function bumpAttempts(item, err) {
+    if (err && err.code === "account_mismatch") return;
     await tx(STORE_OUTBOX, "readwrite", (s) => new Promise((resolve) => {
       const r = s.get(item.id);
       r.onsuccess = () => {

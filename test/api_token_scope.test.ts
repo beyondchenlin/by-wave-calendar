@@ -10,6 +10,7 @@
 // 这条测试守住两件事：常量表没被改坏，以及那道判断没被挪回钩子里。
 
 import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -44,7 +45,9 @@ describe("只读 token 的写拦截", () => {
   it("只读允许的方法里不含任何写动词", () => {
     const m = SESSION.match(/READ_ONLY_METHODS\s*=\s*new Set\(\[([^\]]*)\]\)/);
     expect(m, "找不到 READ_ONLY_METHODS").not.toBeNull();
-    const methods = m![1].split(",").map((x) => x.replace(/["'\s]/g, "")).filter(Boolean);
+    const captured = m?.[1];
+    assert.ok(typeof captured === "string", "READ_ONLY_METHODS capture must exist");
+    const methods = captured.split(",").map((x) => x.replace(/["'\s]/g, "")).filter(Boolean);
     expect(methods).toContain("GET");
     for (const writeVerb of ["POST", "PUT", "PATCH", "DELETE", "MKCALENDAR", "PROPPATCH"]) {
       expect(methods, `${writeVerb} 是写动词，不能出现在只读白名单里`).not.toContain(writeVerb);

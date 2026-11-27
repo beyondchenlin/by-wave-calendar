@@ -48,7 +48,9 @@
     input.value = "";
     selectedIdx = 0;
     render([], "");
-    setTimeout(() => input.focus(), 0);
+    const label = input.getAttribute("aria-label") || input.getAttribute("placeholder");
+    if (label) modal.setAttribute("aria-label", label);
+    window.bwc.dialogs.activate(modal, { onEscape: close, initialFocus: input });
   }
   function close() {
     if (!isOpen() || leaving) return;
@@ -56,7 +58,11 @@
     modal.classList.remove("is-open"); // play the leave transition
     setTimeout(() => {
       // A re-open during the leave re-adds is-open — don't hide then.
-      if (!modal.classList.contains("is-open")) modal.classList.add("hidden");
+      if (!modal.classList.contains("is-open")) {
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+        window.bwc.dialogs.release(modal);
+      }
       leaving = false;
     }, PALETTE_LEAVE_MS);
   }
@@ -158,6 +164,8 @@
   // Global keyboard listener — Cmd/Ctrl+K to open. Use capture so we beat
   // any inline form's keydown handlers.
   document.addEventListener("keydown", (e) => {
+    // A confirmation/chooser above the palette owns these keys.
+    if (e.defaultPrevented || (isOpen() && window.bwc.dialogs.top() !== modal)) return;
     const inTextField = e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable);
     // Open shortcuts
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -170,9 +178,9 @@
       open();
       return;
     }
-    // While open: Esc closes, arrows navigate, Enter selects.
+    // While open: the shared focus owner handles Escape and Tab.
     if (!isOpen()) return;
-    if (e.key === "Escape") { e.preventDefault(); close(); return; }
+    if (e.key === "Escape") return;
     if (e.key === "ArrowDown") {
       e.preventDefault();
       selectedIdx = Math.min(selectedIdx + 1, Math.max(0, currentResults.length - 1));

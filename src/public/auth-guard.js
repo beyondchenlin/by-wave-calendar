@@ -1,101 +1,161 @@
-// auth-guard.js — when the web session/credential expires, send the user
-// back to /login instead of letting API calls silently fail in place.
-//
-// Server-rendered page navigations already bounce to /login (loadAuthedUser
-// → bounceToLogin). The gap this closes is the SPA side: the calendar app
-// and friends call the API via fetch(); on an expired session those return
-// 401 and the UI previously just toasted "失败" and left you stuck on a dead
-// page. Now:
-//
-//   1. Reactive — ANY same-origin /api/* response with 401 → redirect to
-//      /login. This fires on the next button/action you take, and on the
-//      calendar's 30s background poll (so an expired session self-bounces
-//      within ~30s even if you touch nothing).
-//   2. Proactive — when the tab regains focus/visibility, ping the cheap
-//      authed endpoint /api/v1/auth/me; its 401 (if any) flows through the
-//      same wrapper → redirect. So returning to a long-idle tab bounces you
-//      to login right away.
-//
-// Excluded: auth ACTION endpoints (/auth/login, /auth/register,
-// /auth/login-mfa-verify, …) — a 401 there is a wrong password / failed
-// MFA, NOT an expired session, so we must not redirect. /auth/me is the one
-// /auth/* path we DO act on (it's our liveness probe).
-//
-// Loaded first among layout.ejs's deferred scripts so window.fetch is
-// wrapped before calendar-app.js (and everything else) makes a request.
+// Session guard shared by all server-rendered pages. The server-provided
+// account identity binds protected API requests and isolates older open tabs.
+// Local storage is only a cross-tab notification; server authentication and
+// X-BWC-Account validation remain the authority. No offline queue is deleted.
 (function () {
   "use strict";
+  var accountMeta = document.querySelector('meta[name="bwc-account"]');
+  var accountId = accountMeta ? accountMeta.content : "";
+  var accountKey = "bwc.activeAccount";
+  var guardedPage = /^\/(app|admin)(\/|$)/.test(window.location.pathname);
+  var blocked = false;
+  var storageWritable = Boolean(accountMeta);
+  var backgrounded = document.visibilityState === "hidden";
 
-  // Only arm on the authenticated areas (/app, /admin). On /login, the
-  // public booking pages (/book), SSO/OAuth screens, etc. a 401 is expected
-  // and redirecting to /login would be wrong (or loop). Keeps the guard
-  // inert everywhere a logged-out visitor is legitimately allowed.
-  if (!/^\/(app|admin)(\/|$)/.test(window.location.pathname)) return;
+  // Public/login pages publish the signed-in identity too (empty after logout),
+  // so an older calendar is notified even when the new page has no API calls.
+  if (accountMeta) {
+    try { window.localStorage.setItem(accountKey, accountId); }
+    catch (_e) { storageWritable = false; }
+  }
 
-  var redirecting = false;
+  function isCurrent() {
+    if (blocked) return false;
+    if (!accountId || !accountMeta || !storageWritable) return true;
+    try { return window.localStorage.getItem(accountKey) === accountId; }
+    catch (_e) { storageWritable = false; return true; }
+  }
 
+  function accountChangedError() {
+    var error = new Error("account_changed");
+    error.code = "account_mismatch";
+    return error;
+  }
+  function freezePage() {
+    if (blocked) return false;
+    blocked = true;
+    // Stop storage/queue users synchronously before redirecting or handling
+    // another browser event. Keep their pending edits available to their owner.
+    window.dispatchEvent(new Event("bwc-account-changed"));
+    document.documentElement.style.visibility = "hidden";
+    return true;
+  }
   function toLogin() {
-    if (redirecting) return;            // one bounce per page; navigation unloads us
-    redirecting = true;
-    // replace() so the dead page doesn't linger in history (Back would
-    // otherwise land the user right back on the expired view).
+    if (!freezePage()) return;
     try { window.location.replace("/login"); }
-    catch (e) { window.location.href = "/login"; }
+    catch (_e) { window.location.href = "/login"; }
   }
 
-  function shouldGuard(rawUrl) {
+  window.bwcAccount = Object.freeze({ id: accountId, isCurrent: isCurrent, block: toLogin });
+  if (!guardedPage) return;
+
+  function rawUrl(input) {
+    return typeof input === "string" ? input : (input && (input.url || input.href)) || "";
+  }
+
+  function shouldGuard(input) {
     try {
-      var u = new URL(rawUrl, window.location.origin);
-      if (u.origin !== window.location.origin) return false;   // third-party
-      if (!/^\/api(\/|$)/.test(u.pathname)) return false;      // only our API surface
-      // Auth-action endpoints: 401 = bad credentials, not expired session.
-      // /auth/me is the exception — it's our session-liveness probe.
-      if (/^\/api\/(v1\/)?auth\//.test(u.pathname) && !/\/auth\/me$/.test(u.pathname)) {
-        return false;
-      }
+      var u = new URL(rawUrl(input), window.location.origin);
+      if (u.origin !== window.location.origin || !/^\/api(\/|$)/.test(u.pathname)) return false;
+      // A rejected login/MFA action is not session expiry. The identity probe
+      // remains protected; its response must agree with the rendered account.
+      if (/^\/api\/(v1\/)?auth\//.test(u.pathname) && !/\/auth\/me$/.test(u.pathname)) return false;
       return true;
-    } catch (e) { return false; }
+    } catch (_e) { return false; }
   }
 
-  // 1 — wrap fetch (covers calendar-app.js, event-store.js outbox, etc).
+  function accountError(status, payload) {
+    var error = payload && payload.error;
+    var code = typeof error === "string" ? error : error && error.code;
+    return (status === 409 && code === "account_mismatch") ||
+      (status === 403 && code === "csrf_invalid");
+  }
+
   if (window.fetch) {
-    var orig = window.fetch.bind(window);
+    var originalFetch = window.fetch.bind(window);
     window.fetch = function (input, init) {
-      return orig(input, init).then(function (resp) {
-        try {
-          if (resp && resp.status === 401) {
-            var url = (typeof input === "string") ? input : (input && input.url) || "";
-            if (shouldGuard(url)) toLogin();
-          }
-        } catch (e) { /* never let the guard break the response */ }
-        return resp;
+      var protectedRequest = shouldGuard(input);
+      var options = init;
+      if (protectedRequest && accountId) {
+        if (!isCurrent()) {
+          toLogin();
+          return Promise.reject(accountChangedError());
+        }
+        // Preserve Request headers and the caller's explicit init overrides.
+        // An event-store request already bound to its account keeps that value.
+        var headers = new Headers(input && input.headers ? input.headers : undefined);
+        new Headers(init && init.headers).forEach(function (value, name) { headers.set(name, value); });
+        if (!headers.has("X-BWC-Account")) headers.set("X-BWC-Account", accountId);
+        options = Object.assign({}, init || {}, { headers: headers });
+      }
+      return originalFetch(input, options).then(async function (response) {
+        if (!protectedRequest || !response) return response;
+        // A response started under the old session must not reach cache/UI
+        // consumers after another tab has changed the active account.
+        if (accountId && !isCurrent()) { toLogin(); throw accountChangedError(); }
+        if (response.status === 401) toLogin();
+        else if (response.status === 409 || response.status === 403) {
+          try { if (accountError(response.status, await response.clone().json())) toLogin(); }
+          catch (_e) { /* leave unrelated/malformed errors to their caller */ }
+        }
+        return response;
       });
     };
   }
 
-  // htmx requests use XMLHttpRequest, not fetch — catch their 401 separately.
-  document.addEventListener("htmx:responseError", function (e) {
-    try {
-      var xhr = e && e.detail && e.detail.xhr;
-      if (xhr && xhr.status === 401) {
-        var path = (e.detail.pathInfo && e.detail.pathInfo.requestPath) || "";
-        if (!path || shouldGuard(path)) toLogin();
-      }
-    } catch (e2) {}
+  // htmx uses XMLHttpRequest rather than fetch. Bind its API calls too.
+  document.addEventListener("htmx:configRequest", function (event) {
+    var detail = event.detail;
+    if (!detail || !accountId || !shouldGuard(detail.path)) return;
+    if (!isCurrent()) { event.preventDefault(); toLogin(); return; }
+    detail.headers = detail.headers || {};
+    if (!Object.keys(detail.headers).some(function (key) { return key.toLowerCase() === "x-bwc-account"; })) {
+      detail.headers["X-BWC-Account"] = accountId;
+    }
+  });
+  document.addEventListener("htmx:responseError", function (event) {
+    var detail = event.detail;
+    var xhr = detail && detail.xhr;
+    if (!xhr) return;
+    var path = (detail.pathInfo && detail.pathInfo.requestPath) || "";
+    if (path && !shouldGuard(path)) return;
+    if (xhr.status === 401) toLogin();
+    else {
+      try { if (accountError(xhr.status, JSON.parse(xhr.responseText))) toLogin(); } catch (_e) {}
+    }
   });
 
-  // 2 — re-check auth when the tab comes back to the foreground (debounced).
+  window.addEventListener("storage", function (event) {
+    if (event.key !== accountKey && event.key !== null) return;
+    if (!isCurrent()) toLogin();
+  });
+
   var lastPing = 0;
-  function recheck() {
+  function recheck(force) {
+    if (!isCurrent()) { toLogin(); return; }
+    // Without a writable account marker, no cross-tab logout/switch signal
+    // can be trusted. Resume by fetching a fresh protected document before
+    // allowing local reads; its offline fallback never includes account data.
+    if (accountId && !storageWritable && (backgrounded || force)) {
+      if (freezePage()) window.location.reload();
+      return;
+    }
+    backgrounded = false;
     var now = Date.now();
-    if (redirecting || now - lastPing < 10000) return;
+    if (blocked || (!force && now - lastPing < 10000)) return;
     lastPing = now;
-    // A 401 here flows through the fetch wrapper above and triggers toLogin().
-    try { window.fetch("/api/v1/auth/me", { credentials: "same-origin" }).catch(function () {}); }
-    catch (e) {}
+    try {
+      window.fetch("/api/v1/auth/me", { credentials: "same-origin", cache: "no-store" }).catch(function () {});
+    } catch (_e) {}
   }
-  window.addEventListener("focus", recheck);
+  window.addEventListener("blur", function () { backgrounded = true; });
+  window.addEventListener("focus", function () { recheck(false); });
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible") recheck();
+    if (document.visibilityState === "visible") recheck(false);
+    else backgrounded = true;
+  });
+  // Restoring a frozen history entry must not republish its stale account.
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) recheck(true);
   });
 })();

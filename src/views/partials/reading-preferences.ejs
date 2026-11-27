@@ -1,0 +1,28 @@
+<% const controlId = typeof readingId !== 'undefined' ? readingId : 'reading'; %>
+<section class="ty-reading ty-card" data-reading-controls aria-labelledby="<%= controlId %>-title">
+  <div class="ty-reading-heading">
+    <div>
+      <h2 id="<%= controlId %>-title"><%= t('reading.title') %></h2>
+      <p class="ty-muted"><%= t('reading.description') %></p>
+    </div>
+    <output class="ty-reading-value" data-reading-value for="<%= controlId %>-range" aria-live="polite">100%</output>
+  </div>
+  <div class="ty-reading-presets" role="group" aria-label="<%= t('reading.presetsLabel') %>">
+    <button type="button" class="ty-button" data-reading-preset="100" aria-pressed="true"><%= t('reading.standard') %></button>
+    <button type="button" class="ty-button" data-reading-preset="115" aria-pressed="false"><%= t('reading.large') %></button>
+    <button type="button" class="ty-button" data-reading-preset="130" aria-pressed="false"><%= t('reading.extraLarge') %></button>
+  </div>
+  <label class="ty-reading-label" for="<%= controlId %>-range"><%= t('reading.customLabel') %></label>
+  <div class="ty-reading-adjust">
+    <button type="button" class="ty-button ty-reading-step" data-reading-step="-1" aria-label="<%= t('reading.decrease') %>" disabled><span aria-hidden="true">−</span></button>
+    <input id="<%= controlId %>-range" class="ty-reading-range" data-reading-range type="range" min="100" max="140" step="1" value="100" aria-describedby="<%= controlId %>-hint" />
+    <button type="button" class="ty-button ty-reading-step" data-reading-step="1" aria-label="<%= t('reading.increase') %>"><span aria-hidden="true">＋</span></button>
+  </div>
+  <p id="<%= controlId %>-hint" class="ty-muted ty-reading-hint"><%= t('reading.rangeHint') %></p>
+  <div class="ty-reading-preview">
+    <span class="ty-reading-preview-label"><%= t('reading.previewLabel') %></span>
+    <p><%= t('reading.previewText') %></p>
+  </div>
+  <p class="ty-reading-warning" data-reading-storage-warning role="status" hidden><%= t('reading.storageUnavailable') %></p>
+  <button type="button" class="ty-button ty-reading-reset" data-reading-reset><%= t('reading.reset') %></button>
+</section>

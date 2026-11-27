@@ -626,23 +626,25 @@ body.min-h-screen {
 
    Desktop modals are centered → scale/lift "pop"; mobile modals are bottom
    sheets (items-end) → slide up from below the fold. */
-[id^="modal-"] {
+/* Only backdrop containers animate. Headings such as #modal-event-title
+   share the id prefix and must remain visible without their own is-open. */
+[id^="modal-"].fixed {
   opacity: 0;
   transition: opacity var(--bwc-dur-2) ease-out;
 }
-[id^="modal-"].is-open { opacity: 1; }
+[id^="modal-"].fixed.is-open { opacity: 1; }
 
-[id^="modal-"] > * {
+[id^="modal-"].fixed > * {
   opacity: 0;
   transform: translateY(18px) scale(0.97);
   transform-origin: center;
   /* gentle overshoot on the way in → a lively, spring-ish "pop" */
   transition: transform var(--bwc-dur-3) var(--bwc-ease-spring), opacity var(--bwc-dur-2) ease-out;
 }
-[id^="modal-"].is-open > * { opacity: 1; transform: none; }
+[id^="modal-"].fixed.is-open > * { opacity: 1; transform: none; }
 
 @media (max-width: 639px) {
-  [id^="modal-"] > * {
+  [id^="modal-"].fixed > * {
     transform: translateY(100%);
     /* clean ease-out for the sheet — no overshoot past the top edge */
     transition: transform var(--bwc-dur-3) var(--bwc-ease-out), opacity var(--bwc-dur-2) ease-out;

@@ -606,7 +606,7 @@
 
   const FORM = globalThis.bwcEventForm;
   const ctx = window.__bwc || { calendars: [], publicBaseUrl: "", csrfToken: "" };
-  const headers = () => ({ "Content-Type": "application/json", "X-CSRF-Token": ctx.csrfToken });
+  const headers = () => ({ "Content-Type": "application/json", "X-CSRF-Token": ctx.csrfToken, "X-BWC-Account": ctx.userId || "" });
   const fetchOpts = (extra = {}) => Object.assign({ credentials: "same-origin", headers: headers() }, extra);
 
   const $ = (sel) => document.querySelector(sel);
@@ -637,25 +637,38 @@
   // `.is-open` class; so EVERY show path must call openModal(). Accepts an id
   // string ("#modal-x") or the element itself.
   const MODAL_LEAVE_MS = 340; // ≥ the longest CSS leave transition
-  function openModal(id) {
+  const modalCloseTimers = new Map();
+  function openModal(id, options) {
     const el = typeof id === "string" ? $(id) : id;
     if (!el) return;
+    if (modalCloseTimers.has(el)) {
+      clearTimeout(modalCloseTimers.get(el));
+      modalCloseTimers.delete(el);
+    }
     el.classList.remove("hidden");
     el.classList.add("flex");
     void el.offsetWidth;          // reflow so the enter transition starts closed
     el.classList.add("is-open");
+    // app.js owns one focus stack, including confirmations above this modal.
+    // Focus the container so opening a phone sheet does not summon a keyboard.
+    window.bwc.dialogs.activate(el, {
+      onEscape: options && options.onEscape ? options.onEscape : () => closeModal(el),
+    });
   }
   function closeModal(id) {
     const el = typeof id === "string" ? $(id) : id;
-    if (!el || el.classList.contains("hidden")) return;
+    if (!el || el.classList.contains("hidden") || modalCloseTimers.has(el)) return;
     el.classList.remove("is-open");  // play the leave transition
-    setTimeout(() => {
-      // A re-open during the leave animation re-adds is-open — don't hide then.
+    modalCloseTimers.set(el, setTimeout(() => {
+      modalCloseTimers.delete(el);
+      // A re-open during the leave animation keeps the original return target.
       if (!el.classList.contains("is-open")) {
         el.classList.add("hidden");
         el.classList.remove("flex");
+        el.setAttribute("aria-hidden", "true");
+        window.bwc.dialogs.release(el);
       }
-    }, MODAL_LEAVE_MS);
+    }, MODAL_LEAVE_MS));
   }
 
   // ---------- helpers used by event modal + drag/drop ----------
@@ -959,6 +972,10 @@
       },
     },
     template: {
+      alldayTitle() { return escapeHtml(T("app.event.allDay")); },
+      timegridDisplayPrimaryTime(model) {
+        return String(model.time.getHours()).padStart(2, "0") + ":" + String(model.time.getMinutes()).padStart(2, "0");
+      },
       monthDayName(model) { return `<span class="text-xs text-slate-500">${model.label}</span>`; },
       // Week header. Toast UI's default puts the weekday name and the date
       // number side by side, which needs more width than a column has on a
@@ -987,9 +1004,19 @@
   let currentView = savedView || (isMobileViewport ? "day" : "week");
   // 恢复上次停留的日期(12 小时内)。要在第一次 refresh() 之前设好,
   // 否则会先闪一下今天再跳过去。
+  const entryParams = new URLSearchParams(window.location.search);
+  const entryDate = window.BWC_TANGYOU_DATES?.parseDateKey(entryParams.get("date"));
+  const entryNew = entryParams.get("new") === "1";
+  const entryHasEvent = Boolean(entryParams.get("event") && entryParams.get("cal"));
   {
-    const savedAnchor = readSavedAnchor();
+    const savedAnchor = entryDate || readSavedAnchor();
     if (savedAnchor) { try { cal.setDate(savedAnchor); } catch (_e) {} }
+    // Consume only the mobile entry parameters. Existing event/locale links stay intact.
+    if (entryParams.has("date") || entryParams.has("new")) {
+      entryParams.delete("date"); entryParams.delete("new");
+      const rest = entryParams.toString();
+      try { window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash); } catch (_e) {}
+    }
   }
 
   // Scroll the time grid so "now" is roughly in the middle on first load
@@ -1408,17 +1435,13 @@
   // ← / → = prev/next, N = new event. Skipped when the user is typing in
   // an input / textarea / contenteditable.
   document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    // The shared dialog owner handles Escape and Tab. Do not fire calendar
+    // shortcuts through a confirmation or a nested chooser above the form.
+    if (window.bwc.dialogs.top()) return;
     const tag = (e.target instanceof HTMLElement) ? e.target.tagName : "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" ||
         (e.target instanceof HTMLElement && e.target.isContentEditable)) return;
-    // Don't fire when a modal is open — let Escape close it instead.
-    const openModalEl = document.querySelector("[id^='modal-']:not(.hidden)");
-    if (openModalEl && e.key === "Escape") {
-      closeModal(openModalEl);
-      return;
-    }
-    if (openModalEl) return;
     if (e.key === "?") {
       shortcutsPanel?.classList.toggle("hidden");
       return;
@@ -2151,7 +2174,14 @@
           '<button type="button" data-scope="" class="rounded-md px-3 py-1.5 text-sm text-slate-600 hover:bg-slate-100">' + T("app.js.common.cancel") + '</button>' +
         '</div>';
       overlay.appendChild(card);
-      const cleanup = (s) => { try { overlay.remove(); } catch (_e) {} resolve(s || null); };
+      let closed = false;
+      const cleanup = (s) => {
+        if (closed) return;
+        closed = true;
+        overlay.remove();
+        window.bwc.dialogs.release(card);
+        resolve(s || null);
+      };
       overlay.addEventListener("click", (e) => {
         if (e.target === overlay) { cleanup(null); return; }
         const btn = e.target.closest("button[data-scope]");
@@ -2159,6 +2189,7 @@
         cleanup(btn.dataset.scope);
       });
       document.body.appendChild(overlay);
+      window.bwc.dialogs.activate(card, { layer: overlay, onEscape: () => cleanup(null) });
     });
   }
 
@@ -2704,11 +2735,17 @@
   // Default start = next half hour, matching the three apps (and the web
   // quick-add): a raw `new Date()` would prefill e.g. 21:47–22:47, a slot
   // nobody means. End keeps the 1h default duration from the rounded start.
-  const openNewEvent = () => {
+  const openNewEvent = (dateOverride) => {
     const start = new Date();
-    start.setSeconds(0, 0);
-    if (start.getMinutes() < 30) start.setMinutes(30);
-    else { start.setMinutes(0); start.setHours(start.getHours() + 1); }
+    const explicitDate = dateOverride instanceof Date && Number.isFinite(dateOverride.getTime()) ? dateOverride : null;
+    if (explicitDate && window.BWC_TANGYOU_DATES.dateKey(explicitDate) !== window.BWC_TANGYOU_DATES.dateKey(start)) {
+      start.setFullYear(explicitDate.getFullYear(), explicitDate.getMonth(), explicitDate.getDate());
+      start.setHours(9, 0, 0, 0);
+    } else {
+      start.setSeconds(0, 0);
+      if (start.getMinutes() < 30) start.setMinutes(30);
+      else { start.setMinutes(0); start.setHours(start.getHours() + 1); }
+    }
     openEventModal({ startsAt: start, endsAt: new Date(start.getTime() + 3600_000) });
   };
   $("#btn-new-event").addEventListener("click", openNewEvent);
@@ -2716,6 +2753,7 @@
   // Empty-state nudge buttons reuse the same handlers.
   $("#empty-new-event")?.addEventListener("click", openNewEvent);
   $("#empty-import")?.addEventListener("click", () => openImportCalendar());
+  if (entryNew && !entryHasEvent) openNewEvent(entryDate);
 
   cal.on("selectDateTime", (info) => {
     // Quantize the click-drag selection to 5 minutes — Toast UI by default
@@ -3762,7 +3800,7 @@
 
     function openTzModal(picker) {
       activePicker = picker;
-      openModal(modal);
+      openModal(modal, { onEscape: closeTzModal });
       search.value = "";
       renderList("");
       // Focus the search field on desktop; on mobile we don't auto-focus
@@ -3814,9 +3852,7 @@
     // Close handlers: X button, backdrop click, Escape key.
     modal.querySelector("[data-tz-close]")?.addEventListener("click", closeTzModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeTzModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeTzModal();
-    });
+    // Escape is owned by the shared top-dialog stack through openTzModal.
 
     // Live filter as the user types
     search.addEventListener("input", () => renderList(search.value));

@@ -1,0 +1,22 @@
+<header class="ty-header">
+  <div class="ty-header-inner">
+    <a class="ty-brand" href="/app/home">
+      <span class="ty-brand-mark"><%- include('tangyou-icon', {icon:'leaf'}) %></span>
+      <span><strong><%= t('ty.brand') %></strong><small><%= t('ty.tagline') %></small></span>
+    </a>
+    <nav class="ty-desktop-nav" aria-label="<%= t('ty.mainNav') %>">
+      <a href="/app/home"<% if (tySection === 'home') { %> aria-current="page"<% } %>><%= t('ty.home') %></a>
+      <a href="/app"<% if (tySection === 'calendar') { %> aria-current="page"<% } %>><%= t('ty.calendar') %></a>
+      <a href="/app/notifications"<% if (tySection === 'notifications') { %> aria-current="page"<% } %>><%= t('ty.notifications') %></a>
+      <a href="/app/profile"<% if (tySection === 'profile') { %> aria-current="page"<% } %>><%= t('ty.profile') %></a>
+    </nav>
+    <div class="ty-header-actions">
+      <a class="ty-icon-button" href="/app/search" data-bwc-search aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %></a>
+      <a class="ty-icon-button ty-header-bell" href="/app/notifications" aria-label="<%= t('ty.notifications') %>">
+        <%- include('tangyou-icon', {icon:'bell'}) %>
+        <span id="bwc-notif-badge" class="ty-notification-badge" hidden></span>
+      </a>
+      <a class="ty-font-link" href="/app/profile#reading"><%= t('ty.fontShort') %></a>
+    </div>
+  </div>
+</header>

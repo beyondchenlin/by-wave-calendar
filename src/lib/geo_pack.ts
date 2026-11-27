@@ -359,11 +359,22 @@ export function choosePackFiles(files: string[]): string[] {
   return packs;
 }
 
-async function openPacks(dir: string): Promise<OpenPack[]> {
+function closeCachedPacks(): void {
+  const cached = openCache;
+  openCache = null;
+  for (const p of cached?.packs ?? []) {
+    try { p.db.close(); } catch { /* 已关 */ }
+  }
+}
+
+// 打开、替换缓存与查询必须在同一个同步阶段执行；异步导入放在调用方。
+// 否则并发请求会在 await 期间覆盖缓存，遗失或提前关闭另一请求的句柄。
+function openPacks(dir: string, Db: typeof sqliteCtor): OpenPack[] {
   let files: string[];
   try {
     files = readdirSync(dir);
   } catch {
+    closeCachedPacks();
     openCache = { dir, packs: [] };
     return [];
   }
@@ -384,23 +395,20 @@ async function openPacks(dir: string): Promise<OpenPack[]> {
   ) {
     return openCache.packs;
   }
-  for (const p of openCache?.packs ?? []) {
-    try { p.db.close(); } catch { /* 已关 */ }
-  }
-  const Db = await loadSqlite();
+  closeCachedPacks();
   const packs: OpenPack[] = [];
   if (Db) {
     for (const f of chosen) {
       const full = path.join(dir, f);
       const mtimeMs = stats.get(f);
       if (mtimeMs === undefined) continue;
+      let db: SqliteDb | undefined;
       try {
-        const db = new Db(full, { readOnly: true });
+        db = new Db(full, { readOnly: true });
         // 形状校验：三张表缺一不可，形状不对的 .sqlite 不能当包用。
         const tables = (db.prepare("SELECT name FROM sqlite_master WHERE type IN ('table','view')").all() as Array<{ name: string }>)
           .map((r) => r.name);
         if (!tables.includes("addresses") || !tables.includes("addr_fts") || !tables.includes("addr_tri")) {
-          db.close();
           continue;
         }
         let country = "";
@@ -409,8 +417,12 @@ async function openPacks(dir: string): Promise<OpenPack[]> {
           if (meta?.value) country = meta.value === "AU" ? "Australia" : meta.value;
         } catch { /* meta 缺失不致命 */ }
         packs.push({ file: full, mtimeMs, db, country });
+        db = undefined; // 句柄所有权交给缓存。
       } catch {
         /* 打不开就跳过这个包，降级由上层处理 */
+      } finally {
+        // 校验抛错或缺表的包也必须关闭，不能等垃圾回收才释放文件锁。
+        try { db?.close(); } catch { /* 已关 */ }
       }
     }
   }
@@ -521,7 +533,8 @@ export async function fetchPackSuggestions(args: {
     if (!args.packDir) return [];
     const shape = analyzeQuery(args.query);
     if (shape.tokens.length === 0) return [];
-    const packs = await openPacks(args.packDir);
+    const Db = await loadSqlite();
+    const packs = openPacks(args.packDir, Db);
     if (packs.length === 0) return [];
     const merged: Array<{ row: PackRow; score: number }> = [];
     let country = "";
@@ -539,9 +552,6 @@ export async function fetchPackSuggestions(args: {
 
 /** 测试用：清掉句柄缓存（夹具包换目录时用）。 */
 export function _resetGeoPackCacheForTests(): void {
-  for (const p of openCache?.packs ?? []) {
-    try { p.db.close(); } catch { /* 已关 */ }
-  }
-  openCache = null;
+  closeCachedPacks();
   sqliteCtor = undefined;
 }

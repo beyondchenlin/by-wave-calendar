@@ -1,0 +1,311 @@
+/* Tangyou mobile calendar adapter. Load after the existing calendar sheets.
+   Keep layout rules isolated from the upstream calendar engine. The engine
+   owns event positioning and 18px all-day/month rows: do not enlarge those
+   rectangles with CSS. Full-size agenda text lives in the home agenda and
+   the event details. */
+
+@media screen and (max-width: 699px) {
+  html[data-tangyou="true"] #calendar-app {
+    min-width: 0;
+    background: var(--ty-paper, rgb(var(--c-white)));
+    /* The shared shell reserves the bottom navigation on body. */
+    padding-bottom: 0;
+  }
+
+  /* A three-row toolbar remains usable at 360px and a 140% reading scale.
+     It scrolls with the page: a tall, enlarged toolbar must not consume the
+     viewport while the user is reading calendar events. */
+  html[data-tangyou="true"] #calendar-app > header {
+    position: relative;
+    top: auto;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: .5rem;
+    padding: .75rem;
+    border-color: var(--ty-line, rgb(var(--c-slate-200)));
+    background: var(--ty-paper, rgb(var(--c-white)));
+  }
+
+  html[data-tangyou="true"] #calendar-app > header button {
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  html[data-tangyou="true"] #btn-toggle-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    padding: .5rem;
+  }
+
+  html[data-tangyou="true"] #btn-today {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    max-width: 100%;
+    padding-inline: .75rem;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-tangyou="true"] .ty-calendar-stepper {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  html[data-tangyou="true"] #period-label {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    order: initial;
+    width: auto;
+    min-width: 0;
+    padding-block: .25rem;
+    color: var(--ty-ink, rgb(var(--c-slate-900)));
+    font-size: 1.125rem;
+    line-height: 1.45;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  html[data-tangyou="true"] .ty-calendar-views {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .25rem;
+    border: 0;
+    border-radius: .875rem;
+    background: var(--ty-soft, rgb(var(--c-slate-100)));
+    padding: .25rem;
+  }
+
+  html[data-tangyou="true"] .ty-calendar-views .view-btn {
+    min-width: 0;
+    padding-inline: .5rem;
+    border-radius: .625rem;
+    white-space: normal;
+  }
+
+  html[data-tangyou="true"] .ty-calendar-views .view-btn.bg-brand-50 {
+    background: var(--ty-paper, rgb(var(--c-white)));
+    color: var(--ty-accent, rgb(var(--brand-700)));
+    box-shadow: 0 1px 4px rgb(0 0 0 / .08);
+  }
+
+  html[data-tangyou="true"] #sync-chip {
+    grid-column: 1 / -1;
+    justify-self: start;
+    max-width: 100%;
+    padding: .5rem .75rem;
+    white-space: normal;
+  }
+
+  /* The upstream sm breakpoint is 640px, while its drawer is mobile until
+     700px. Use one floating creation action throughout the drawer band. */
+  html[data-tangyou="true"] #btn-new-event { display: none; }
+  html[data-tangyou="true"] #btn-new-event-fab {
+    display: flex;
+    width: max(56px, 3.25rem);
+    height: max(56px, 3.25rem);
+    min-width: 48px;
+    min-height: 48px;
+    bottom: calc(var(--ty-nav-height, 72px) + 1rem);
+    right: max(1rem, calc(var(--bwc-sar, 0px) + .5rem));
+    z-index: 30;
+    background-color: var(--ty-accent, rgb(var(--brand-600)));
+    color: var(--ty-on-accent, #fff);
+  }
+
+  html[data-tangyou="true"] #cal-main { min-width: 0; }
+  html[data-tangyou="true"] .ty-calendar-quickadd {
+    min-width: 0;
+    margin-inline: .75rem;
+    padding: .375rem .75rem;
+    background: var(--ty-soft, rgb(var(--c-slate-100)));
+    border-color: var(--ty-line, rgb(var(--c-slate-200)));
+    border-radius: .875rem;
+  }
+  html[data-tangyou="true"] #quick-add-input {
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  html[data-tangyou="true"] #quick-add-hint {
+    font-size: .875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  html[data-tangyou="true"] #next-event-banner {
+    flex-wrap: wrap;
+    padding-block: .5rem;
+    background: var(--ty-soft, rgb(var(--c-slate-100)));
+    border-color: var(--ty-line, rgb(var(--c-slate-200)));
+  }
+  html[data-tangyou="true"] #next-event-text {
+    font-size: 1rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  html[data-tangyou="true"] #next-event-jump,
+  html[data-tangyou="true"] #empty-state :is(button, a),
+  html[data-tangyou="true"] #calendar-load-retry {
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.4;
+    padding: .625rem .75rem;
+  }
+  html[data-tangyou="true"] #empty-state p { font-size: 1rem; }
+
+  /* Leave the engine a useful measuring surface, and keep both browser
+     chrome and the bottom navigation out of the minimum-height budget. */
+  html[data-tangyou="true"] #calendar {
+    min-width: 0;
+    min-height: max(24rem, calc(100vh - 18rem - var(--ty-nav-height, 72px))) !important;
+    min-height: max(24rem, calc(100dvh - 18rem - var(--ty-nav-height, 72px))) !important;
+  }
+  html[data-tangyou="true"] #calendar .toastui-calendar-day-name-item { padding-inline: 2px; }
+  html[data-tangyou="true"] #calendar .toastui-calendar-template-monthDayName,
+  html[data-tangyou="true"] #calendar .toastui-calendar-template-monthDayName > span,
+  html[data-tangyou="true"] #calendar .toastui-calendar-grid-cell-date {
+    font-size: 1rem;
+  }
+  html[data-tangyou="true"] #calendar .toastui-calendar-template-weekDayName > span {
+    flex-direction: column;
+    gap: 0;
+    line-height: 1;
+  }
+  html[data-tangyou="true"] #calendar .toastui-calendar-template-weekDayName > span > span:first-child {
+    font-size: .75rem;
+    line-height: 1;
+  }
+  html[data-tangyou="true"] #calendar .toastui-calendar-template-weekDayName > span > span:last-child {
+    font-size: 1rem;
+    line-height: 1;
+  }
+  html[data-tangyou="true"] #calendar .toastui-calendar-timegrid-time-column {
+    font-size: .75rem;
+  }
+  html[data-tangyou="true"] #calendar :is(.toastui-calendar-panel-title, .toastui-calendar-timegrid-timezone-label) {
+    font-size: .875rem;
+  }
+  /* These are engine-positioned compact summaries, not reading paragraphs.
+     Cap at 16px to fit the existing 18px row without hiding adjacent items. */
+  html[data-tangyou="true"] #calendar :is(.toastui-calendar-weekday-event-title, .toastui-calendar-event-time-content, .toastui-calendar-travel-time) {
+    font-size: clamp(14px, .875rem, 16px);
+    line-height: 1.1;
+  }
+
+  /* Drawer can exceed the old 18rem width at normal scale, but must still
+     leave a strip of backdrop for dismissal at the largest reading scale. */
+  html[data-tangyou="true"] #cal-sidebar.bwc-drawer {
+    width: min(24rem, calc(100vw - 1rem));
+    max-width: calc(100vw - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: var(--bwc-sat, 0px);
+    padding-bottom: max(.75rem, var(--bwc-sab, 0px));
+    background: var(--ty-paper, rgb(var(--c-white)));
+  }
+  html[data-tangyou="true"] #cal-sidebar :is(#btn-close-sidebar, #mini-prev, #mini-next, #mini-period, #btn-cal-menu-trigger, [data-cal-menu]) {
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 1rem;
+  }
+  html[data-tangyou="true"] #cal-sidebar [data-cal-menu] { opacity: 1; }
+  html[data-tangyou="true"] #mini-month-view { font-size: .875rem; }
+  html[data-tangyou="true"] #mini-month-grid {
+    min-width: 0;
+    gap: 2px;
+  }
+  html[data-tangyou="true"] #mini-month-grid button {
+    min-width: 0;
+    min-height: 40px;
+    font-size: 1rem;
+    padding: 0;
+  }
+  html[data-tangyou="true"] #mini-year-view button {
+    min-height: 48px;
+    font-size: .875rem;
+  }
+  html[data-tangyou="true"] #cal-list > li { min-height: 48px; }
+  html[data-tangyou="true"] #cal-list .cal-toggle {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+  }
+  html[data-tangyou="true"] #cal-list > li > span:last-of-type { font-size: 1rem; }
+  html[data-tangyou="true"] #cal-sidebar a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  /* Only calendar modal siblings: [id^=modal-] alone also matches nested
+     elements such as #modal-event-title. Preserve z50/z60 from templates. */
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] {
+    padding: max(.5rem, var(--bwc-sat, 0px)) .5rem max(.5rem, var(--bwc-sab, 0px));
+    align-items: flex-end;
+    overscroll-behavior: contain;
+  }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] > div {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    max-height: calc(100vh - var(--bwc-sat, 0px) - var(--bwc-sab, 0px) - 1rem) !important;
+    max-height: calc(100dvh - var(--bwc-sat, 0px) - var(--bwc-sab, 0px) - 1rem) !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 1.25rem;
+    background: var(--ty-paper, rgb(var(--c-white)));
+  }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea) {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 48px;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] button { min-width: 48px; }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(.text-xs, .text-sm) {
+    font-size: .875rem;
+    line-height: 1.5;
+  }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input, textarea).text-sm,
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input, textarea).text-xs {
+    font-size: 1rem;
+  }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] > div > div:first-child {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  html[data-tangyou="true"] #modal-event-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  html[data-tangyou="true"] #nl-input { min-width: 0; }
+  html[data-tangyou="true"] #form-event > .flex.flex-wrap > div {
+    display: grid;
+    grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
+    width: 100%;
+    align-items: center;
+  }
+  html[data-tangyou="true"] #form-event > .flex.flex-wrap > label {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+  html[data-tangyou="true"] #form-event :is(select, input[type="datetime-local"], input[type="date"]) { width: 100%; }
+  html[data-tangyou="true"] #form-event label.block { font-size: 1rem; }
+  html[data-tangyou="true"] #duration-chips { flex-wrap: wrap; }
+  html[data-tangyou="true"] #duration-chips > span { width: 100%; }
+  html[data-tangyou="true"] #attendee-summary { flex-wrap: wrap; }
+  html[data-tangyou="true"] #shopping-lists-actions { align-items: stretch; }
+  html[data-tangyou="true"] #shopping-lists-select { flex-basis: 100%; }
+}

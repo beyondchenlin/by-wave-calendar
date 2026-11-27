@@ -1,4 +1,5 @@
 import { registerNativeLoginRoutes } from "./native_login.js";
+import { registerTangyouPages } from "./tangyou.js";
 import { readFlash, redirectWithFlash as redirectWith, type Flash } from "../lib/flash.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -1076,6 +1077,7 @@ export async function webRoutes(app: FastifyInstance) {
   app.get("/sign-out", doLogoutGet);
 
   // -------- Authed app --------
+  registerTangyouPages(app, loadAuthedUser);
   // Main calendar view (Google/Synology-style grid + sidebar).
   app.get("/app", async (req, reply) => {
     const user = await loadAuthedUser(req, reply);
@@ -1121,7 +1123,7 @@ export async function webRoutes(app: FastifyInstance) {
       flash: readFlash(req, reply),
       calendars,
       timezones: listTimezones(locale),
-      jsStrings: clientStrings(locale),
+      jsStrings: { ...clientStrings(locale), "app.event.allDay": makeT(locale)("app.event.allDay") },
       publicBaseUrl: env.PUBLIC_BASE_URL.replace(/\/$/, ""),
       appShell: true,
     });

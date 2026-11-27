@@ -25,7 +25,7 @@ import { readFileSync } from "node:fs";
 // 所以这里只钉死已经出过事的那个顺序。新增启动期读库的人，请照着上面那段
 // 注释的提醒把它放在迁移之后。
 
-const SERVER = new URL("../src/server.ts", import.meta.url).pathname;
+const SERVER = new URL("../src/server.ts", import.meta.url);
 const src = readFileSync(SERVER, "utf8");
 
 /** 启动流程里几个位置的锚点。改名了就红 —— 那正是要的：改名的人得来看一眼这条。 */

@@ -394,6 +394,24 @@ export async function requireUserOrSend(
   req: FastifyRequest,
   reply: FastifyReply,
 ): Promise<schema.User | null> {
+  const user = await authenticateUserOrSend(req, reply);
+  if (!user) return null;
+  // A page/outbox belongs to the account that created it. Cookies can change
+  // in another tab while that page remains open, so bind its API requests to
+  // that expected account after authenticating the real caller. This header
+  // never grants authority; clients that omit it retain the existing contract.
+  const expectedAccount = req.headers["x-bwc-account"];
+  if (expectedAccount !== undefined && expectedAccount !== user.id) {
+    reply.header("Cache-Control", "no-store").code(409).send({ error: "account_mismatch" });
+    return null;
+  }
+  return user;
+}
+
+async function authenticateUserOrSend(
+  req: FastifyRequest,
+  reply: FastifyReply,
+): Promise<schema.User | null> {
   if (req.user) return req.user;
 
   // 1) Bearer token (third-party API integration). Only honored when admin

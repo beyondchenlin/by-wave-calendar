@@ -17,6 +17,7 @@ import { JSDOM } from "jsdom";
 import path from "node:path";
 import { eq } from "drizzle-orm";
 import { db, ensureSchema, loginAs, makeUser, resetDb, schema } from "./harness.js";
+import { viewI18nContext } from "./view_context.js";
 
 process.env.PUBLIC_BASE_URL ??= "http://localhost:3000";
 process.env.DATABASE_URL ??= "postgres://integration-test/unused";
@@ -36,7 +37,7 @@ beforeAll(async () => {
   await app.register(formbody);
   await app.register(view, {
     engine: { ejs }, root: path.resolve("src/views"), propertyName: "view", layout: "layout.ejs",
-    defaultContext: { t: (key: string) => key },
+    defaultContext: viewI18nContext(),
   });
   await app.register(adminRoutes);
   await app.ready();

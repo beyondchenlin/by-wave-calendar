@@ -31,8 +31,11 @@ const REPO = path.resolve(import.meta.dirname, "../..");
 
 /** 启动真实服务端，收集输出，直到走到迁移那一步或进程退出。 */
 async function bootUntilDatabase(timeoutMs = 90_000): Promise<string> {
-  return await new Promise<string>((resolve) => {
-    const child = spawn("npx", ["tsx", "src/server.ts"], {
+  return await new Promise<string>((resolve, reject) => {
+    // Spawn Node itself, not a package-manager shell shim (npx.cmd on Windows).
+    // This is one owned child process, so termination cannot leave tsx/server
+    // descendants behind. The locally installed loader runs the real entrypoint.
+    const child = spawn(process.execPath, ["--import", "tsx", path.join(REPO, "src/server.ts")], {
       cwd: REPO,
       env: {
         ...process.env,
@@ -48,23 +51,43 @@ async function bootUntilDatabase(timeoutMs = 90_000): Promise<string> {
     });
 
     let out = "";
-    let done = false;
-    const finish = () => {
-      if (done) return;
-      done = true;
-      clearTimeout(timer);
+    let settled = false;
+    let timedOut = false;
+    let migrationTimer: ReturnType<typeof setTimeout> | undefined;
+    const timer = setTimeout(() => {
+      timedOut = true;
       child.kill("SIGKILL");
-      resolve(out);
+    }, timeoutMs);
+    const clearTimers = () => {
+      clearTimeout(timer);
+      if (migrationTimer) clearTimeout(migrationTimer);
     };
     const onData = (b: Buffer) => {
       out += b.toString();
-      // 走到迁移 = 注册阶段全过了，不用再等。
-      if (/auto-migrate|Failed query|ECONNREFUSED/i.test(out)) setTimeout(finish, 800);
+      // Allow the migration diagnostic to finish, then wait for close so every
+      // pipe and the direct Node child are gone before this test completes.
+      if (!migrationTimer && /auto-migrate|Failed query|ECONNREFUSED/i.test(out)) {
+        migrationTimer = setTimeout(() => child.kill("SIGKILL"), 800);
+      }
     };
     child.stdout.on("data", onData);
     child.stderr.on("data", onData);
-    child.on("exit", () => setTimeout(finish, 200));
-    const timer = setTimeout(finish, timeoutMs);
+    child.once("error", (err) => {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      reject(new Error("Unable to launch the real server boot probe", { cause: err }));
+    });
+    child.once("close", () => {
+      if (settled) return;
+      settled = true;
+      clearTimers();
+      if (timedOut) {
+        reject(new Error(`Server boot probe timed out before completion:\n${out.slice(-3000)}`));
+        return;
+      }
+      resolve(out);
+    });
   });
 }
 

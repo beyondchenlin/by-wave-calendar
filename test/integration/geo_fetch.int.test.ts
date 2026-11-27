@@ -134,6 +134,7 @@ process.env.GEO_PACK_RELEASE_ALLOW_PRIVATE_NETWORK = "true";
 const { adminRoutes } = await import("../../src/web/admin.js");
 const { geoRoutes } = await import("../../src/routes/geo.js");
 const { getGeoPackFetchState, startGeoPackFetch } = await import("../../src/lib/geo_release.js");
+const { _resetGeoPackCacheForTests } = await import("../../src/lib/geo_pack.js");
 
 let app: FastifyInstance;
 
@@ -187,6 +188,9 @@ beforeAll(async () => {
 afterAll(async () => {
   await app.close();
   await new Promise<void>((r) => releaseServer.close(() => r()));
+  // The provider caches read-only SQLite handles; release them before deleting
+  // this test's directory. Windows correctly refuses to unlink open databases.
+  _resetGeoPackCacheForTests();
   rmSync(packDir, { recursive: true, force: true });
   rmSync(releaseDir, { recursive: true, force: true });
 });

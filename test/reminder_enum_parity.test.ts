@@ -7,6 +7,7 @@
 // 这类洞只能靠断言挡。
 
 import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -33,7 +34,10 @@ function reminderOptions(): Opt[] {
   const re = /<option\s+value="([^"]*)"\s+data-group="([^"]+)"\s*>\s*<%=\s*t\("([^"]+)"\)\s*%>\s*<\/option>/g;
   const out: Opt[] = [];
   for (let m = re.exec(block[0]); m; m = re.exec(block[0])) {
-    out.push({ value: m[1], group: m[2], i18nKey: m[3] });
+    const [, value, group, i18nKey] = m;
+    assert.ok(value !== undefined && group !== undefined && i18nKey !== undefined,
+      "Reminder option must capture its value, group and translation key");
+    out.push({ value, group, i18nKey });
   }
   return out;
 }

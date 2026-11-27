@@ -1,0 +1,2047 @@
+{
+  "recordedAt": "2026-11-27T20:49:03.391171+08:00",
+  "timezone": "Asia/Shanghai",
+  "status": "candidate-awaiting-physical-phone",
+  "device": "DESKTOP-MK0M4SP",
+  "root": "D:\\demo1\\by-wave-calendar",
+  "branch": "dev",
+  "baseCommit": "29c4f74b599f445e1705120191189d1e786d20c9",
+  "assetVersion": "4f7fb6b886c61d02",
+  "commands": [
+    {
+      "name": "build",
+      "command": "npm run build",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:24:28.948777+08:00",
+      "ended": "2026-11-27T20:24:34.842570+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\build.log",
+      "logSha256": "e119aca54c33bc0df91cc4e322a0df3e6c1946e359b731fb143852772dfeecef",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "typecheck-src",
+      "command": "npm run typecheck:src",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:24:34.849570+08:00",
+      "ended": "2026-11-27T20:24:36.406834+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\typecheck-src.log",
+      "logSha256": "de62fce6f9701c6250101f361a1990e936a6c61713c7809f1ba7814b22ce71ca",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "typecheck-test",
+      "command": "npm run typecheck:test",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:24:36.408938+08:00",
+      "ended": "2026-11-27T20:24:38.160243+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\typecheck-test.log",
+      "logSha256": "bc202380be42f4a68c56c45e8587393b60f7b59e3d5e62a4252e7781f2c4c0a7",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "typecheck-backlog",
+      "command": "npm run typecheck:test:backlog",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:24:38.161752+08:00",
+      "ended": "2026-11-27T20:24:39.654607+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\typecheck-backlog.log",
+      "logSha256": "47c010d47766c4969d5c83511a804fdb8ec4a4f0b0a1dbeec8e7625f35cada16",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "i18n",
+      "command": "npm run i18n:check",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:18:08.267059+08:00",
+      "ended": "2026-11-27T20:18:08.730375+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\i18n.log",
+      "logSha256": "63e4ed8cd351b8fc8dc4addd8260e8221b821b189310c24be4a01ab5fc6a52b1",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "audit",
+      "command": "npm run audit:prod -- --json",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:18:08.741137+08:00",
+      "ended": "2026-11-27T20:18:13.128458+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\audit.log",
+      "logSha256": "e8877e18f159782a288d44f4b7cae787d119356db94a8f5fc8c7cc0d71b8ea15",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    },
+    {
+      "name": "native-check",
+      "command": "npm run check",
+      "cwd": "D:\\demo1\\by-wave-calendar",
+      "started": "2026-11-27T20:36:09.751201+08:00",
+      "ended": "2026-11-27T20:47:21.575669+08:00",
+      "exitCode": 0,
+      "log": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\native-check.log",
+      "logSha256": "e01f1d2f6c65670aff9f77361b165894e6e9694f5150cd319c213ff91e2772a8",
+      "executedWith": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js"
+      ]
+    }
+  ],
+  "tests": {
+    "unit": {
+      "files": 116,
+      "passedFiles": 116,
+      "failedFiles": 0,
+      "skippedFiles": 0,
+      "total": 1839,
+      "passed": 1839,
+      "failed": 0,
+      "skipped": 0,
+      "report": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\snapshots\\vitest-unit-d0d7f461-a14a-4622-b21e-008236e094b5.json",
+      "reportSha256": "f2ac64cfd3f9f0fe5e594337fda56f8d7b3424414b6c1d6e1225cea1d8afa3d1",
+      "testFiles": [
+        {
+          "path": "test/account_claim.test.ts",
+          "status": "passed",
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/account_provisioning.test.ts",
+          "status": "passed",
+          "total": 61,
+          "passed": 61,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/address_book.test.ts",
+          "status": "passed",
+          "total": 22,
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/admin_caldav_resync.test.ts",
+          "status": "passed",
+          "total": 21,
+          "passed": 21,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/admin_post_csrf.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/admin_signup_source_ui.test.ts",
+          "status": "passed",
+          "total": 35,
+          "passed": 35,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/api_token_rate_limit.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/api_token_scope.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/apple_denial_copy.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/apps_disabled_admin_path.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/app_strings_admin_path.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/asset_version.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/attendees_shape.test.ts",
+          "status": "passed",
+          "total": 25,
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/auth_guard_account.test.ts",
+          "status": "passed",
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/backup_covers_user_data.test.ts",
+          "status": "passed",
+          "total": 47,
+          "passed": 47,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/bare_layout.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/bimi.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/booking_timezone_ui.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/caldav_alarms.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/caldav_compression.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/caldav_depth0_cost.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/caldav_helpers.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/caldav_query_props.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/calendar_dialog_accessibility.test.ts",
+          "status": "passed",
+          "total": 23,
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/calendar_sync.test.ts",
+          "status": "passed",
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/calendar_sync_scheduler.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/calendar_sync_status_ui.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/captcha_pow.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/csrf_invalid_input.test.ts",
+          "status": "passed",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/data_migrations_wired.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/desktop_version_consistency.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/email_branding.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/email_meeting.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/error_handler_registered_early.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/events_extra_merge.test.ts",
+          "status": "passed",
+          "total": 23,
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/event_form_payload.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/event_form_reminder.test.ts",
+          "status": "passed",
+          "total": 73,
+          "passed": 73,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/event_mirror.test.ts",
+          "status": "passed",
+          "total": 23,
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/event_store_account.test.ts",
+          "status": "passed",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/event_zone_export.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/exdate_migration.test.ts",
+          "status": "passed",
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/external_idp.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/flash.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_fetch_progress.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_pack.test.ts",
+          "status": "passed",
+          "total": 18,
+          "passed": 18,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_packs_admin.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_packs_page.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_pack_attribution.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_pack_names.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_release.test.ts",
+          "status": "passed",
+          "total": 33,
+          "passed": 33,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_release_parallel.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_suggest.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/geo_sync.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/i18n_escape.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/i18n_keys_exist.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/i18n_locale.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ical_allday_dtend.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ical_serialize.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ics_import_limit_copy.test.ts",
+          "status": "passed",
+          "total": 26,
+          "passed": 26,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/import_dialog_result.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ios_announcement.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ios_version_consistency.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/locale_switch_return.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/migrate_before_db_read.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/migrations_registered.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/mobile_accessibility.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/nl_parse.test.ts",
+          "status": "passed",
+          "total": 109,
+          "passed": 109,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/nl_parse_i18n.test.ts",
+          "status": "passed",
+          "total": 45,
+          "passed": 45,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_direct_user_insert.test.ts",
+          "status": "passed",
+          "total": 43,
+          "passed": 43,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_error_detail_leak.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_half_session_escalation.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_inline_handlers.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_send_then_return_undefined.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/no_send_then_throw.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/outbox_drain.test.ts",
+          "status": "passed",
+          "total": 27,
+          "passed": 27,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/proxy_ip.test.ts",
+          "status": "passed",
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/pull_gate.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reading_preferences.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/release_manifest_delivery.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reminders_dispatch.test.ts",
+          "status": "passed",
+          "total": 39,
+          "passed": 39,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reminders_local_time.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reminder_enum_parity.test.ts",
+          "status": "passed",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reminder_tick_reentrancy.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reminder_triggers.test.ts",
+          "status": "passed",
+          "total": 58,
+          "passed": 58,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/reply_guard.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/return_to_all_login_paths.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rollout.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rrule_expand.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rrule_expand_cache.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rrule_expand_timezone.test.ts",
+          "status": "passed",
+          "total": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rrule_fast_forward.test.ts",
+          "status": "passed",
+          "total": 38,
+          "passed": 38,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/rrule_guard.test.ts",
+          "status": "passed",
+          "total": 91,
+          "passed": 91,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/scoped_series_edit.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/script_json.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/search_query.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/search_sql.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/security_change_mail.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/self_update_detection.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/self_update_npm_resolution.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/series_edit.test.ts",
+          "status": "passed",
+          "total": 31,
+          "passed": 31,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/settings_navigation.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/signup_gate_callsites.test.ts",
+          "status": "passed",
+          "total": 25,
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/site_settings_defaults.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sso_email_verified.test.ts",
+          "status": "passed",
+          "total": 30,
+          "passed": 30,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sso_oidc_validation.test.ts",
+          "status": "passed",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sso_timeout.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ssrf_connection.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/ssrf_guard.test.ts",
+          "status": "passed",
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/subscription_stability.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sw_cache_privacy.test.ts",
+          "status": "passed",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sync_fidelity.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/sync_push.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/tangyou_dates.test.ts",
+          "status": "passed",
+          "total": 25,
+          "passed": 25,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/tangyou_home.test.ts",
+          "status": "passed",
+          "total": 15,
+          "passed": 15,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/typecheck_backlog_gate.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/webhook_response_limit.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "skippedCases": []
+    },
+    "integration": {
+      "files": 108,
+      "passedFiles": 105,
+      "failedFiles": 0,
+      "skippedFiles": 3,
+      "total": 1023,
+      "passed": 1017,
+      "failed": 0,
+      "skipped": 6,
+      "report": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\snapshots\\vitest-integration-02a885c8-2272-4eb7-86fe-42889010ef60.json",
+      "reportSha256": "7eb9d4915895fc171c3ef7b10a33c2bbbf349394ca1e1214e2a8e14e23247744",
+      "testFiles": [
+        {
+          "path": "test/integration/account_claim.int.test.ts",
+          "status": "passed",
+          "total": 16,
+          "passed": 16,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/account_creation.int.test.ts",
+          "status": "passed",
+          "total": 48,
+          "passed": 48,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/account_merge.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_backup_import.int.test.ts",
+          "status": "passed",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_binary_upload.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_caldav_resync.int.test.ts",
+          "status": "passed",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_calendar_config.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_client_release.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_sso_forms.int.test.ts",
+          "status": "passed",
+          "total": 23,
+          "passed": 23,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_upload_csrf.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_users_page.int.test.ts",
+          "status": "passed",
+          "total": 26,
+          "passed": 26,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/admin_user_actions.int.test.ts",
+          "status": "passed",
+          "total": 26,
+          "passed": 26,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_calendar_export.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_csrf_exempt.int.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_event_exdates.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_ics_import.int.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_subscriptions.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_app_endpoints.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_daily_usage.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_rate_limit.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_rotate.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_security_mail.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/api_token_usage.int.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/apple_denial_message.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/app_downloads.int.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/attendee_invite_on_update.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/auto_migrate_patches.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/backup_restore_lock.int.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/backup_roundtrip.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_event_cancellation.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_experience.int.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_owner_cancel.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_slot_validation.int.test.ts",
+          "status": "passed",
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_timezone.int.test.ts",
+          "status": "passed",
+          "total": 20,
+          "passed": 20,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/booking_web_editor.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/browser_account_binding.int.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/bundle_bench.int.test.ts",
+          "status": "skipped",
+          "total": 3,
+          "passed": 0,
+          "failed": 0,
+          "skipped": 3
+        },
+        {
+          "path": "test/integration/cache_etag.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_alarms.int.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_alarm_window.int.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_bruteforce.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_conflicts.int.test.ts",
+          "status": "passed",
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_put_notify.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_sync_collection.int.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/caldav_sync_epoch.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/calendar_fields.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/calendar_sync.int.test.ts",
+          "status": "passed",
+          "total": 24,
+          "passed": 24,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/calendar_timezone_validation.int.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/crawler_policy.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/credential_eviction_and_apple_mfa.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/credential_feedback.int.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/device_dedup_label.int.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/download_local_mirror.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/events_cache_negotiation.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/events_legacy_extra.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/events_query.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/events_sync.int.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/event_fetch_and_search_fields.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/event_rsvp.int.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/external_idp.int.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/geo_fetch.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/geo_suggest.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/geo_sync.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/ics_import_batch.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/ics_import_limits.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/ics_import_preview.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/identities.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/load_speed_bench.int.test.ts",
+          "status": "skipped",
+          "total": 1,
+          "passed": 0,
+          "failed": 0,
+          "skipped": 1
+        },
+        {
+          "path": "test/integration/logged_in_wrong_secret_is_403.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/mfa_bypass.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/mfa_code_lockout.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/mfa_policy_switches.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/migrations_reminder_retune.int.test.ts",
+          "status": "passed",
+          "total": 27,
+          "passed": 27,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/migration_allday_resync.int.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/migration_recurring_local_time.int.test.ts",
+          "status": "passed",
+          "total": 19,
+          "passed": 19,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/native_browser_login.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/native_calendar_sync.int.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/notifications.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/notifications_round2.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/oauth_grants_settings.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/oauth_master_switch.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/oauth_scope_enforced.int.test.ts",
+          "status": "passed",
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/proactive_defense.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/rate_limit_dual_mount.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/recurrence_local_time.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/recurring_delete.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/reminders_http.int.test.ts",
+          "status": "passed",
+          "total": 28,
+          "passed": 28,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/reminders_scan_scope.int.test.ts",
+          "status": "passed",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/scoped_event_edit.int.test.ts",
+          "status": "passed",
+          "total": 10,
+          "passed": 10,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/search_attendees.int.test.ts",
+          "status": "passed",
+          "total": 6,
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/search_next_occurrence.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/search_trgm.int.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/series_edit_keeps_start.int.test.ts",
+          "status": "passed",
+          "total": 22,
+          "passed": 22,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/server_boots.int.test.ts",
+          "status": "passed",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/shopping_lists.int.test.ts",
+          "status": "passed",
+          "total": 7,
+          "passed": 7,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/signup_quota_race.int.test.ts",
+          "status": "passed",
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/sso_state_security.int.test.ts",
+          "status": "passed",
+          "total": 9,
+          "passed": 9,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/subscription_refresh_scope.int.test.ts",
+          "status": "passed",
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/sync_bench.int.test.ts",
+          "status": "skipped",
+          "total": 2,
+          "passed": 0,
+          "failed": 0,
+          "skipped": 2
+        },
+        {
+          "path": "test/integration/sync_fidelity.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/sync_push.int.test.ts",
+          "status": "passed",
+          "total": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/token_idle_reminders.int.test.ts",
+          "status": "passed",
+          "total": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/update_policy.int.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/verify_code_throttle.int.test.ts",
+          "status": "passed",
+          "total": 4,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/webhook_retention.int.test.ts",
+          "status": "passed",
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/web_edit_keeps_rrule.int.test.ts",
+          "status": "passed",
+          "total": 5,
+          "passed": 5,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/web_ics_import.int.test.ts",
+          "status": "passed",
+          "total": 17,
+          "passed": 17,
+          "failed": 0,
+          "skipped": 0
+        },
+        {
+          "path": "test/integration/web_pair_security.int.test.ts",
+          "status": "passed",
+          "total": 13,
+          "passed": 13,
+          "failed": 0,
+          "skipped": 0
+        }
+      ],
+      "skippedCases": [
+        {
+          "file": "test/integration/bundle_bench.int.test.ts",
+          "name": "calendar bundle bench debug: dump browser log + resources for landing and calendar",
+          "status": "skipped"
+        },
+        {
+          "file": "test/integration/bundle_bench.int.test.ts",
+          "name": "calendar bundle bench interactions: views, event click, drag, loader failure state",
+          "status": "skipped"
+        },
+        {
+          "file": "test/integration/bundle_bench.int.test.ts",
+          "name": "calendar bundle bench measures pages before/after the calendar bundle split",
+          "status": "skipped"
+        },
+        {
+          "file": "test/integration/load_speed_bench.int.test.ts",
+          "name": "load speed bench reports baselines",
+          "status": "skipped"
+        },
+        {
+          "file": "test/integration/sync_bench.int.test.ts",
+          "name": "sync bench — CalDAV reports CalDAV baselines",
+          "status": "skipped"
+        },
+        {
+          "file": "test/integration/sync_bench.int.test.ts",
+          "name": "sync bench — API 同步序列 reports API sync baselines",
+          "status": "skipped"
+        }
+      ]
+    }
+  },
+  "snapshots": {
+    "unit": {
+      "manifest": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\snapshots\\snapshot-d0d7f461-a14a-4622-b21e-008236e094b5.json",
+      "manifestSha256": "d12e0008efc5760305c9a923bc3a6699efac211281676ff2fcde35872184e5e0",
+      "sourceSnapshot": "b1cba02c44eb884a9e2160b60d6d41b49cd01a02cc29ac7c1cf0d43275106714",
+      "nonDocumentFilesVerified": 1183,
+      "nonDocumentFingerprint": "8b05e9cc7452e6656f93e297a457ba8531ddb979b6ab74a15f83b3d48bed182c"
+    },
+    "integration": {
+      "manifest": "D:\\demo1\\bywave-mobile-staging\\phase2-gates\\snapshots\\snapshot-02a885c8-2272-4eb7-86fe-42889010ef60.json",
+      "manifestSha256": "6ed74e50ca671361d4cb91a330924efd83c8662320d77523a9d34ba2cc53264c",
+      "sourceSnapshot": "b1cba02c44eb884a9e2160b60d6d41b49cd01a02cc29ac7c1cf0d43275106714",
+      "nonDocumentFilesVerified": 1183,
+      "nonDocumentFingerprint": "8b05e9cc7452e6656f93e297a457ba8531ddb979b6ab74a15f83b3d48bed182c"
+    }
+  },
+  "languageCoverage": [
+    {
+      "locale": "zh-CN",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "zh-TW",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "en",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "ja",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "ko",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "es",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "fr",
+      "present": 2774,
+      "total": 2774
+    },
+    {
+      "locale": "de",
+      "present": 2774,
+      "total": 2774
+    }
+  ],
+  "productionAudit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 316,
+      "dev": 237,
+      "optional": 132,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 579
+    }
+  },
+  "traceRange": "origin/main..HEAD",
+  "traceCommitCount": 0,
+  "physicalPhone": {
+    "completed": false,
+    "evidence": []
+  }
+}

@@ -921,9 +921,7 @@ const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-2"><%- t("settings.appearance.paletteLabel", { palette: sitePalette }) %></label>
-      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-        <% const palettes = [
+      <% const palettes = [
           { id: 'indigo',  nameKey: 'settings.appearance.paletteIndigo',  c1: '#a5b4fc', c2: '#6366f1', c3: '#4338ca' },
           { id: 'emerald', nameKey: 'settings.appearance.paletteEmerald', c1: '#6ee7b7', c2: '#10b981', c3: '#047857' },
           { id: 'rose',    nameKey: 'settings.appearance.paletteRose',    c1: '#fda4af', c2: '#f43f5e', c3: '#be123c' },
@@ -931,7 +929,12 @@ const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
           { id: 'amber',   nameKey: 'settings.appearance.paletteAmber',   c1: '#fcd34d', c2: '#f59e0b', c3: '#b45309' },
           { id: 'violet',  nameKey: 'settings.appearance.paletteViolet',  c1: '#c4b5fd', c2: '#8b5cf6', c3: '#6d28d9' },
           { id: 'slate',   nameKey: 'settings.appearance.paletteSlate',   c1: '#cbd5e1', c2: '#64748b', c3: '#334155' },
-        ]; palettes.forEach(function(p){ %>
+        ];
+        const defaultPalette = palettes.find(function(p){ return p.id === sitePalette; }) || palettes[0];
+      %>
+      <label class="block text-sm font-medium text-slate-700 mb-2"><%- t("settings.appearance.paletteLabel", { palette: t(defaultPalette.nameKey) }) %></label>
+      <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2">
+        <% palettes.forEach(function(p){ %>
           <label class="user-palette-card cursor-pointer rounded-xl border-2 p-2 transition <%= userPalette === p.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>">
             <input type="radio" name="palette" value="<%= p.id %>" <%= userPalette === p.id ? 'checked' : '' %> class="sr-only" />
             <div class="flex items-center gap-1 mb-1.5">
@@ -947,7 +950,7 @@ const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-slate-700 mb-2"><%- t("settings.appearance.densityLabel", { density: siteDensity }) %></label>
+      <label class="block text-sm font-medium text-slate-700 mb-2"><%- t("settings.appearance.densityLabel", { density: t(siteDensity === "compact" ? "settings.appearance.densityCompact" : "settings.appearance.densityComfortable") }) %></label>
       <div class="grid grid-cols-2 gap-2 max-w-md">
         <label class="cursor-pointer rounded-xl border-2 p-3 transition <%= userDensity === 'comfortable' ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>">
           <input type="radio" name="density" value="comfortable" <%= userDensity === 'comfortable' ? 'checked' : '' %> class="sr-only" />
@@ -962,9 +965,12 @@ const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
       </div>
     </div>
 
+    <%- include('../partials/reading-preferences', {readingId:'settings-reading'}) %>
+
     <div class="pt-2 border-t border-slate-100">
       <button type="submit" class="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700"><%= t("settings.appearance.saveTheme") %></button>
     </div>
+
   </form>
 </section>
 

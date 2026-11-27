@@ -6,8 +6,8 @@
 //   三、缩略名（mcg）与乱序地名（melbourne university）能命中；
 //   四、降级：包目录没配 / 不存在 → 空数组；provider=pack 时上层
 //       fetchGeoSuggestions 回落 Photon。
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
-import { mkdtempSync, rmSync } from "node:fs";
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
@@ -305,5 +305,79 @@ describe("fetchGeoSuggestions provider=pack 分发", () => {
       query: "anything", limit: 5, timeoutMs: 1000, fetchImpl: photonStub,
     });
     expect(out).toEqual([{ label: "Photon Place, Melbourne", name: "Photon Place", city: "Melbourne" }]);
+  });
+});
+
+describe("地理包句柄生命周期", () => {
+  function observedHandles(contexts: readonly unknown[]): DatabaseSync[] {
+    return [...new Set(contexts)].map((db) => {
+      if (!(db instanceof DatabaseSync)) throw new TypeError("sqlite prepare 的接收者不是数据库句柄");
+      return db;
+    });
+  }
+  it("切到不存在的目录会关闭旧包，临时文件可以立即清理", async () => {
+    _resetGeoPackCacheForTests();
+    const dir = mkdtempSync(path.join(tmpdir(), "bywave-geopack-missing-"));
+    copyFileSync(path.join(packDir, "pack-au.sqlite"), path.join(dir, "pack-au.sqlite"));
+    const prepare = vi.spyOn(DatabaseSync.prototype, "prepare");
+    try {
+      expect(await fetchPackSuggestions({ packDir: dir, query: "southern cross", limit: 5 })).not.toHaveLength(0);
+      const opened = observedHandles(prepare.mock.contexts);
+      expect(opened).toHaveLength(1);
+      expect(opened[0]!.isOpen).toBe(true);
+      expect(await fetchPackSuggestions({ packDir: path.join(dir, "missing"), query: "southern cross", limit: 5 })).toEqual([]);
+      expect(opened[0]!.isOpen).toBe(false);
+      rmSync(dir, { recursive: true });
+    } finally {
+      // 失败时也释放本测试实际观察到的句柄，不把临时文件泄漏到下一轮。
+      for (const db of observedHandles(prepare.mock.contexts)) if (db.isOpen) db.close();
+      prepare.mockRestore();
+      _resetGeoPackCacheForTests();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("损坏包在校验抛错后关闭句柄并降级为空结果", async () => {
+    _resetGeoPackCacheForTests();
+    const dir = mkdtempSync(path.join(tmpdir(), "bywave-geopack-corrupt-"));
+    writeFileSync(path.join(dir, "pack-au.sqlite"), "invalid sqlite fixture");
+    const prepare = vi.spyOn(DatabaseSync.prototype, "prepare");
+    try {
+      expect(await fetchPackSuggestions({ packDir: dir, query: "test", limit: 5 })).toEqual([]);
+      const opened = observedHandles(prepare.mock.contexts);
+      expect(opened).toHaveLength(1);
+      expect(opened[0]!.isOpen).toBe(false);
+      rmSync(dir, { recursive: true });
+    } finally {
+      for (const db of observedHandles(prepare.mock.contexts)) if (db.isOpen) db.close();
+      prepare.mockRestore();
+      _resetGeoPackCacheForTests();
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("并发查询不同目录各自完成，淘汰和重置后没有遗失的句柄", async () => {
+    _resetGeoPackCacheForTests();
+    const dir = mkdtempSync(path.join(tmpdir(), "bywave-geopack-parallel-"));
+    copyFileSync(path.join(packDir, "pack-au.sqlite"), path.join(dir, "pack-au.sqlite"));
+    const prepare = vi.spyOn(DatabaseSync.prototype, "prepare");
+    try {
+      const results = await Promise.all([
+        fetchPackSuggestions({ packDir, query: "southern cross", limit: 5 }),
+        fetchPackSuggestions({ packDir: dir, query: "mcg", limit: 5 }),
+      ]);
+      expect(results[0]!.some((s) => s.name === "Southern Cross Station")).toBe(true);
+      expect(results[1]![0]!.name).toBe("Melbourne Cricket Ground");
+      const opened = observedHandles(prepare.mock.contexts);
+      expect(opened).toHaveLength(2);
+      _resetGeoPackCacheForTests();
+      expect(opened.every((db) => !db.isOpen)).toBe(true);
+      rmSync(dir, { recursive: true });
+    } finally {
+      for (const db of observedHandles(prepare.mock.contexts)) if (db.isOpen) db.close();
+      prepare.mockRestore();
+      _resetGeoPackCacheForTests();
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

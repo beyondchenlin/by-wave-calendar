@@ -87,6 +87,108 @@
     }
   });
 
+  // One focus owner for calendar dialogs, confirmation cards and nested choosers.
+  // Renderers keep their own animations; every layer joins this shared stack.
+  const dialogFocus = (function () {
+    const stack = [];
+    let nextLabelId = 0;
+    function topEntry() {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        const entry = stack[i];
+        if (entry.el.isConnected && !entry.el.closest("[hidden], .hidden")) return entry;
+      }
+      return null;
+    }
+    function top() { const entry = topEntry(); return entry ? entry.el : null; }
+    function focus(el) { el.focus({ preventScroll: true }); }
+    function visible(el) {
+      return el && el.isConnected && typeof el.focus === "function" && !el.disabled &&
+        !el.closest("[hidden], [inert], .hidden") && el.getClientRects().length > 0 &&
+        window.getComputedStyle(el).visibility !== "hidden";
+    }
+    function stops(el) {
+      return Array.from(el.querySelectorAll('a[href],button,input:not([type="hidden"]),select,textarea,[tabindex]'))
+        .filter(node => node.tabIndex >= 0 && visible(node));
+    }
+    function semantics() {
+      const active = top();
+      stack.forEach(entry => entry.el.setAttribute("aria-modal", String(entry.el === active)));
+    }
+    function label(el) {
+      if (!el.id) el.id = "bwc-dialog-label-" + (++nextLabelId);
+      return el.id;
+    }
+    function activate(el, options) {
+      const opts = options || {};
+      const index = stack.findIndex(entry => entry.el === el);
+      const old = index >= 0 ? stack.splice(index, 1)[0] : null;
+      const layer = opts.layer || el;
+      const originalZ = old ? old.originalZ : layer.style.zIndex;
+      const parent = topEntry();
+      const zIndex = Math.max(Number(window.getComputedStyle(layer).zIndex) || 0, parent ? parent.zIndex + 1 : 0);
+      // The visual top must be the keyboard top even when two renderers use
+      // the same CSS z-index or a late-opened chooser has a lower default.
+      layer.style.zIndex = String(zIndex);
+      stack.push({ el, layer, originalZ, zIndex, onEscape: opts.onEscape, restore: old ? old.restore : document.activeElement });
+      el.setAttribute("role", "dialog");
+      el.setAttribute("tabindex", "-1");
+      el.removeAttribute("aria-hidden");
+      if (!el.hasAttribute("aria-labelledby") && !el.hasAttribute("aria-label")) {
+        const heading = opts.labelElement || el.querySelector("h1,h2,h3,h4");
+        if (heading) {
+          if (!heading.id && el.id) heading.id = el.id + "-label";
+          el.setAttribute("aria-labelledby", label(heading));
+        }
+      }
+      if (opts.descriptionElement) el.setAttribute("aria-describedby", label(opts.descriptionElement));
+      semantics();
+      focus(visible(opts.initialFocus) ? opts.initialFocus : el);
+    }
+    function release(el) {
+      const index = stack.findIndex(entry => entry.el === el);
+      if (index < 0) return;
+      // A renderer may hide/remove its node before releasing ownership.
+      const wasTop = stack[stack.length - 1].el === el;
+      const entry = stack.splice(index, 1)[0];
+      entry.layer.style.zIndex = entry.originalZ;
+      el.removeAttribute("aria-modal");
+      semantics();
+      if (!wasTop) return;
+      const parent = top();
+      if (visible(entry.restore) && (!parent || parent.contains(entry.restore))) focus(entry.restore);
+      else if (parent) focus(parent);
+    }
+    document.addEventListener("focusin", event => {
+      const active = top();
+      if (active && !active.contains(event.target)) focus(active);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      const entry = topEntry();
+      if (!entry) return;
+      if (event.key === "Escape") {
+        if (typeof entry.onEscape === "function") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          entry.onEscape();
+        }
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const targets = stops(entry.el);
+      const first = targets[0];
+      const last = targets[targets.length - 1];
+      const current = document.activeElement;
+      if (!first) { event.preventDefault(); focus(entry.el); return; }
+      if (event.shiftKey && (current === first || current === entry.el || !entry.el.contains(current))) {
+        event.preventDefault(); focus(last);
+      } else if (!event.shiftKey && (current === last || current === entry.el || !entry.el.contains(current))) {
+        event.preventDefault(); focus(first);
+      }
+    });
+    return Object.freeze({ activate, release, top });
+  })();
+
   // ---------- bwc.confirm: in-page replacement for window.confirm ----------
   // Returns a Promise<boolean>. Renders a styled modal so destructive
   // actions don't look like an ugly OS-native dialog. Usage:
@@ -139,8 +241,16 @@
       okBtn.textContent = confirmLabel;
       msgEl.textContent = message;
       if (titleEl) titleEl.textContent = title;
+      let closed = false;
       function close(result) {
-        document.removeEventListener("keydown", onKey);
+        if (closed) return;
+        closed = true;
+        // Release focus before resolving: the caller may open another layer.
+        // The fading card can neither receive input nor reclaim ownership.
+        overlay.setAttribute("aria-hidden", "true");
+        overlay.setAttribute("inert", "");
+        overlay.style.pointerEvents = "none";
+        dialogFocus.release(card);
         resolve(result);
         // Play the leave half of the confirm motion (input.css) before
         // removing the node; the promise is already resolved, so callers
@@ -153,17 +263,23 @@
         overlay.classList.add("is-leaving");
         setTimeout(function () { try { overlay.remove(); } catch (_e) {} }, 170);
       }
-      function onKey(e) {
-        if (e.key === "Escape") { e.preventDefault(); close(false); }
-        if (e.key === "Enter") { e.preventDefault(); close(true); }
-      }
+      card.addEventListener("keydown", function (e) {
+        if (e.defaultPrevented || e.key !== "Enter" || dialogFocus.top() !== card) return;
+        e.preventDefault();
+        // Enter activates the focused choice; Cancel must never confirm.
+        close(e.target !== cancelBtn);
+      });
       cancelBtn.addEventListener("click", function () { close(false); });
       okBtn.addEventListener("click", function () { close(true); });
       overlay.addEventListener("click", function (e) { if (e.target === overlay) close(false); });
-      document.addEventListener("keydown", onKey);
       document.body.appendChild(overlay);
-      // Move keyboard focus to the primary action so Enter confirms.
-      setTimeout(function () { okBtn.focus(); }, 30);
+      dialogFocus.activate(card, {
+        layer: overlay,
+        onEscape: function () { close(false); },
+        initialFocus: okBtn,
+        labelElement: titleEl || msgEl,
+        descriptionElement: titleEl ? msgEl : null,
+      });
     });
   }
 
@@ -548,5 +664,5 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", availInit);
   else availInit();
 
-  window.bwc = { toast, copy, confirm: confirmDialog };
+  window.bwc = { toast, copy, confirm: confirmDialog, dialogs: dialogFocus };
 })();

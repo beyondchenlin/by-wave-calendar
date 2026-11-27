@@ -1,0 +1,13 @@
+<nav id="bwc-mobile-bottom-nav" class="ty-bottom-nav" aria-label="<%= t('ty.mainNav') %>">
+  <% [
+    {id:'home', href:'/app/home', icon:'home', label:'ty.home'},
+    {id:'calendar', href:'/app', icon:'calendar', label:'ty.calendar'},
+    {id:'notifications', href:'/app/notifications', icon:'bell', label:'ty.notifications'},
+    {id:'profile', href:'/app/profile', icon:'person', label:'ty.profile'}
+  ].forEach(function(item) { %>
+  <a class="ty-bottom-item" href="<%= item.href %>"<% if (tySection === item.id) { %> aria-current="page"<% } %>>
+    <%- include('tangyou-icon', {icon:item.icon}) %><span><%= t(item.label) %></span>
+    <% if (item.id === 'notifications') { %><span class="ty-notification-badge" data-ty-notif-badge hidden></span><% } %>
+  </a>
+  <% }) %>
+</nav>

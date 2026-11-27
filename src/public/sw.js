@@ -2,7 +2,9 @@
 // __ASSET_VERSION__ is replaced server-side by ASSET_VERSION on every boot
 // so each deploy gets a fresh cache bucket and the old ones are evicted in activate().
 const CACHE = "bwc-shell-__ASSET_VERSION__";
-const SHELL = ["/", "/app", "/static/css/styles.css"];
+// Account pages carry calendar names and per-session CSRF/CSP values.
+// Cache only public assets; offline event data remains in event-store.js.
+const SHELL = ["/static/css/styles.css"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -13,9 +15,18 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((k) => k !== CACHE && k.startsWith("bwc-shell-")).map((k) => caches.delete(k)),
-    )),
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith("bwc-shell-")).map((k) => caches.delete(k)));
+      // Also scrub private HTML from the current bucket: a worker update
+      // can activate before an asset-version rebuild has changed its name.
+      // Other apps, IndexedDB and pending offline edits are untouched.
+      const cache = await caches.open(CACHE);
+      await Promise.all((await cache.keys()).map((request) => {
+        const url = new URL(request.url);
+        if (url.origin !== self.location.origin || !url.pathname.startsWith("/static/")) return cache.delete(request);
+      }));
+    })(),
   );
   self.clients.claim();
 });
@@ -136,14 +147,13 @@ self.addEventListener("fetch", (event) => {
       }),
     );
   } else {
-    // HTML: network-first. On network failure, fall back to cache,
-    // or to a friendly offline page if even the cache is empty.
+    // HTML: network-only with the anonymous offline recovery page.
+    // Never resurrect a previous account from legacy shell caches.
     // Don't cache the response — HTML carries per-request CSP nonces
     // and CSRF tokens, caching it serves the wrong nonce/csrf to a
     // later request and breaks every form on the page.
     event.respondWith(
-      fetch(req).catch(() =>
-        caches.match(req).then((c) => c || offlineHtml(req))),
+      fetch(req).catch(() => offlineHtml(req)),
     );
   }
 });

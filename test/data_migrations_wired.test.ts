@@ -16,7 +16,7 @@ import { readFileSync } from "node:fs";
 // 先去掉注释再找：被注释掉的调用不能让门禁通过（以前出过「注释里的字样骗过门禁」）。
 // 只认 // 行注释和 /* */ 块注释；字符串里恰好有 "//" 的地方（URL）这几个文件里没有调用要找。
 const stripComments = (src: string) => src.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:"'`])\/\/.*$/gm, "$1");
-const read = (p: string) => stripComments(readFileSync(new URL(p, import.meta.url).pathname, "utf8"));
+const read = (p: string) => stripComments(readFileSync(new URL(p, import.meta.url), "utf8"));
 
 describe("门禁自己：被注释掉的调用不算", () => {
   it("// 和 /* */ 里的 await runDataMigrations(db 都找不到", () => {

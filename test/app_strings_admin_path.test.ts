@@ -124,7 +124,7 @@ function iosApps(): { where: string; key: string }[] {
     const branches = [...src.matchAll(branch)];
     const mentions = src.split("\n").filter((l) => !/^\s*\/\//.test(l) && l.includes('"apps_disabled"')).length;
     expect(branches.length, `${f} 里有 ${mentions} 处 "apps_disabled"，只认出 ${branches.length} 处显示的是哪句`).toBe(mentions);
-    for (const m of branches) found.push({ where: path.relative(IOS_DIR, f), key: m[1]!.replace(/\\n/g, "\n") });
+    for (const m of branches) found.push({ where: path.relative(IOS_DIR, f).split(path.sep).join("/"), key: m[1]!.replace(/\\n/g, "\n") });
   }
   expect(found.length, "iOS 里一处 apps_disabled 都没找到 —— 判据瞎了").toBeGreaterThan(0);
   return found;

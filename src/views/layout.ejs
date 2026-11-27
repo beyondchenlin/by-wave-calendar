@@ -1,5 +1,11 @@
+<%
+  const tyPath = typeof currentPath === 'string' ? currentPath.split('?')[0] : '';
+  const tyShell = Boolean(typeof currentUser !== 'undefined' && currentUser && (tyPath === '/app' || tyPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
+  const tySection = tyPath === '/app/home' ? 'home' : (tyPath === '/app' || tyPath.startsWith('/app/calendars')) ? 'calendar' : tyPath.startsWith('/app/notifications') ? 'notifications' : 'profile';
+%>
 <!doctype html>
 <html lang="<%= typeof currentLocale !== 'undefined' ? currentLocale : 'zh-CN' %>"
+      data-tangyou="<%= tyShell ? 'true' : 'false' %>"
       data-theme="<%= typeof themePalette !== 'undefined' ? themePalette : 'indigo' %>"
       data-density="<%= typeof themeDensity !== 'undefined' ? themeDensity : 'comfortable' %>"
       data-mode-pref="<%= typeof themeMode !== 'undefined' ? themeMode : 'system' %>"
@@ -14,6 +20,19 @@
         light/dark preference). %>
     <meta name="theme-color" content="#f8fafc" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <%# 本机阅读字号偏好：在首屏样式加载前应用，避免页面先小字闪烁。仅影响当前浏览器，不上传健康或账户数据。 %>
+    <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
+      (function () {
+        try {
+          var value = Number(localStorage.getItem("bwc.readingScale") || "100");
+          if (!Number.isFinite(value)) value = 100;
+          value = Math.min(140, Math.max(100, Math.round(value)));
+          document.documentElement.style.fontSize = value + "%";
+          document.documentElement.setAttribute("data-reading-scale", String(value));
+          document.documentElement.setAttribute("data-reading-large", value >= 125 ? "true" : "false");
+        } catch (_e) { /* 浏览器禁用本地存储时使用默认字号 */ }
+      })();
+    </script>
     <%# Colour mode resolution — MUST run before the stylesheets below are
         applied, or a dark-mode user gets a white flash on every navigation.
         The server renders the saved preference into data-mode-pref (cookie
@@ -42,6 +61,7 @@
       })();
     </script>
     <meta name="csrf-token" content="<%= csrfToken %>" />
+    <meta name="bwc-account" content="<%= (typeof currentUser !== 'undefined' && currentUser) ? currentUser.id : ((typeof user !== 'undefined' && user) ? user.id : '') %>" />
     <title><%= title %> · <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %></title>
     <%# SEO / 分享卡片：公开页（首页、下载、支持、法律页）靠这几行在搜索
         结果和聊天软件里有个像样的摘要。页面可传 metaDescription 覆盖，
@@ -107,7 +127,15 @@
     <link rel="preload" as="script" href="/static/lib/purify.min.js?v=<%= v %>" />
     <link rel="preload" as="script" href="/static/lib/toastui-calendar.min.js?v=<%= v %>" />
     <% } %>
+    <% if (tyShell) { %>
+    <link rel="stylesheet" href="/static/tangyou.css?v=<%= v %>" />
+    <% if (typeof appShell !== 'undefined' && appShell) { %>
+    <link rel="stylesheet" href="/static/tangyou-calendar.css?v=<%= v %>" />
+    <% } %>
+    <% } %>
     <% const js = typeof jsBasePath !== 'undefined' ? jsBasePath : '/static'; %>
+    <script src="<%= js %>/reading-preferences.js?v=<%= v %>" defer></script>
+    <% if (tyShell) { %><script src="<%= js %>/tangyou-shell.js?v=<%= v %>" defer></script><% } %>
     <%# auth-guard first: wraps window.fetch before any app script runs, so an
         expired-session 401 bounces the user to /login instead of silently
         failing in place. %>
@@ -310,7 +338,11 @@
         <%- include('partials/lang-switcher') %>
       </div>
     <% } else { %>
+    <% if (tyShell) { %>
+      <%- include('partials/tangyou-header', {tySection:tySection}) %>
+    <% } else { %>
     <%- include('partials/nav', { user: user, siteName: typeof siteName !== 'undefined' ? siteName : 'ByWave-Calendar', siteLogoUrl: typeof siteLogoUrl !== 'undefined' ? siteLogoUrl : null }) %>
+    <% } %>
     <% if (typeof appShell !== 'undefined' && appShell) { %>
       <main class="flex-1 min-h-0 flex flex-col">
         <%- body %>
@@ -321,7 +353,7 @@
         <%- include('partials/banners') %>
         <%- body %>
       </main>
-      <footer class="mt-16 border-t border-slate-200 bg-white">
+      <footer class="mt-16 border-t border-slate-200 bg-white<%= tyShell ? ' ty-app-footer' : '' %>">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="flex items-center gap-3 flex-wrap">
             <span>© <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %> · <%= t("footer.copyrightSeparator") %></span>
@@ -350,6 +382,7 @@
       </footer>
     <% } %>
     <% if (typeof appShell !== 'undefined' && appShell) { %>
+
       <div id="bwc-app-strip" class="border-t border-slate-200 bg-white py-1.5 px-4 text-center text-[11px] text-slate-400">
         © <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %> · <%= t("footer.ourOpenSource") %>
         <% if (typeof icpNumber !== 'undefined' && icpNumber) { %>
@@ -358,6 +391,7 @@
       </div>
     <% } %>
     <% } %>
+    <% if (tyShell) { %><%- include('partials/tangyou-bottom-nav', {tySection:tySection}) %><% } %>
     <div id="toast-root" class="fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4 sm:items-end sm:right-4 sm:left-auto pointer-events-none"></div>
 
     <!-- Cmd+K command palette — available on every page so users can jump

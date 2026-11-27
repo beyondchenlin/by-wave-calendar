@@ -46,13 +46,13 @@ describe("源码里不存在「先 send 再 throw」", () => {
         if (!SENDS.test(line)) return;
         // send 之后若干行内出现 throw，就是这个形状。只看紧邻的几行，
         // 避免把「同一个函数里稍后另有一条独立的 throw」误判进来。
-        for (let j = i + 1; j < Math.min(i + 4, lines.length); j++) {
-          if (/^\s*}/.test(lines[j])) break;   // 出了这个块就不算
-          if (THROWS.test(lines[j])) {
+        for (const nextLine of lines.slice(i + 1, i + 4)) {
+          if (/^\s*}/.test(nextLine)) break;   // 出了这个块就不算
+          if (THROWS.test(nextLine)) {
             offenders.push(
               `${path.relative(process.cwd(), file)}:${i + 1}\n` +
               `    ${line.trim().slice(0, 100)}\n` +
-              `    ${lines[j].trim().slice(0, 100)}   ← 就是这里`,
+              `    ${nextLine.trim().slice(0, 100)}   ← 就是这里`,
             );
             break;
           }

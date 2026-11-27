@@ -1,0 +1,28 @@
+<div class="ty-page ty-profile">
+  <div class="ty-page-heading"><p class="ty-eyebrow"><%= t('ty.atYourPace') %></p><h1><%= t('ty.profile') %></h1><p class="ty-muted"><%= t('ty.profileDescription') %></p></div>
+  <section class="ty-card ty-profile-card" aria-labelledby="ty-account-name">
+    <div class="ty-avatar"><%- include('../partials/tangyou-icon', {icon:'person'}) %></div>
+    <div><h2 id="ty-account-name"><%= user.displayName || t('ty.account') %></h2><p class="ty-muted ty-account-email"><%= user.email %></p></div>
+    <a class="ty-button" href="/app/settings"><%= t('ty.accountSettings') %></a>
+  </section>
+  <div id="reading" class="ty-anchor"><%- include('../partials/reading-preferences', {readingId:'profile-reading'}) %></div>
+  <section class="ty-card ty-profile-links" aria-labelledby="ty-manage-heading">
+    <h2 id="ty-manage-heading"><%= t('ty.manage') %></h2>
+    <% [
+      {href:'/app/calendars', icon:'calendar', title:'ty.myCalendars', detail:'ty.myCalendarsHint'},
+      {href:'/app/settings/notifications', icon:'bell', title:'ty.reminders', detail:'ty.remindersHint'},
+      {href:'/app/settings/calendar-sync', icon:'calendar', title:'ty.sync', detail:'ty.syncHint'},
+      {href:'/app/settings/appearance', icon:'settings', title:'ty.appearance', detail:'ty.appearanceHint'},
+      {href:'/app/settings/security', icon:'shield', title:'ty.security', detail:'ty.securityHint'},
+      {href:'/app/shopping-lists', icon:'list', title:'nav.shoppingLists', detail:'ty.listsHint'},
+      {href:'/app/booking-links', icon:'calendar', title:'app.sidebar.bookingLinks', detail:'ty.bookingHint'}
+    ].forEach(function(item) { %>
+    <a class="ty-profile-link" href="<%= item.href %>"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:item.icon}) %></span><span><strong><%= t(item.title) %></strong><small class="ty-muted"><%= t(item.detail) %></small></span><%- include('../partials/tangyou-icon', {icon:'right'}) %></a>
+    <% }) %>
+    <% if (user.isAdmin) { %><a class="ty-profile-link" href="/admin"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'settings'}) %></span><span><strong><%= t('nav.admin') %></strong></span><%- include('../partials/tangyou-icon', {icon:'right'}) %></a><% } %>
+  </section>
+  <section class="ty-card ty-account-actions" aria-label="<%= t('ty.accountSettings') %>">
+    <div><h2><%= t('ty.language') %></h2><%- include('../partials/lang-switcher', {wide:true}) %></div>
+    <form method="post" action="/sign-out"><input type="hidden" name="_csrf" value="<%= csrfToken %>"/><button type="submit" class="ty-button"><%= t('nav.signOut') %></button></form>
+  </section>
+</div>

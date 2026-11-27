@@ -26,6 +26,7 @@ import { createHmac } from "node:crypto";
 import { writeFile, mkdir, rm } from "node:fs/promises";
 import { ensureSchema, resetDb, db, schema, makeUser, pg } from "./harness.js";
 import { newSessionId } from "../../src/lib/ids.js";
+import { viewI18nContext } from "./view_context.js";
 import { redirectFlash } from "./flash_helpers.js";
 
 process.env.PUBLIC_BASE_URL ??= "http://localhost:3000";
@@ -51,9 +52,9 @@ async function buildApp(): Promise<FastifyInstance> {
   await instance.register(view, {
     engine: { ejs }, root: VIEWS, propertyName: "view", options: { async: false },
     defaultContext: {
-      t: (key: string) => key, siteName: "ByWave Calendar", siteLogoUrl: null,
+      ...viewI18nContext(), siteName: "ByWave Calendar", siteLogoUrl: null,
       icpNumber: null, icpUrl: "", assetVersion: "test", jsBasePath: "/static/js",
-      cspNonce: "test-nonce", currentLocale: "zh-CN", locales: [], siteLocaleOptions: [],
+      cspNonce: "test-nonce",
       currentUser: null, themePalette: "indigo", themeDensity: "comfortable",
       currentPath: "/admin/client-release",
     },

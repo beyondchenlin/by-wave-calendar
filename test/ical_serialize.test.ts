@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import assert from "node:assert/strict";
 import { serializeEvent, parseEvent, type IcalEvent } from "../src/lib/ical.js";
 
 const D = (iso: string) => new Date(iso);
@@ -160,9 +161,11 @@ describe("parseEvent", () => {
     const parsed = parseEvent(ics);
     expect(parsed?.organizer).toBe("bob@example.com");
     expect(parsed?.attendees).toHaveLength(1);
-    expect(parsed?.attendees?.[0]?.email).toBe("alice@example.com");
-    expect(parsed?.attendees?.[0]?.partstat).toBe("ACCEPTED");
-    expect(parsed?.attendees?.[0]?.cn).toBe("Alice");
+    const attendee = parsed?.attendees?.[0];
+    assert.ok(attendee && typeof attendee === "object", "Parsed attendee must contain its parameters");
+    expect(attendee.email).toBe("alice@example.com");
+    expect(attendee.partstat).toBe("ACCEPTED");
+    expect(attendee.cn).toBe("Alice");
   });
 
   it("returns null for an empty or malformed body", () => {

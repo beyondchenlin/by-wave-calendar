@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import ejs from "ejs";
 import { JSDOM } from "jsdom";
 import { afterEach, describe, expect, it } from "vitest";
@@ -15,7 +16,7 @@ import type { GeoPackFetchJobState, GeoReleaseIndex } from "../src/lib/geo_relea
 const zh = makeT("zh-CN");
 const SHA_A = "a".repeat(64);
 const SHA_B = "b".repeat(64);
-const TEMPLATE = new URL("../src/views/admin/geo-packs.ejs", import.meta.url);
+const TEMPLATE = fileURLToPath(new URL("../src/views/admin/geo-packs.ejs", import.meta.url));
 
 const doms: JSDOM[] = [];
 afterEach(() => { for (const d of doms.splice(0)) d.window.close(); });
@@ -49,7 +50,7 @@ async function render(args: {
     sharedFiles: [],
   };
   const model = buildGeoPackPageModel({ t: zh, packs: args.packs, releaseIndex: args.releaseIndex, syncByFile: {} });
-  const html = await ejs.renderFile(TEMPLATE.pathname, {
+  const html = await ejs.renderFile(TEMPLATE, {
     t: zh, currentLocale: "zh-CN", csrfToken: "fake", flash: null,
     activeNav: "/admin/geo-packs",
     listing, provider: "pack", packDir: "/srv/geo-packs",
@@ -190,7 +191,7 @@ describe("admin geo-packs page (redesign)", () => {
   });
 
   it("template file itself carries no leftover card-wall markup for packs", () => {
-    const src = readFileSync(TEMPLATE.pathname, "utf8");
+    const src = readFileSync(TEMPLATE, "utf8");
     // 旧版每包一张 rounded-2xl 卡片的标志类不许回来（签发令牌的一次性警告框除外）
     expect(src.match(/rounded-2xl border/g)?.length ?? 0).toBe(1);
   });
