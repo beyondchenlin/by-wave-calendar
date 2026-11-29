@@ -17,9 +17,9 @@
       </a>
       <% }) %>
     </nav>
-    <div class="ty-header-actions">
-      <a class="ty-icon-button ty-home-search-link" href="/app/search"<% if (typeof tySection !== 'undefined' && tySection !== 'home') { %> data-bwc-search<% } %> aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %></a>
+    <div class="ty-header-actions" aria-label="<%= t('ty.shortcuts') %>">
       <%- include('tangyou-reading-popover') %>
+      <a class="ty-icon-button ty-utility-action ty-home-search-link" href="/app/search"<% if (typeof tySection !== 'undefined' && tySection !== 'home') { %> data-bwc-search<% } %> aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %><span><%= t('nav.search') %></span></a>
     </div>
     <% if (tySection === 'home') { %>
     <section class="ty-shortcuts" aria-label="<%= t('ty.shortcuts') %>">

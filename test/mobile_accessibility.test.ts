@@ -81,11 +81,14 @@ describe("糖友应用壳层与账户入口", () => {
 
     const search = document.querySelector('a[href="/app/search"]')!;
     expect(search.getAttribute("aria-label")).toBe("nav.search");
+    expect(search.textContent?.trim()).toBe("nav.search");
+    expect(search.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     expect(search.hasAttribute("data-bwc-search")).toBe(false);
     expect(document.querySelector("#bwc-notif-badge")?.closest("a")?.getAttribute("href")).toBe("/app/notifications");
     const fontButton = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
     expect(fontButton.tagName).toBe("BUTTON");
-    expect(fontButton.textContent).toBe("ty.fontShort");
+    expect(fontButton.textContent?.trim()).toBe("ty.fontShort");
+    expect(fontButton.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
     expect(fontButton.getAttribute("aria-expanded")).toBe("false");
     const popover = document.getElementById(fontButton.getAttribute("aria-controls")!)!;
     expect(popover.hidden).toBe(true);
@@ -101,7 +104,8 @@ describe("糖友应用壳层与账户入口", () => {
     const document = mount(render("partials/tangyou-header.ejs", { tySection: section }));
     expect(document.querySelector('a[href="/app/search"][data-bwc-search]')?.getAttribute("aria-label")).toBe("nav.search");
     const fontToggle = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
-    expect(fontToggle.textContent).toBe("ty.fontShort");
+    expect(fontToggle.textContent?.trim()).toBe("ty.fontShort");
+    expect(document.querySelector('a[href="/app/search"][data-bwc-search]')?.textContent?.trim()).toBe("nav.search");
     expect(fontToggle.getAttribute("aria-controls")).toBe("ty-reading-popover");
     const popover = document.getElementById("ty-reading-popover")!;
     expect(popover.hidden).toBe(true);

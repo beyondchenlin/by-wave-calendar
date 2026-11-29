@@ -1093,8 +1093,11 @@ describe("home responsive declarations and explicit width budgets", () => {
     expect(result, "Missing declaration: " + selector + " / " + property + " / " + scopes.join(" > ")).not.toBe("");
     return result;
   }
-  function pixels(length: string, fontSize: number, containerWidth = 0) {
-    const unitPixels = (amount: string, unit = "px") => Number(amount) * (unit === "em" || unit === "rem" ? fontSize : unit === "cqw" || unit === "vw" ? containerWidth / 100 : 1);
+  function pixels(length: string, fontSize: number, containerWidth = 0, viewportWidth = containerWidth) {
+    const unitPixels = (amount: string, unit = "px") => Number(amount) * (
+      unit === "em" || unit === "rem" ? fontSize :
+      unit === "cqw" ? containerWidth / 100 : unit === "vw" ? viewportWidth / 100 : 1
+    );
     const simple = /^([\d.]+)(px|em|rem|cqw|vw)?$/.exec(length);
     if (simple) return unitPixels(simple[1]!, simple[2] || "px");
     const fluid = /^clamp\(([\d.]+)(px|em|rem),([\d.]+)(px|em|rem|cqw|vw),([\d.]+)(px|em|rem)\)$/.exec(length);
@@ -1134,16 +1137,34 @@ describe("home responsive declarations and explicit width budgets", () => {
 
   it.each([
     { viewport: 896, scale: 140 }, { viewport: 1024, scale: 100 },
-    { viewport: 1024, scale: 130 }, { viewport: 1280, scale: 130 },
-    { viewport: 1440, scale: 130 },
+    { viewport: 1024, scale: 130 }, { viewport: 1040, scale: 100 },
+    { viewport: 1120, scale: 100 }, { viewport: 1239, scale: 100 },
+    { viewport: 1280, scale: 100 }, { viewport: 1280, scale: 130 },
+    { viewport: 1440, scale: 100 }, { viewport: 1440, scale: 130 },
+    { viewport: 1440, scale: 140 }, { viewport: 1680, scale: 100 },
+    { viewport: 1920, scale: 130 },
   ])("retains 44px month and brand targets in the appropriate layout at $viewport px / $scale percent", ({ viewport, scale }) => {
     const fontSize = 16 * scale / 100;
-    const containerWidth = viewport - 15;
+    const bodyWidth = viewport - 15;
+    const shell = "body:has(.ty-home-header)";
+    const main = shell + " > main";
+    const header = shell + " > header.ty-header";
+    // Media-query em units use the initial font size, while the rail's em
+    // length and the main container's em queries follow the reading setting.
+    const railScope = viewport >= 90 * 16 ? ["media:(min-width:90em)"] : desktopScope;
+    expect(value(header, "width", desktopScope)).toBe("var(--ty-sidebar-width)");
+    expect(value(main, "margin-left", desktopScope)).toBe("var(--ty-sidebar-width)");
+    expect(value(main, "width", desktopScope)).toBe("calc(100% - var(--ty-sidebar-width))");
+    const sidebar = pixels(value(shell, "--ty-sidebar-width", railScope), fontSize);
+    const containerWidth = bodyWidth - sidebar;
     const containerEm = containerWidth / fontSize;
-    const sidebar = pixels(value(".ty-home-header", "width", desktopScope), fontSize);
-    const layoutPadding = value(".ty-home-layout", "padding", desktopScope).split(" ");
-    const horizontalPadding = pixels(layoutPadding[1]!, fontSize, containerWidth - sidebar);
-    const mainWidth = containerWidth - sidebar - 2 * horizontalPadding;
+    const tabletColumns = [...desktopScope, "container:ty-shell (min-width:64em) and (max-width:79.999em)"];
+    const fluidColumns = [...desktopScope, "container:ty-shell (min-width:80em)"];
+    const layoutScope = containerEm >= 80 ? fluidColumns : desktopScope;
+    const layoutPadding = value(".ty-home-layout", "padding", layoutScope).split(" ");
+    const horizontalPadding = pixels(layoutPadding[1]!, fontSize, containerWidth, viewport);
+    const availableWidth = containerWidth - 2 * horizontalPadding;
+    const gap = pixels(value(".ty-home-layout", "gap", layoutScope), fontSize, containerWidth, viewport);
     const monthPadding = pixels(value(".ty-home .ty-month", "padding").split(" ")[1]!, fontSize);
     const border = pixels(value(".ty-card", "border").split(" ")[0]!, fontSize);
     const minimumTarget = pixels(value(".ty-month-day", "min-width"), fontSize);
@@ -1151,26 +1172,27 @@ describe("home responsive declarations and explicit width budgets", () => {
     if (containerEm < 64) {
       expect(value(".ty-home-layout", "grid-template-columns", desktopScope)).toBe("minmax(0,1fr)");
       expect(value(".ty-home-layout", "grid-template-areas", desktopScope)).toBe('"next" "week" "agenda" "month"');
-      monthWidth = mainWidth;
+      monthWidth = availableWidth;
+    } else if (containerEm < 80) {
+      expect(value(".ty-home-layout", "grid-template-columns", tabletColumns)).toBe("minmax(0,1.7fr) minmax(0,1fr)");
+      monthWidth = (availableWidth - gap) / 2.7;
+      expect(value(".ty-home-layout", "grid-template-areas", tabletColumns)).toBe('"next next" "week week" "agenda month"');
     } else {
-      const tabletColumns = [...desktopScope, "container:ty-shell (min-width:64em) and (max-width:79.999em)"];
-      const fluidColumns = [...desktopScope, "container:ty-shell (min-width:80em)"];
-      const columns = value(".ty-home-layout", "grid-template-columns", tabletColumns);
-      if (containerEm < 80) {
-        expect(columns).toBe("minmax(0,1.7fr) minmax(0,1fr)");
-        monthWidth = mainWidth / 2.7;
-        expect(value(".ty-home-layout", "grid-template-areas", tabletColumns)).toBe('"next next" "week week" "agenda month"');
-      } else {
-        const fluid = /^minmax\(0,clamp\(([\d.]+em),([\d.]+cqw),([\d.]+em)\)\) minmax\(0,1fr\)$/.exec(value(".ty-home-layout", "grid-template-columns", fluidColumns));
-        expect(fluid).not.toBeNull();
-        monthWidth = pixels("clamp(" + fluid![1] + "," + fluid![2] + "," + fluid![3] + ")", fontSize, mainWidth);
-        expect(value(".ty-home-layout", "grid-template-areas", fluidColumns)).toBe('"next week" "month agenda" "overview agenda"');
-      }
+      const fluid = /^minmax\(0,clamp\(([\d.]+em),([\d.]+cqw),([\d.]+em)\)\) minmax\(0,1fr\)$/.exec(value(".ty-home-layout", "grid-template-columns", fluidColumns));
+      expect(fluid).not.toBeNull();
+      monthWidth = pixels("clamp(" + fluid![1] + "," + fluid![2] + "," + fluid![3] + ")", fontSize, containerWidth, viewport);
+      expect(monthWidth + gap).toBeLessThan(availableWidth);
+      expect(value(".ty-home-layout", "grid-template-areas", fluidColumns)).toBe('"next week" "month agenda" "overview agenda"');
     }
     expect(minimumTarget).toBeGreaterThanOrEqual(44);
     expect((monthWidth - 2 * monthPadding - 2 * border) / 7).toBeGreaterThanOrEqual(minimumTarget);
     expect(pixels(value(".ty-home-header .ty-brand", "min-width"), fontSize)).toBeGreaterThanOrEqual(44);
     expect(pixels(value(".ty-home-header .ty-brand", "min-height"), fontSize)).toBeGreaterThanOrEqual(44);
+  });
+
+  it("keeps viewport and available-container units distinct in width budgets", () => {
+    expect(pixels("2vw", 16, 825, 1040)).toBeCloseTo(20.8);
+    expect(pixels("2cqw", 16, 825, 1040)).toBeCloseTo(16.5);
   });
 
   it("confines the desktop board's minimum column width to the board scroller", () => {
@@ -1183,12 +1205,12 @@ describe("home responsive declarations and explicit width budgets", () => {
     expect(value(".ty-home-layout", "max-width", desktopScope)).toBe("none");
   });
 
-  it("uses a single em-based shell container and displays only one weekday label", () => {
+  it("queries the main content width at every reading size and displays only one weekday label", () => {
     const shells: string[] = [];
     stylesheet.walkDecls("container", declaration => {
       if (/^ty-shell\s*\//.test(declaration.value)) shells.push((declaration.parent as Rule).selector);
     });
-    expect(shells).toEqual(["body:has(#tangyou-home)"]);
+    expect(shells).toEqual(['html[data-tangyou="true"] body > main:has(#tangyou-home)']);
     expect(value(".ty-weekday-narrow", "display")).toBe("none");
     expect(value(".ty-weekday-full", "display", ["container:ty-shell (max-width:26em)"])).toBe("none");
     expect(value(".ty-weekday-narrow", "display", ["container:ty-shell (max-width:26em)"])).toBe("inline");

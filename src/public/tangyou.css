@@ -172,22 +172,15 @@ html[data-tangyou="true"] .ty-app-footer { margin-top:40px; }
 .ty-reading-reset { margin-top: 16px; }
 .ty-reading :is(button, input):focus-visible { outline: 3px solid var(--ty-green, #47785d); outline-offset: 3px; }
 
-/* Home redesign: one event/date tree is laid out for both viewport families.
-   The device boundary is physical; container em breakpoints follow reading size. */
+/* Home redesign: one event/date tree serves both viewport families.
+   Content queries measure the space beside the rail at the current reading size. */
 body:has(#tangyou-home) {
-  container: ty-shell / inline-size;
   --ty-next-bg: rgb(var(--brand-700));
   --ty-next-ink: #fff;
   --ty-home-fab-size: 56px;
   --ty-home-fab-gap: 8px;
 }
 html[data-theme="emerald"] body:has(#tangyou-home) { --ty-next-bg:rgb(var(--brand-600)); }
-body:has(#tangyou-home) > main {
-  width:100%;
-  max-width:none;
-  margin:0;
-  padding:0;
-}
 body:has(#tangyou-home) .ty-app-footer { display:none; }
 .ty-home { max-width:none; margin-inline:auto; min-width:0; width:100%; font-size:1rem; }
 .ty-home [hidden], .ty-home-header [hidden] { display:none!important; }
@@ -326,8 +319,8 @@ body:has(#tangyou-home) .ty-app-footer { display:none; }
 .ty-more-reading .ty-icon { width:1em; height:1em; }
 
 
-/* The body is the only ty-shell container: em breakpoints follow reading size. */
-html[data-tangyou="true"] body > main:has(#tangyou-home) { padding:0; }
+/* Query only the available content width; the shared rail sits outside this container. */
+html[data-tangyou="true"] body > main:has(#tangyou-home) { container:ty-shell / inline-size; padding:0; }
 .ty-home .ty-next-card.is-empty { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.35em .6em; padding:.65em .9em; }
 .ty-next-card.is-empty .ty-next-label { flex:0 0 auto; }
 .ty-next-card.is-empty .ty-next-status { padding:0; font-weight:500; font-size:.875em; color:var(--ty-muted); }
@@ -373,23 +366,6 @@ html[data-tangyou="true"] body > main:has(#tangyou-home) { padding:0; }
   html[data-tangyou="true"]:has(#tangyou-home) { --ty-nav-height:0px; }
 }
 @media (min-width:56em) {
-  body:has(#tangyou-home) > main { width:calc(100% - 4.75em); margin-left:4.75em; }
-  .ty-home-header { position:fixed; inset:0 auto 0 0; width:4.75em; border-right:1px solid var(--ty-line); background:var(--ty-paper); }
-  .ty-home-header .ty-header-inner { flex-direction:column; align-items:center; justify-content:flex-start; width:100%; height:100%; padding:1em .5em; gap:.75em; }
-  .ty-home-header .ty-brand { margin:0; }
-  .ty-home-header .ty-brand-name,.ty-home-header .ty-nav-label { display:none; }
-  .ty-home-header .ty-desktop-nav { display:flex; flex-direction:column; flex-wrap:nowrap; order:initial; width:100%; gap:.25em; }
-  .ty-home-header .ty-desktop-nav a { position:relative; justify-content:center; gap:.65em; min-width:44px; min-height:max(44px,2.9em); padding:.55em 0; border-radius:.8em; }
-  .ty-home-header .ty-desktop-nav .ty-icon { width:1.3em; height:1.3em; }
-  .ty-home-header .ty-desktop-nav .ty-notification-badge { position:absolute; top:.1em; right:0; margin:0; font-size:.8125rem; }
-  .ty-home-header .ty-header-actions { margin:0; align-self:center; padding:0; }
-  .ty-home-header .ty-font-link { padding:.45em; }
-  .ty-home-header .ty-home-search-link { display:none; }
-  .ty-home-header .ty-reading-popover { right:auto; left:0; top:calc(100% + .4em); bottom:auto; }
-  .ty-home-header .ty-shortcuts { display:none; }
-  .ty-shortcuts h2 { margin:0 0 .5em; font-size:1em; font-weight:600; }
-  .ty-shortcuts p { display:flex; align-items:center; gap:.5em; margin:.3em 0 0; line-height:1.7; }
-  .ty-shortcuts kbd { min-width:1.35em; display:inline-block; padding:0 .3em; border:1px solid var(--ty-line); border-bottom-width:2px; border-radius:4px; background:var(--ty-bg); font:inherit; text-align:center; }
   .ty-home-top { padding:clamp(.7em,1.1vw,1.4em) clamp(1em,2vw,2.5em); gap:clamp(.5em,1vw,1.2em); border-bottom:1px solid var(--ty-line); width:100%; max-width:none; margin-inline:0; }
   .ty-home-greeting { flex:0 1 14em; }
   .ty-home .ty-home-greeting h1 { font-size:1.25em; }
@@ -446,18 +422,6 @@ html[data-tangyou="true"] body > main:has(#tangyou-home) { padding:0; }
     .ty-home .ty-next-note { margin-top:.5em; }
     .ty-home .ty-next-actions { margin-top:.8em; flex-wrap:wrap; }
   }
-  @container ty-shell (min-width:90em) {
-    body:has(#tangyou-home) > main { width:calc(100% - 14em); margin-left:14em; }
-    .ty-home-header { width:14em; }
-    .ty-home-header .ty-header-inner { align-items:stretch; padding:1.2em .8em; }
-    .ty-home-header .ty-brand { margin-inline:.3em; }
-    .ty-home-header .ty-brand-name,.ty-home-header .ty-nav-label { display:inline; }
-    .ty-home-header .ty-desktop-nav a { justify-content:flex-start; padding:.6em .8em; }
-    .ty-home-header .ty-desktop-nav .ty-notification-badge { position:static; margin-left:auto; border:0; }
-    .ty-home-header .ty-header-actions { margin-top:auto; align-self:flex-start; }
-    .ty-home-header .ty-reading-popover { top:auto; bottom:calc(100% + .4em); }
-    .ty-home-header .ty-shortcuts { display:block; margin:0 .3em; padding-top:.75em; border-top:1px solid var(--ty-line); color:var(--ty-muted); font-size:.8125rem; }
-  }
 }
 
 /* Short desktop screens keep readable previews and the selected-day heading visible. */
@@ -478,11 +442,55 @@ html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) { bo
 html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) input { color:var(--ty-ink); }
 html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) input::placeholder { color:var(--ty-muted); }
 
-/* Shared Tangyou shell: identical primary navigation on home, calendar, notifications and profile. */
+/* Shared Tangyou shell: one geometry source for all pages and reading sizes. */
+body:has(.ty-home-header) > main {
+  width:100%;
+  max-width:none;
+  margin:0;
+}
+
+/* Named utilities use the same quiet treatment as the primary navigation. */
+.ty-home-header .ty-utility-action,
+.ty-home-header .ty-header-actions .ty-font-link {
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:.65em;
+  min-width:44px;
+  min-height:48px;
+  padding:.6em .8em;
+  border:0;
+  border-radius:12px;
+  background:transparent;
+  color:var(--ty-muted);
+  font:inherit;
+  font-weight:550;
+  line-height:1.4;
+  text-decoration:none;
+  text-align:left;
+  white-space:nowrap;
+  box-shadow:none;
+}
+.ty-home-header .ty-utility-action .ty-icon {
+  width:1.3em;
+  height:1.3em;
+  flex:0 0 auto;
+}
+.ty-home-header .ty-utility-action:hover,
+.ty-home-header .ty-header-actions .ty-font-link:hover {
+  background:var(--ty-soft);
+  color:var(--ty-accent);
+  filter:none;
+}
+.ty-home-header .ty-reading-wrap { width:100%; }
+.ty-home-header .ty-reading-wrap > .ty-font-link { width:100%; }
+.ty-home-header .ty-home-search-link { width:100%; min-width:0; }
+
 @media (min-width:56em) {
+  body:has(.ty-home-header) { --ty-sidebar-width:12.5em; }
   body:has(.ty-home-header) > main {
-    width:calc(100% - 4.75em);
-    margin-left:4.75em;
+    width:calc(100% - var(--ty-sidebar-width));
+    margin-left:var(--ty-sidebar-width);
     min-width:0;
   }
   body:has(.ty-home-header) > .ty-header,
@@ -490,7 +498,7 @@ html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) inpu
     position:fixed;
     inset:0 auto 0 0;
     z-index:40;
-    width:4.75em;
+    width:var(--ty-sidebar-width);
     min-height:100vh;
     border-right:1px solid var(--ty-line);
     border-bottom:0;
@@ -499,18 +507,18 @@ html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) inpu
   .ty-home-header .ty-header-inner {
     display:flex;
     flex-direction:column;
-    align-items:center;
+    align-items:stretch;
     justify-content:flex-start;
     width:100%;
     height:100%;
     max-width:none;
     min-height:0;
-    padding:1em .5em;
+    padding:1.1em .8em;
     margin:0;
     gap:.75em;
   }
-  .ty-home-header .ty-brand { justify-content:center; width:100%; margin:0; }
-  .ty-home-header .ty-brand-name { display:none; }
+  .ty-home-header .ty-brand { justify-content:flex-start; width:100%; margin:0; padding-inline:.3em; }
+  .ty-home-header .ty-brand-name,.ty-home-header .ty-nav-label { display:inline; }
   .ty-home-header .ty-desktop-nav {
     display:flex;
     flex-direction:column;
@@ -522,85 +530,93 @@ html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) inpu
   .ty-home-header .ty-desktop-nav a {
     position:relative;
     display:flex;
-    justify-content:center;
+    justify-content:flex-start;
     align-items:center;
     min-width:44px;
     min-height:48px;
-    padding:.55em 0;
+    padding:.6em .8em;
     border-radius:.8em;
     gap:.55em;
   }
   .ty-home-header .ty-desktop-nav a .ty-icon { width:1.3em; height:1.3em; }
-  .ty-home-header .ty-nav-label { display:none; }
   .ty-home-header .ty-desktop-nav .ty-notification-badge {
-    position:absolute;
-    top:.1em;
-    right:0;
-    margin:0;
+    position:static;
+    margin-left:auto;
+    border:0;
     font-size:.8125rem;
   }
   .ty-home-header .ty-header-actions {
     display:flex;
     flex-direction:column;
-    align-items:center;
-    margin:0;
+    align-items:stretch;
+    align-self:stretch;
+    width:100%;
+    margin:.75em 0 0;
     padding:0;
-    gap:.4em;
+    gap:.25em;
   }
-  .ty-home-header .ty-home-search-link { display:inline-flex; }
+  .ty-home-header .ty-reading-popover {
+    top:auto;
+    right:auto;
+    bottom:0;
+    left:calc(100% + .5em);
+  }
   .ty-home-header .ty-shortcuts { display:none; }
+  .ty-shortcuts h2 { margin:0 0 .5em; font-size:1em; font-weight:600; }
+  .ty-shortcuts p { display:flex; align-items:center; gap:.5em; margin:.3em 0 0; line-height:1.7; }
+  .ty-shortcuts kbd { min-width:1.35em; display:inline-block; padding:0 .3em; border:1px solid var(--ty-line); border-bottom-width:2px; border-radius:4px; background:var(--ty-bg); font:inherit; text-align:center; }
   body:has(#calendar-app) #calendar-app > header { top:0; }
   body:has(#calendar-app) #calendar-app { min-width:0; }
-  body:has(.ty-home-header) > main > .ty-page {
-    width:100%;
-    max-width:1440px;
-    margin-inline:auto;
-  }
-}
-@media (min-width:90em) {
-  body:has(.ty-home-header) > main { width:calc(100% - 14em); margin-left:14em; }
-  body:has(.ty-home-header) > .ty-header,
-  body:has(.ty-home-header) > header.ty-header { width:14em; }
-  .ty-home-header .ty-header-inner { align-items:stretch; padding:1.2em .8em; }
-  .ty-home-header .ty-brand { justify-content:flex-start; padding-inline:.3em; }
-  .ty-home-header .ty-brand-name,.ty-home-header .ty-nav-label { display:inline; }
-  .ty-home-header .ty-desktop-nav a { justify-content:flex-start; padding:.6em .8em; }
-  .ty-home-header .ty-desktop-nav .ty-notification-badge { position:static; margin-left:auto; border:0; }
-  .ty-home-header .ty-header-actions { flex-direction:row; align-self:flex-start; margin-top:auto; }
-  .ty-home-header .ty-shortcuts { display:block; margin:0 .3em; padding-top:.75em; border-top:1px solid var(--ty-line); color:var(--ty-muted); font-size:.8125rem; }
-}
-@media (min-width:120em) {
-  body:has(.ty-home-header) > main > .ty-page { width:100%; max-width:none; }
-  body:has(#calendar-app) #calendar-app { max-width:none; }
-}
-@media (max-width:699px) {
-  .ty-home-header .ty-desktop-nav { display:none; }
-  .ty-home-header .ty-header-inner { flex-direction:row; }
-  .ty-home-header .ty-header-actions { flex-direction:row; }
-  .ty-home-header .ty-home-search-link { display:inline-flex; }
-}
-
-/* The app shell's old max-w-6xl wrapper must not pin content to the left
-   after the desktop sidebar is introduced. Let each page own its inner
-   max-width and center that content in the full remaining viewport. */
-@media (min-width:56em) {
-  body:has(.ty-home-header) > main {
-    max-width:none;
-  }
   body:has(.ty-home-header) > main > .ty-page {
     width:100%;
     max-width:none;
     margin-inline:0;
   }
 }
+@media (min-width:90em) {
+  body:has(.ty-home-header) { --ty-sidebar-width:14em; }
+  .ty-home-header .ty-shortcuts { display:block; margin:0 .3em; padding-top:.75em; border-top:1px solid var(--ty-line); color:var(--ty-muted); font-size:.8125rem; }
+}
 @media (min-width:120em) {
-  body:has(.ty-home-header) > main > .ty-page {
-    width:100%;
-    max-width:none;
-  }
+  body:has(#calendar-app) #calendar-app { max-width:none; }
 }
 
-/* Tablet navigation sits in the shared top bar; do not hide both nav systems. */
+/* Mobile popovers anchor to both utilities, keeping their right edge in view. */
+@media (max-width:55.999em) {
+  .ty-home-header .ty-header-actions {
+    position:relative;
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    width:auto;
+    margin:0;
+    gap:.1em;
+  }
+  .ty-home-header .ty-reading-wrap { position:static; width:auto; }
+  .ty-home-header .ty-utility-action,
+  .ty-home-header .ty-header-actions .ty-font-link {
+    width:auto;
+    min-height:44px;
+    padding:.4em .5em;
+    gap:.3em;
+    border-radius:10px;
+    font-size:.9em;
+  }
+  .ty-home-header .ty-utility-action .ty-icon { width:1.15em; height:1.15em; }
+  .ty-home-header .ty-home-search-link { width:auto; min-width:0; }
+  .ty-home-header .ty-reading-popover {
+    top:calc(100% + .4em);
+    right:0;
+    bottom:auto;
+    left:auto;
+  }
+}
+@media (max-width:699px) {
+  .ty-home-header .ty-desktop-nav { display:none; }
+  .ty-home-header .ty-header-inner { flex-direction:row; }
+}
+
+/* Tablet navigation stays above the content; phones keep four bottom tabs. */
 @media (min-width:43.75em) and (max-width:55.999em) {
   .ty-home-header .ty-header-inner {
     width:100%;
@@ -623,16 +639,9 @@ html[data-tangyou="true"] :is(.ty-calendar-quickadd,.ty-calendar-quickfill) inpu
     padding:.45em .7em;
   }
   .ty-home-header .ty-nav-label { display:inline; }
-  .ty-home-header .ty-header-actions {
-    display:flex;
-    flex-direction:row;
-    margin-left:auto;
-  }
 }
 
-/* Empty desktop week cells: keep the weekday at the top and center the date
-   number in the unused agenda area. Populated days retain the top-aligned
-   date header and event preview list. */
+/* Empty week cells center the date without moving populated event previews. */
 @media (min-width:56em) {
   .ty-date-button.is-empty-day .ty-date-number {
     margin-block:auto;

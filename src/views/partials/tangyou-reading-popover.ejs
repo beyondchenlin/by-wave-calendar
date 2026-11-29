@@ -1,6 +1,6 @@
 <% const popoverId = typeof readingPopoverId !== "undefined" ? readingPopoverId : "ty-reading-popover"; %>
 <div class="ty-reading-wrap">
-  <button type="button" class="ty-font-link" data-reading-toggle="<%= popoverId %>" aria-controls="<%= popoverId %>" aria-expanded="false" aria-haspopup="dialog"><%= t('ty.fontShort') %></button>
+  <button type="button" class="ty-font-link ty-utility-action" data-reading-toggle="<%= popoverId %>" aria-controls="<%= popoverId %>" aria-expanded="false" aria-haspopup="dialog"><%- include('tangyou-icon', {icon:'text'}) %><span><%= t('ty.fontShort') %></span></button>
   <section id="<%= popoverId %>" class="ty-reading-popover" data-reading-controls data-reading-popover hidden role="dialog" aria-labelledby="<%= popoverId %>-title">
     <h2 id="<%= popoverId %>-title"><%= t('reading.title') %></h2>
     <% [{value:100,label:'ty.fontStandard'},{value:115,label:'ty.fontLarge'},{value:130,label:'ty.fontExtraLarge'}].forEach(function(preset) { %>
