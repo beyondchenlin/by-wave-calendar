@@ -238,6 +238,7 @@ describe("home loading failures and navigation", () => {
     expect(app.get("ty-agenda-status").textContent).toBe(copy["ty.loadError"]);
     expect(app.get("ty-agenda-status").textContent).not.toContain(copy["ty.emptyTitle"]);
     expect(app.get("ty-retry").hidden).toBe(false);
+    expect(app.dayButton("2026-11-27").classList.contains("is-empty-day")).toBe(false);
 
     app.fetch.mockResolvedValueOnce(response({ calendars: owned, events: [event("retried", "2026-11-27")] }));
     app.click("ty-retry");
@@ -246,6 +247,8 @@ describe("home loading failures and navigation", () => {
     expect(app.get("ty-week-total").textContent).toBe("1");
     expect(app.get("ty-retry").hidden).toBe(true);
     expect(app.get("ty-agenda-status").hidden).toBe(true);
+    expect(app.dayButton("2026-11-27").classList.contains("is-empty-day")).toBe(false);
+    expect(app.dayButton("2026-11-26").classList.contains("is-empty-day")).toBe(true);
     expect(app.fetch).toHaveBeenCalledTimes(2);
     expect(app.fetch.mock.calls[0]![1]?.credentials).toBe("same-origin");
     expect(app.fetch.mock.calls[0]![1]?.cache).toBe("no-store");
@@ -577,6 +580,8 @@ describe("home week board, month and access boundaries", () => {
     expect(app.dayButton("2026-11-27").querySelector(".ty-day-count")?.textContent).toBe("3 项");
     expect(app.dayButton("2026-11-28").querySelector(".ty-day-count")?.textContent).toBe("");
     expect(app.dayButton("2026-11-28").getAttribute("aria-label")).toContain("0 项");
+    expect(app.dayButton("2026-11-28").classList.contains("is-empty-day")).toBe(true);
+    expect(app.dayButton("2026-11-27").classList.contains("is-empty-day")).toBe(false);
     app.select("2026-11-28");
     expect(app.get("ty-selected-total").textContent).toBe("0");
   });
@@ -1088,10 +1093,13 @@ describe("home responsive declarations and explicit width budgets", () => {
     expect(result, "Missing declaration: " + selector + " / " + property + " / " + scopes.join(" > ")).not.toBe("");
     return result;
   }
-  function pixels(length: string, fontSize: number) {
-    const parsed = /^([\d.]+)(px|em|rem)?$/.exec(length);
-    expect(parsed, "Unresolved declared length: " + length).not.toBeNull();
-    return Number(parsed![1]) * (parsed![2] === "em" || parsed![2] === "rem" ? fontSize : 1);
+  function pixels(length: string, fontSize: number, containerWidth = 0) {
+    const unitPixels = (amount: string, unit = "px") => Number(amount) * (unit === "em" || unit === "rem" ? fontSize : unit === "cqw" || unit === "vw" ? containerWidth / 100 : 1);
+    const simple = /^([\d.]+)(px|em|rem|cqw|vw)?$/.exec(length);
+    if (simple) return unitPixels(simple[1]!, simple[2] || "px");
+    const fluid = /^clamp\(([\d.]+)(px|em|rem),([\d.]+)(px|em|rem|cqw|vw),([\d.]+)(px|em|rem)\)$/.exec(length);
+    expect(fluid, "Unresolved declared length: " + length).not.toBeNull();
+    return Math.min(unitPixels(fluid![5]!, fluid![6]!), Math.max(unitPixels(fluid![1]!, fluid![2]!), unitPixels(fluid![3]!, fluid![4]!)));
   }
   const mobileScope = ["media:(max-width:55.999em)"];
   const mobileNavScope = ["media:(max-width:699px)"];
@@ -1134,7 +1142,7 @@ describe("home responsive declarations and explicit width budgets", () => {
     const containerEm = containerWidth / fontSize;
     const sidebar = pixels(value(".ty-home-header", "width", desktopScope), fontSize);
     const layoutPadding = value(".ty-home-layout", "padding", desktopScope).split(" ");
-    const horizontalPadding = pixels(layoutPadding[1]!, fontSize);
+    const horizontalPadding = pixels(layoutPadding[1]!, fontSize, containerWidth - sidebar);
     const mainWidth = containerWidth - sidebar - 2 * horizontalPadding;
     const monthPadding = pixels(value(".ty-home .ty-month", "padding").split(" ")[1]!, fontSize);
     const border = pixels(value(".ty-card", "border").split(" ")[0]!, fontSize);
@@ -1143,13 +1151,21 @@ describe("home responsive declarations and explicit width budgets", () => {
     if (containerEm < 64) {
       expect(value(".ty-home-layout", "grid-template-columns", desktopScope)).toBe("minmax(0,1fr)");
       expect(value(".ty-home-layout", "grid-template-areas", desktopScope)).toBe('"next" "week" "agenda" "month"');
-      monthWidth = Math.min(mainWidth, pixels(value(".ty-home .ty-month", "max-width", desktopScope), fontSize));
+      monthWidth = mainWidth;
     } else {
-      const scopes = [...desktopScope, "container:ty-shell (min-width:64em) and (max-width:79.999em)"];
-      const columns = /^minmax\(0,1fr\) max\(([\d.]+em),([\d.]+px)\)$/.exec(value(".ty-home-layout", "grid-template-columns", scopes));
-      expect(columns).not.toBeNull();
-      monthWidth = Math.max(pixels(columns![1]!, fontSize), pixels(columns![2]!, fontSize));
-      expect(value(".ty-home-layout", "grid-template-areas", scopes)).toBe('"next next" "week week" "agenda month"');
+      const tabletColumns = [...desktopScope, "container:ty-shell (min-width:64em) and (max-width:79.999em)"];
+      const fluidColumns = [...desktopScope, "container:ty-shell (min-width:80em)"];
+      const columns = value(".ty-home-layout", "grid-template-columns", tabletColumns);
+      if (containerEm < 80) {
+        expect(columns).toBe("minmax(0,1.7fr) minmax(0,1fr)");
+        monthWidth = mainWidth / 2.7;
+        expect(value(".ty-home-layout", "grid-template-areas", tabletColumns)).toBe('"next next" "week week" "agenda month"');
+      } else {
+        const fluid = /^minmax\(0,clamp\(([\d.]+em),([\d.]+cqw),([\d.]+em)\)\) minmax\(0,1fr\)$/.exec(value(".ty-home-layout", "grid-template-columns", fluidColumns));
+        expect(fluid).not.toBeNull();
+        monthWidth = pixels("clamp(" + fluid![1] + "," + fluid![2] + "," + fluid![3] + ")", fontSize, mainWidth);
+        expect(value(".ty-home-layout", "grid-template-areas", fluidColumns)).toBe('"next week" "month agenda" "overview agenda"');
+      }
     }
     expect(minimumTarget).toBeGreaterThanOrEqual(44);
     expect((monthWidth - 2 * monthPadding - 2 * border) / 7).toBeGreaterThanOrEqual(minimumTarget);
@@ -1158,13 +1174,13 @@ describe("home responsive declarations and explicit width budgets", () => {
   });
 
   it("confines the desktop board's minimum column width to the board scroller", () => {
-    expect(value(".ty-week-days", "grid-template-columns", desktopScope)).toBe("repeat(7,minmax(6.25em,1fr))");
+    expect(value(".ty-week-days", "grid-template-columns", desktopScope)).toBe("repeat(7,minmax(0,1fr))");
     expect(value(".ty-week-scroll", "overflow-x", desktopScope)).toBe("auto");
     expect(value(".ty-week-scroll", "max-width")).toBe("100%");
     expect(value(".ty-home-layout", "grid-template-columns", [...desktopScope, "container:ty-shell (min-width:80em)"]))
-      .toBe("max(20.5em,326px) minmax(0,1fr)");
-    expect(value(".ty-home-top", "max-width", desktopScope)).toBe("104em");
-    expect(value(".ty-home-layout", "max-width", desktopScope)).toBe("104em");
+      .toBe("minmax(0,clamp(16em,30cqw,38em)) minmax(0,1fr)");
+    expect(value(".ty-home-top", "max-width", desktopScope)).toBe("none");
+    expect(value(".ty-home-layout", "max-width", desktopScope)).toBe("none");
   });
 
   it("uses a single em-based shell container and displays only one weekday label", () => {

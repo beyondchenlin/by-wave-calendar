@@ -1,0 +1,26 @@
+﻿[
+    {
+        "name":  "build",
+        "exitCode":  0
+    },
+    {
+        "name":  "typecheck",
+        "exitCode":  0
+    },
+    {
+        "name":  "unit",
+        "exitCode":  0
+    },
+    {
+        "name":  "integration",
+        "exitCode":  0
+    },
+    {
+        "name":  "i18n",
+        "exitCode":  0
+    },
+    {
+        "name":  "audit",
+        "exitCode":  0
+    }
+]

@@ -1,0 +1,13 @@
+{
+  "title": "首页 · ByWave-Calendar",
+  "path": "/app/home",
+  "root": true,
+  "header": true,
+  "navigation": [
+    "/app/home",
+    "/app",
+    "/app/notifications",
+    "/app/profile"
+  ],
+  "heading": "今天没有安排"
+}

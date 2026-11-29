@@ -41,8 +41,16 @@ describe("Tangyou shared navigation and fluid content", () => {
     const desktop = ["media:(min-width:56em)"];
     const ultraWide = ["media:(min-width:120em)"];
     expect(declaration("body:has(.ty-home-header) > main", "max-width", desktop)).toBe("none");
-    expect(declaration("body:has(.ty-home-header) > main > .ty-page", "width", desktop)).toBe("min(100%, 1440px)");
-    expect(declaration("body:has(.ty-home-header) > main > .ty-page", "width", ultraWide)).toBe("min(100%, 1600px)");
+    expect(declaration("body:has(.ty-home-header) > main > .ty-page", "width", desktop)).toBe("100%");
+    expect(declaration("body:has(.ty-home-header) > main > .ty-page", "width", ultraWide)).toBe("100%");
+    expect(declaration(".ty-home-layout", "grid-template-columns", ["media:(min-width:56em)", "container:ty-shell (min-width:80em)"])).toContain("30cqw");
+  });
+
+  it("centers the date number in empty desktop week columns without changing populated columns", () => {
+    const desktop = ["media:(min-width:56em)"];
+    expect(declaration(".ty-date-button.is-empty-day .ty-date-number", "margin-block", desktop)).toBe("auto");
+    expect(declaration(".ty-date-button.is-empty-day .ty-board-events", "display", desktop)).toBe("none");
+    expect(declaration(".ty-date-button.is-empty-day .ty-day-count", "display", desktop)).toBe("none");
   });
 
   it("hides the bottom bar only after the shared tablet navigation takes over", () => {

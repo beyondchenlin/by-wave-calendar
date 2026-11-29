@@ -1,0 +1,39 @@
+{
+  "empty": {
+    "weekday": {
+      "top": 176,
+      "bottom": 195,
+      "height": 20,
+      "center": 186
+    },
+    "number": {
+      "top": 236,
+      "bottom": 268,
+      "height": 32,
+      "center": 252
+    },
+    "boardDisplay": "none",
+    "countDisplay": "none"
+  },
+  "populated": {
+    "weekday": {
+      "top": 176,
+      "bottom": 195,
+      "height": 20,
+      "center": 186
+    },
+    "number": {
+      "top": 198,
+      "bottom": 230,
+      "height": 32,
+      "center": 214
+    },
+    "board": {
+      "top": 236,
+      "bottom": 293,
+      "height": 57,
+      "center": 265
+    },
+    "boardDisplay": "flex"
+  }
+}

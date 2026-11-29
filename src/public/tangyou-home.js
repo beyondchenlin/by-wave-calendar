@@ -169,7 +169,7 @@
       var day = dates.addDays(start, i);
       var key = dates.dateKey(day);
       var dayEvents = loaded ? dates.eventsForDay(events, day) : [];
-      var button = element("button", "ty-date-button");
+      var button = element("button", "ty-date-button" + (loaded && dayEvents.length === 0 ? " is-empty-day" : ""));
       button.type = "button";
       button.dataset.date = key;
       button.setAttribute("aria-label", dateLabel(day, loaded ? t("items", {count:dayEvents.length}) : "—"));
