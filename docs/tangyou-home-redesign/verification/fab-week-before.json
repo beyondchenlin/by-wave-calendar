@@ -1,0 +1,71 @@
+{
+  "generatedAt": "2026-11-28T10:24:20.980Z",
+  "case": {
+    "width": 360,
+    "height": 844,
+    "scale": 140,
+    "mode": "light"
+  },
+  "sourceHashes": {
+    "src/public/tangyou.css": "75b9528cb5e3449e7ab3e73d2f4b54eb1ec5544ad9fa8c720bcd4e9a8b062c83",
+    "scripts/visual-sweep-core.mjs": "4f5997c84e8e7954fb2f927a0141e733b875bf07e178b930530dda51e74f29ec"
+  },
+  "top": {
+    "failures": [
+      {
+        "rule": "fab-week-text-overlap",
+        "stage": "top",
+        "fab": {
+          "x": 281.609375,
+          "y": 685.609375,
+          "width": 56,
+          "height": 56,
+          "right": 337.609375,
+          "bottom": 741.609375
+        },
+        "elements": [
+          {
+            "selector": "span.ty-day-count",
+            "date": "2026-11-28",
+            "text": "5 项",
+            "rectangles": [
+              {
+                "x": 256.296875,
+                "y": 678.890625,
+                "width": 33.671875,
+                "height": 25,
+                "right": 289.96875,
+                "bottom": 703.890625
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measured": {
+      "rootWidth": 360,
+      "scrollWidth": 360,
+      "rootFont": 22.4,
+      "scale": 140,
+      "palette": "emerald",
+      "mode": "light",
+      "columnWidths": [
+        46.5625,
+        46.578125,
+        46.5625,
+        46.578125,
+        46.5625,
+        46.578125,
+        46.578125
+      ],
+      "weekBottom": 730.09375,
+      "agendaTop": 746.890625,
+      "boardScroll": false,
+      "selectedDate": "2026-11-28"
+    }
+  },
+  "bottom": {
+    "failures": []
+  },
+  "errors": []
+}

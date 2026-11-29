@@ -1,0 +1,47 @@
+手机主滚动区及下一项卡片间距改后诊断：336组完整尺寸与字号，另加深色代表组合及焦点/面板检查。
+资源版本：285eeed611d404e1
+命令：node .local/probe-home-scroll-region.mjs
+注意：运行期间对照脚本仅补充差异说明，未改变任何布局检查；最终截图使用补充后的说明版本。
+
+[Reading 37 new lines (total: 37 lines)]
+
+{"progress":84,"total":336,"failed":0}
+{"progress":168,"total":336,"failed":0}
+{"progress":252,"total":336,"failed":0}
+{"progress":336,"total":336,"failed":0}
+{
+  "count": 336,
+  "failed": 0,
+  "extraFailures": 0,
+  "errors": 0,
+  "interaction": [
+    {
+      "kind": "focus-fab-at-bottom",
+      "before": 1096,
+      "active": "ty-new-fab",
+      "scrollTop": 1096,
+      "passed": true
+    },
+    {
+      "kind": "reading-panel-outside-main",
+      "outsideMain": true,
+      "rect": {
+        "x": 12,
+        "y": 77.015625,
+        "width": 336,
+        "height": 293.34375,
+        "right": 348,
+        "bottom": 370.359375
+      },
+      "inViewport": true,
+      "clickActionabilityPassed": true,
+      "focused": true,
+      "closed": true,
+      "passed": true
+    }
+  ],
+  "representatives": 8
+}
+✅ Process completed with exit code 0 (runtime: 177.14s)
+
+[executed on device: DESKTOP-MK0M4SP (eb630c39-e0ce-4701-ae31-f38ae8d43033)]

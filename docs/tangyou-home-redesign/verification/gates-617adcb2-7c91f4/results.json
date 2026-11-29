@@ -1,0 +1,170 @@
+{
+  "startedAt": "2026-11-28T17:25:42.714296+08:00",
+  "updatedAt": "2026-11-28T17:45:33.201145+08:00",
+  "sourceSha256": "617adcb2886a959f9654a04f688d6d7df8b5ec115e26bd94c4232eb0fd22624a",
+  "results": [
+    {
+      "order": 1,
+      "name": "build",
+      "command": "npm.cmd run build",
+      "startedAt": "2026-11-28T17:25:42.714296+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\01-build\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:25:48.375022+08:00",
+      "logSha256": "be3f2352ec57a276681a05b5452d40894a3fe192b8fce8d3b019c927012c17fd",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 2,
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "startedAt": "2026-11-28T17:25:48.380774+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\02-typecheck\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:25:53.606874+08:00",
+      "logSha256": "a54fe51fdc0903c03f01daa2de60924f410795a2f508c515c805db461ee9e0c0",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 3,
+      "name": "test",
+      "command": "npm.cmd test",
+      "startedAt": "2026-11-28T17:25:53.612244+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\03-test\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:26:15.478825+08:00",
+      "logSha256": "f2d36860606f983991df8dd299ccf81519632ce2225dedd81ab269ef0fea34e3",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\03-test\\reports\\vitest-unit-2ebc8e76-33cb-425b-84a8-2f54c6de98f1.json",
+          "total": 1989,
+          "passed": 1989,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "suiteTotal": 468,
+          "suitePassed": 468,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 1989,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "order": 4,
+      "name": "test-int",
+      "command": "npm.cmd run test:int",
+      "startedAt": "2026-11-28T17:26:15.496822+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\04-test-int\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:35:41.765580+08:00",
+      "logSha256": "96a497dd0442b919161173f1d29fdd66418f99256e14b5c39124165360e9667a",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\04-test-int\\reports\\vitest-integration-601b8251-933c-4940-b512-f6c0d6261aaa.json",
+          "total": 1023,
+          "passed": 1017,
+          "failed": 0,
+          "skipped": 6,
+          "todo": 0,
+          "suiteTotal": 346,
+          "suitePassed": 346,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 1017,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0
+    },
+    {
+      "order": 5,
+      "name": "i18n-check",
+      "command": "npm.cmd run i18n:check",
+      "startedAt": "2026-11-28T17:35:41.780581+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\05-i18n-check\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:35:42.388670+08:00",
+      "logSha256": "f6faf1f717d62159574d53b6739a6dfe117c918757e0e679aeeee391286fd882",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 6,
+      "name": "audit-prod",
+      "command": "npm.cmd run audit:prod",
+      "startedAt": "2026-11-28T17:35:42.394671+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\06-audit-prod\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:35:44.227662+08:00",
+      "logSha256": "e657801b7a8612e800e8950dc89f3dce3e751b675fb047d2cf1a52f0c5e1f6f3",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 7,
+      "name": "check",
+      "command": "npm.cmd run check",
+      "startedAt": "2026-11-28T17:35:44.233662+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\07-check\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T17:45:33.177145+08:00",
+      "logSha256": "3660a19769ee9078dff9729eb2eecc2bee9a2d66962913e379de718620b7d668",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\07-check\\reports\\vitest-integration-b319eec4-3977-433d-ab20-d8672e26b745.json",
+          "total": 1023,
+          "passed": 1017,
+          "failed": 0,
+          "skipped": 6,
+          "todo": 0,
+          "suiteTotal": 346,
+          "suitePassed": 346,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        },
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-617adcb2-7c91f4\\07-check\\reports\\vitest-unit-3daef313-b9ef-463b-9ce4-45eacc046e42.json",
+          "total": 1989,
+          "passed": 1989,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "suiteTotal": 468,
+          "suitePassed": 468,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 3006,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0
+    }
+  ]
+}

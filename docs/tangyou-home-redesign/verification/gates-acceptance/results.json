@@ -1,0 +1,170 @@
+{
+  "startedAt": "2026-11-28T16:31:30.331070+08:00",
+  "updatedAt": "2026-11-28T16:54:17.058694+08:00",
+  "sourceSha256": "8befc4012b47cffc391b142b375d06fb76b50efbdf981c5de46bc0eac0d55bd1",
+  "results": [
+    {
+      "order": 1,
+      "name": "build",
+      "command": "npm.cmd run build",
+      "startedAt": "2026-11-28T16:31:30.331070+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\01-build\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:31:37.675897+08:00",
+      "logSha256": "4387ce154b3e29ff38ddd282808fe94c33243990a89993dd9f99d942cf264800",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 2,
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "startedAt": "2026-11-28T16:31:37.683955+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\02-typecheck\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:31:43.416464+08:00",
+      "logSha256": "a54fe51fdc0903c03f01daa2de60924f410795a2f508c515c805db461ee9e0c0",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 3,
+      "name": "test",
+      "command": "npm.cmd test",
+      "startedAt": "2026-11-28T16:31:43.418466+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\03-test\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:32:06.896598+08:00",
+      "logSha256": "bf34bc35d1a2377ac669fe8a38ec08c09b2b3f687d18bfb2e00f61e14661f077",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\03-test\\reports\\vitest-unit-49e12ff3-4fbc-4914-b0fa-2d9c7a79d03f.json",
+          "total": 1989,
+          "passed": 1989,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "suiteTotal": 468,
+          "suitePassed": 468,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 1989,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    {
+      "order": 4,
+      "name": "test-int",
+      "command": "npm.cmd run test:int",
+      "startedAt": "2026-11-28T16:32:06.915635+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\04-test-int\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:42:49.415555+08:00",
+      "logSha256": "dd99bc7eaf1abc3567d2eaacf1185c683a5d2f44ae3cba61dc5ea9ef953d1d02",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\04-test-int\\reports\\vitest-integration-54ff8159-088d-4a0d-bade-3faf91aa8ce2.json",
+          "total": 1023,
+          "passed": 1017,
+          "failed": 0,
+          "skipped": 6,
+          "todo": 0,
+          "suiteTotal": 346,
+          "suitePassed": 346,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 1017,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0
+    },
+    {
+      "order": 5,
+      "name": "i18n-check",
+      "command": "npm.cmd run i18n:check",
+      "startedAt": "2026-11-28T16:42:49.433099+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\05-i18n-check\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:42:50.151359+08:00",
+      "logSha256": "f6faf1f717d62159574d53b6739a6dfe117c918757e0e679aeeee391286fd882",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 6,
+      "name": "audit-prod",
+      "command": "npm.cmd run audit:prod",
+      "startedAt": "2026-11-28T16:42:50.157358+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\06-audit-prod\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:42:52.422292+08:00",
+      "logSha256": "e657801b7a8612e800e8950dc89f3dce3e751b675fb047d2cf1a52f0c5e1f6f3",
+      "testReports": [],
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null
+    },
+    {
+      "order": 7,
+      "name": "check",
+      "command": "npm.cmd run check",
+      "startedAt": "2026-11-28T16:42:52.433598+08:00",
+      "status": "passed",
+      "log": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\07-check\\command.log",
+      "exitCode": 0,
+      "finishedAt": "2026-11-28T16:54:17.023677+08:00",
+      "logSha256": "b95e3750f214cad3804e2597c66eefa757920b3e86c1781b6648da44b25cc486",
+      "testReports": [
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\07-check\\reports\\vitest-integration-7cff2cb4-61a2-464e-84f8-15e4d352f4fa.json",
+          "total": 1023,
+          "passed": 1017,
+          "failed": 0,
+          "skipped": 6,
+          "todo": 0,
+          "suiteTotal": 346,
+          "suitePassed": 346,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        },
+        {
+          "report": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-acceptance\\07-check\\reports\\vitest-unit-7b8894b5-9798-4603-9677-fc58e940cf91.json",
+          "total": 1989,
+          "passed": 1989,
+          "failed": 0,
+          "skipped": 0,
+          "todo": 0,
+          "suiteTotal": 468,
+          "suitePassed": 468,
+          "suiteFailed": 0,
+          "suiteSkipped": 0
+        }
+      ],
+      "passed": 3006,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+最终视觉截图进程证据
+源码集合：9c5b9502cd121ecdb1af79174e8f2f7e6e11251cbdeb66b8d4fe489168a95d3c（587 文件）
+静态资源：285eeed611d404e1
+命令：node scripts/visual-compare.mjs
+进程：58240
+退出码：0
+耗时：276.16 秒，包含运行前 60 秒跨进程限流间隔。
+真实页面组合：44 / 44
+设计演示组合：32 / 32
+原验收组合：36 / 36，共 72 张截图。
+几何失败：0
+运行错误：0
+
+[Reading 8 new lines (total: 8 lines)]
+
+{
+  "comparePairs": 32,
+  "originalCases": 36,
+  "measuredReal": 44,
+  "measuredDemo": 32,
+  "geometryFailures": 0,
+  "errors": 0
+}
+✅ Process completed with exit code 0 (runtime: 276.16s)
+
+[executed on device: DESKTOP-MK0M4SP (eb630c39-e0ce-4701-ae31-f38ae8d43033)]

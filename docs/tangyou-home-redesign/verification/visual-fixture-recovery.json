@@ -1,0 +1,38 @@
+{
+  "recovered": true,
+  "generatedAt": "2026-11-28T08:15:08.995Z",
+  "users": [
+    {
+      "id": "c6cf5756-c16b-4ea3-9c38-6b5db45bdfe5",
+      "email": "visual-a@tangyou.local"
+    },
+    {
+      "id": "b81568f3-0881-4d18-ab42-b4a1b356767e",
+      "email": "visual-b@tangyou.local"
+    },
+    {
+      "id": "748c5778-2b4d-41e3-b986-8a0548a548fd",
+      "email": "visual-owner@tangyou.local"
+    }
+  ],
+  "calendarIds": [
+    "2ecce8b4-d701-47a1-8c64-e4da2046e08b",
+    "402784b0-f8fd-41e3-b535-d545742dcba8",
+    "a5e7e029-9ed6-46fe-888a-c84356443635"
+  ],
+  "eventIds": [
+    "cf6d58cc-cff3-457f-bca1-03a1002f5da7",
+    "e2cc9d87-d433-4d5e-8e68-799bf35c48aa",
+    "a28941cf-097b-41c7-84b8-0d00261b3192",
+    "6e02b148-0c99-4935-9218-0ff43dc94f33",
+    "bdbbe427-507d-41c9-95c9-b14dc357871d",
+    "19b66809-ea47-44e2-8b7f-dc37c957e368",
+    "cb7b8a2e-8b69-4f95-87f9-bc45cc020c67",
+    "20143ab6-4f4c-4604-a27b-18fbb4c10feb",
+    "50447819-1287-4871-8924-22b4cdfabdb5",
+    "61831513-770f-485b-b027-ab6fd001aa6f",
+    "38c58658-8ea0-4ae1-9d60-ee4a87f76d94",
+    "07004038-6342-4dac-bd59-87c796dcbad1",
+    "b0a945e0-3605-4349-9bf7-fc604f781bad"
+  ]
+}

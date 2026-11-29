@@ -15,6 +15,7 @@ type Dates = {
   weekStart(value: Date | null): Date | null;
   eventsForDay(events: unknown, date: Date | null): EventRow[];
   eventsForWeek(events: unknown, start: Date | null): EventRow[];
+  eventWindow(event: unknown): { start: number; end: number; first: string } | null;
 };
 
 const sourcePath = resolve("src/public/tangyou-dates.js");
@@ -180,5 +181,83 @@ describe("actual timezone boundaries", () => {
     expect(result.moved).toBe("2026-03-09");
     expect(result.hour).toBe(12);
     expect(result.elapsed).toBe(zone === "America/Los_Angeles" ? 47 : 48);
+  });
+});
+
+
+describe("event status windows use the same civil-day semantics", () => {
+  it("keeps timed and instantaneous bounds unchanged and rejects invalid or deleted rows", () => {
+    const timed = event("timed", "2026-11-28T08:30:00.000Z", "2026-11-28T09:00:00.000Z");
+    expect(dates.eventWindow(timed)).toMatchObject({
+      start: Date.parse(timed.startsAt), end: Date.parse(timed.endsAt),
+    });
+    const point = event("point", timed.startsAt, timed.startsAt);
+    expect(dates.eventWindow(point)?.start).toBe(dates.eventWindow(point)?.end);
+    expect(dates.eventWindow({ ...timed, deletedAt: timed.endsAt })).toBeNull();
+    expect(dates.eventWindow({ ...timed, endsAt: "invalid" })).toBeNull();
+    expect(dates.eventWindow({ ...timed, endsAt: "2026-11-27T09:00:00Z" })).toBeNull();
+    expect(dates.eventWindow(null)).toBeNull();
+  });
+
+  const statusInZone = (zone: string, start: string, end: string) => {
+    const script = [
+      "const fs=require('node:fs'),vm=require('node:vm');",
+      "const ctx={window:{}};vm.runInNewContext(fs.readFileSync(process.argv[1],'utf8'),ctx);",
+      "const d=ctx.window.BWC_TANGYOU_DATES;",
+      "const e={id:'all',calendarId:'c',allDay:true,startsAt:process.argv[2],endsAt:process.argv[3]};",
+      "const span=d.eventWindow(e),start=new Date(span.start),end=new Date(span.end);",
+      "process.stdout.write(JSON.stringify({first:span.first,start:start.toISOString(),end:end.toISOString(),",
+      "startDay:d.dateKey(start),endDay:d.dateKey(end),startHour:start.getHours(),endHour:end.getHours(),",
+      "elapsed:(span.end-span.start)/3600000,startOffset:start.getTimezoneOffset(),endOffset:end.getTimezoneOffset()}));",
+    ].join("\n");
+    return JSON.parse(execFileSync(process.execPath, ["-e", script, sourcePath, start, end], {
+      encoding: "utf8", env: { ...process.env, TZ: zone }, timeout: 10_000,
+    })) as {
+      first: string; start: string; end: string; startDay: string; endDay: string;
+      startHour: number; endHour: number; elapsed: number; startOffset: number; endOffset: number;
+    };
+  };
+
+  it.each([
+    ["Asia/Shanghai", "2026-11-29T00:00:00.000Z", "2026-11-27T16:00:00.000Z", "2026-11-28T16:00:00.000Z", -480],
+    ["Asia/Shanghai", "2026-11-28T23:59:59.999Z", "2026-11-27T16:00:00.000Z", "2026-11-28T16:00:00.000Z", -480],
+    ["America/Los_Angeles", "2026-11-29T00:00:00.000Z", "2026-11-28T08:00:00.000Z", "2026-11-29T08:00:00.000Z", 480],
+    ["America/Los_Angeles", "2026-11-28T23:59:59.999Z", "2026-11-28T08:00:00.000Z", "2026-11-29T08:00:00.000Z", 480],
+  ])("uses local midnight through next midnight for UTC all-day dates in %s (%s)", (zone, storedEnd, expectedStart, expectedEnd, offset) => {
+    const result = statusInZone(String(zone), "2026-11-28T00:00:00.000Z", String(storedEnd));
+    expect(result.first).toBe("2026-11-28");
+    expect(result.startDay).toBe("2026-11-28");
+    expect(result.endDay).toBe("2026-11-29");
+    expect(result.startHour).toBe(0);
+    expect(result.endHour).toBe(0);
+    expect(result.start).toBe(expectedStart);
+    expect(result.end).toBe(expectedEnd);
+    expect(result.startOffset).toBe(offset);
+    expect(result.elapsed).toBe(24);
+  });
+
+  it.each([
+    ["2026-03-08", "2026-03-09", "2026-03-08T08:00:00.000Z", "2026-03-09T07:00:00.000Z", 23, 480, 420],
+    ["2026-11-01", "2026-11-02", "2026-11-01T07:00:00.000Z", "2026-11-02T08:00:00.000Z", 25, 420, 480],
+  ])("uses a civil day of %s through %s across daylight-saving transitions", (firstDay, nextDay, expectedStart, expectedEnd, hours, firstOffset, endOffset) => {
+    const result = statusInZone("America/Los_Angeles", firstDay + "T00:00:00.000Z", nextDay + "T00:00:00.000Z");
+    expect(result.first).toBe(firstDay);
+    expect(result.startDay).toBe(firstDay);
+    expect(result.endDay).toBe(nextDay);
+    expect(result.startHour).toBe(0);
+    expect(result.endHour).toBe(0);
+    expect(result.start).toBe(expectedStart);
+    expect(result.end).toBe(expectedEnd);
+    expect(result.elapsed).toBe(hours);
+    expect(result.startOffset).toBe(firstOffset);
+    expect(result.endOffset).toBe(endOffset);
+  });
+
+  it("keeps legacy zero-length all-day rows on their single civil day", () => {
+    const result = statusInZone("America/Los_Angeles", "2026-11-28T00:00:00.000Z", "2026-11-28T00:00:00.000Z");
+    expect(result.first).toBe("2026-11-28");
+    expect(result.startDay).toBe("2026-11-28");
+    expect(result.endDay).toBe("2026-11-29");
+    expect(result.elapsed).toBe(24);
   });
 });

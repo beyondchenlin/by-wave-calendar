@@ -1,0 +1,2311 @@
+{
+  "generatedAt": "2026-11-28T09:18:59.371Z",
+  "smoke": false,
+  "combinationCount": 256,
+  "cases": [
+    {
+      "id": "visual-a-emerald-320-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-320-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-336-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 336,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-336-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 336,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-352-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 352,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-352-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 352,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-360-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-360-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-368-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 368,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-368-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 368,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-375-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 375,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-375-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 375,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-384-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 384,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-384-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 384,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-390-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 390,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-390-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-400-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 400,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-400-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 400,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-414-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 414,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-414-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 414,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-416-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 416,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-416-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 416,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-430-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 430,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-430-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 430,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-432-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 432,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-432-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 432,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-448-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 448,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-448-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 448,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-464-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 464,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-464-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 464,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-480-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 480,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-480-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 480,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-496-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 496,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-496-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 496,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-512-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 512,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-512-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 512,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-528-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 528,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-528-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 528,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-544-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 544,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-544-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 544,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-560-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 560,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-560-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 560,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-576-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 576,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-576-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 576,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-592-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 592,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-592-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 592,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-608-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 608,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-608-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 608,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-624-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 624,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-624-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 624,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-640-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 640,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-640-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 640,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-656-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 656,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-656-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 656,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-672-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 672,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-672-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 672,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-688-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 688,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-688-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 688,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-704-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 704,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-704-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 704,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-720-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 720,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-720-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 720,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-736-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 736,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-736-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 736,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-752-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 752,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-752-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 752,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-768-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 768,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-768-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 768,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-784-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 784,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-784-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 784,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-800-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-800-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-816-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 816,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-816-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 816,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-832-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 832,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-832-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 832,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-848-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 848,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-848-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 848,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-864-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 864,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-864-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 864,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-880-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 880,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-880-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 880,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-895-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 895,
+      "height": 640
+    },
+    {
+      "id": "visual-a-emerald-895-844-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 895,
+      "height": 844
+    },
+    {
+      "id": "visual-a-emerald-896-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-896-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-896-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-896-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-928-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 928,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-928-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 928,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-928-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 928,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-928-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 928,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-960-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 960,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-960-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 960,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-960-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 960,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-960-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 960,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-992-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 992,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-992-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 992,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-992-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 992,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-992-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 992,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1024-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1024-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1024-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1024-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1056-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1056,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1056-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1056,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1056-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1056,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1056-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1056,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1088-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1088,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1088-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1088,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1088-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1088,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1088-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1088,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1120-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1120,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1120-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1120,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1120-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1120,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1120-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1120,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1152-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1152,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1152-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1152,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1152-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1152,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1152-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1152,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1184-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1184,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1184-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1184,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1184-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1184,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1184-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1184,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1199-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1199,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1199-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1199,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1199-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1199,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1199-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1199,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1200-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1200,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1200-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1200,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1200-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1200,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1200-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1200,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1216-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1216,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1216-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1216,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1216-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1216,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1216-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1216,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1248-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1248,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1248-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1248,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1248-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1248,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1248-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1248,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1280-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1280-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1280-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1280-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1312-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1312,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1312-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1312,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1312-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1312,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1312-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1312,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1344-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1344,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1344-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1344,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1344-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1344,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1344-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1344,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1366-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1366,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1366-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1366,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1366-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1366,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1366-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1366,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1376-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1376,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1376-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1376,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1376-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1376,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1376-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1376,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1408-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1408,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1408-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1408,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1408-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1408,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1408-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1408,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1439-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1439,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1439-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1439,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1439-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1439,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1439-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1439,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1440-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1440-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1440-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1440-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1472-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1472,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1472-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1472,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1472-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1472,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1472-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1472,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1504-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1504,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1504-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1504,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1504-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1504,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1504-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1504,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1536-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1536,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1536-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1536,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1536-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1536,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1536-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1536,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1568-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1568,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1568-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1568,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1568-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1568,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1568-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1568,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1600-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1600,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1600-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1600,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1600-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1600-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1600,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1632-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1632,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1632-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1632,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1632-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1632,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1632-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1632,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1664-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1664,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1664-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1664,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1664-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1664,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1664-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1664,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1680-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1680,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1680-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1680,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1680-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1680,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1680-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1680,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1696-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1696,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1696-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1696,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1696-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1696,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1696-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1696,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1728-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1728,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1728-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1728,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1728-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1728,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1728-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1728,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1760-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1760,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1760-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1760,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1760-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1760,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1760-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1760,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1792-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1792,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1792-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1792,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1792-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1792,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1792-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1792,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1824-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1824,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1824-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1824,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1824-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1824,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1824-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1824,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1856-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1856,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1856-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1856,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1856-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1856,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1856-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1856,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1888-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1888,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1888-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1888,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1888-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1888,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1888-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1888,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1919-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1919,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1919-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1919,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1919-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1919,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1919-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1919,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-1920-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1920,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-1920-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1920,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-1920-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1920,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-1920-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-2048-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2048,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-2048-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2048,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-2048-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2048,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-2048-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2048,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-2560-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-2560-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-2560-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-2560-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-3440-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3440,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-3440-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3440,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-3440-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3440,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-3440-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3440,
+      "height": 1080
+    },
+    {
+      "id": "visual-a-emerald-3840-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3840,
+      "height": 720
+    },
+    {
+      "id": "visual-a-emerald-3840-768-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3840,
+      "height": 768
+    },
+    {
+      "id": "visual-a-emerald-3840-900-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3840,
+      "height": 900
+    },
+    {
+      "id": "visual-a-emerald-3840-1080-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 3840,
+      "height": 1080
+    }
+  ]
+}

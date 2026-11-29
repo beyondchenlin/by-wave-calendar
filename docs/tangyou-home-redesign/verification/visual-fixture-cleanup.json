@@ -1,0 +1,55 @@
+{
+    "generatedAt":  "2026-11-28T11:33:42.976Z",
+    "fixtureRunId":  "7b5e6db2-8fed-4513-a254-46475bfb1f51",
+    "exitCode":  0,
+    "before":  {
+                   "remaining":  {
+                                     "users":  3,
+                                     "calendars":  3,
+                                     "events":  13,
+                                     "memberships":  1,
+                                     "syncledgerrows":  14
+                                 },
+                   "other":  {
+                                 "userCount":  1,
+                                 "calendarCount":  0,
+                                 "eventCount":  0,
+                                 "userIdSetHash":  "b113ac9601bea6d27fbbd2e0d50c5c4fcc3e1d38412c112443e7d0514378a0ea",
+                                 "calendarIdOwnerSetHash":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                                 "eventIdCalendarSetHash":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                             }
+               },
+    "after":  {
+                  "remaining":  {
+                                    "users":  0,
+                                    "calendars":  0,
+                                    "events":  0,
+                                    "memberships":  0,
+                                    "syncledgerrows":  0
+                                },
+                  "other":  {
+                                "userCount":  1,
+                                "calendarCount":  0,
+                                "eventCount":  0,
+                                "userIdSetHash":  "b113ac9601bea6d27fbbd2e0d50c5c4fcc3e1d38412c112443e7d0514378a0ea",
+                                "calendarIdOwnerSetHash":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                                "eventIdCalendarSetHash":  "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+                            }
+              },
+    "otherAccountCalendarAndEventSetsUnchanged":  true,
+    "allFixtureRowsRemoved":  true,
+    "cleaned":  {
+                    "accounts":  3,
+                    "calendars":  3,
+                    "events":  13
+                },
+    "stdout":  "{\"cleaned\":true,\"accounts\":[\"visual-a@tangyou.local\",\"visual-b@tangyou.local\",\"visual-owner@tangyou.local\"],\"calendars\":3,\"events\":13}",
+    "stderr":  "",
+    "privateStateAfterCleanup":  {
+                                     "status":  "cleaned",
+                                     "fixtureRunId":  "7b5e6db2-8fed-4513-a254-46475bfb1f51",
+                                     "passwordsBlank":  true,
+                                     "remainingPrivateSessionFiles":  0
+                                 },
+    "cleanupProcessId":  45312
+}

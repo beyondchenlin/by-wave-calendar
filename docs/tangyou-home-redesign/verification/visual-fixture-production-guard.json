@@ -1,0 +1,7 @@
+{
+  "generatedAt": "2026-11-28T08:16:12.542Z",
+  "test": "production guard refuses before database access",
+  "exitCode": 1,
+  "passed": true,
+  "stdoutEmpty": true
+}

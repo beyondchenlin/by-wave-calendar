@@ -1,0 +1,4590 @@
+{
+  "generatedAt": "2026-11-28T09:06:17.489166+00:00",
+  "reviewer": "/root/shared_controls",
+  "status": "pre-fix-failed",
+  "sourceFingerprint": "8befc4012b47cffc391b142b375d06fb76b50efbdf981c5de46bc0eac0d55bd1",
+  "captureGeneratedAt": "2026-11-28T08:57:59.660Z",
+  "fixedTime": "2026-11-28T10:20:00+08:00",
+  "fixtureRunId": "7b5e6db2-8fed-4513-a254-46475bfb1f51",
+  "scope": "原手机矩阵48张（4宽×3字号×2色×首屏/底部）与手机对照32张（16组设计演示/实页）。",
+  "method": "20张接触表保持原始像素逐格查看；逐文件核对尺寸和SHA-256（文件摘要），并关联同次截图几何记录；首屏与底部以成对截图验证可滚动内容及末项避让。",
+  "limitations": [
+    "屏幕边缘自然截取的可滚动内容不算样式正文裁切。",
+    "对照中的16张实页与原矩阵对应首屏是相同文件内容；仍按两个交付文件逐项登记。",
+    "演示中的完成勾选、划线、完成数量、事项类型属于第二阶段参考，不判为第一阶段缺陷。",
+    "本轮自动几何记录零失败未覆盖标题计数被加号遮挡；不能据此声称全部验收通过。",
+    "这是修前记录，禁止作为最终无缺陷交付证明。"
+  ],
+  "summary": {
+    "totalFiles": 80,
+    "realFiles": 64,
+    "realPassedFiles": 54,
+    "realFailedFiles": 10,
+    "referenceFiles": 16,
+    "referenceObservationFiles": 6,
+    "uniqueFailingViewportScaleCombinations": 4,
+    "sourceFailureCopies": 10,
+    "contactSheets": 20
+  },
+  "issues": [
+    {
+      "id": "MOBILE-FAB-01",
+      "severity": "medium",
+      "status": "open",
+      "finding": "悬浮加号遮挡当天标题右侧计数。",
+      "combinations": [
+        {
+          "width": 360,
+          "scale": 130
+        },
+        {
+          "width": 390,
+          "scale": 130
+        },
+        {
+          "width": 430,
+          "scale": 130
+        },
+        {
+          "width": 800,
+          "scale": 140
+        }
+      ],
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "position": "top",
+      "owner": "/root",
+      "requiredRetest": "修复避让后追加真实矩形相交回归，重跑完整检查、全尺寸扫描与最终截图。",
+      "reproductionEvidence": "docs/tangyou-home-redesign/verification/fab-heading-before.json",
+      "reproductionResult": "新增实际文本矩形相交规则在390×844、130%、浅色首屏复现：当天计数5项与56像素悬浮加号相交；滚到底不相交。"
+    },
+    {
+      "id": "REFERENCE-FAB-01",
+      "severity": "reference-only",
+      "status": "not-product-defect",
+      "finding": "设计演示140%时自带加号遮住日期或计数；保留参考差异，不修改设计文件。",
+      "widths": [
+        360,
+        390,
+        430
+      ]
+    }
+  ],
+  "files": [
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-100-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "8c988cc053a3f2038836a84276e35862dc2f88bada47449c9466646142671541",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-100-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "f27789e18b52f44b724a1a2fd8fe2e6bc67ef6dbe3b92dba5ac137a943b7b6a4",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-100-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-100-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "e933b71d4a36b54dd6387c2d0a0b7d737f69a2528f7212d4ca3e3b5275914416",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-100-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "437eed609347eea885af456ffc01d72ddd11f9c6b89d289e25d1595ee613a613",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-100-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-130-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "abc702555c6012126cd33f4c4a7ab7c201e890e6a13a924deffc2fec11108a97",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-130.png",
+      "contactCell": 1,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-360-844-130-light-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-130-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-130-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "e3156f56fb3225fb651339869915a48f98c292f9ccb76fc30d80e149a2c30818",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-130.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-130-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-130-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "25ee339cbc1af10d488c3ccc5a26f75ab127279dcf52ea163b9d3c56469b2158",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-130.png",
+      "contactCell": 3,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-360-844-130-dark-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-130-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-130-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "81795ba328048d6f402ae1ee8b9348e49c0454cac5ffc5e6b0597830ba2ccd75",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-130.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-130-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-140-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "13e3a7bfccf1dc796bedc8bd24e5cb34bfc583c761e4b522a7ce43ba99294475",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-140-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "90249037bafcafd4b595c9f96dde29d557a9c827ac08c8400e6551e7f9071f8b",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-140-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-140-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "1798b21dbb542efe38b91b2a06d0beea17fe7fe5fa65251678b6b9ee5570d64c",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-360-844-140-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "13c33afe19c9040d8b87e4875122412455837fb48287ecc3a4745b4a7782f93e",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-360-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-360-844-140-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-100-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "00b381b42e6b1282215dddfb503b9a48154159dab42ea0366e4e4282e27d7d4e",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-100-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "0664d5208bad3abc81ae3658d8d8d7f87f1f8e7d5c4d31898db64c4451fc64e0",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-100-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-100-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "5d9b0257c796f9830eac4ffcb80e05c45cc2f6b43c8d0a8318d6c9354cdf5dc6",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-100-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "0338ffe4bad6fd808654ae1d0a54cced83160c3fab108c39ab668607cd444a0c",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-100-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-130-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "985e24e8eb8db6c23def5dfc9a46ddcf87b18891f4bf2201de0bc233ab03aaef",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-130.png",
+      "contactCell": 1,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-390-844-130-light-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-130-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-130-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "efa0efb8dc149f236d3e0bf3518fcb5aa702b5961ff3f99c6cfa3791583f4145",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-130.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-130-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-130-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "d646673e2fc8323e646ea106dae993c2891efacf767d57c145825825a14c83de",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-130.png",
+      "contactCell": 3,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-390-844-130-dark-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-130-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-130-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "c6058877d52257f842b989a7d4b2c2a23bb33f38b592a52290495cbb10a245d3",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-130.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-130-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-140-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "dedff4f74c076b6eb75f11476ec2d548d1067711842163b68b5e4c1e2cf8eb03",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-140-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "b0eb251636d0964f2157acec756d304be512fd0fc08b69cb99b37e948b64f92b",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-140-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-140-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "f829357af1a664232b8e76c16986874595fbf3ac4f2a751555fba0f0bdf467a3",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-390-844-140-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "368541f5a070aafcbb50cbd3ffdd0a6999bffadf6447b42cc3837fe631ce4398",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-390-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-390-844-140-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-100-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "481b5988a32517e1616a1b929e91550ea0a8f2a4545272a6335fb744dfde2ab9",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-100-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "a5064b2a855a3af0ba367f03978b26da03e8f12605873410fa92228614467d28",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-100-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-100-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "b9d00cf399c21dcd6e1064d767eb091342c48bb8a4bae6e2222e054b304ea738",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-100-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "cc20810abb770cb5e34fb8682853eb204889507984573eafb083dac0e7715135",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-100-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-130-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "cd8295cf3f2acd464bfcf3a6e0e3e4fad5a24b57cc6011987c457f7fae8a6f39",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-130.png",
+      "contactCell": 1,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-430-844-130-light-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-130-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-130-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "2a98de444458c3dc07262ee3ad43eac6ee9ea66e05eb9e5cbcfd068e33905990",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-130.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-130-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-130-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "b2c77acb3095d80fb8f2f9a60f2391e023315d154674897316770f18505c8c35",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-130.png",
+      "contactCell": 3,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-430-844-130-dark-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-130-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-130-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "e2f34e9cb9834be4dce5d1e07215a7dbf70c71894b150b20bcb267b7bb84b56d",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-130.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-130-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-140-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "5e12903c1cab0d19817b495bbe1e042a757c50629acf73f0cd144fcc8393b67c",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-140-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "6a697bbd2e67571ac6427cc62d802944aafc644de4913a6d5ecbe932dd2394f6",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-140-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-140-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "ad22b28bcac849e4d68326a4e544991a8b3d477f24f607196bba89daed40c239",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-430-844-140-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "67475c8dc1ed0e20b68ec6f5ae1e46a78ada6a6db846ffbef041877e3e8fdcf8",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-430-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-430-844-140-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-100-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "f2ea8de0212c2a0e7c01e923a39855b46aa1b0acc27dc927d15e2a9bb0734612",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-100-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "e4966e122ff2306ee4f63fdaa407c52a5a15890d6330479fa284b953491cc95d",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-100-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-100-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "e40d5e66366bdf2af5831dd5fd9930ef52d2471efefc412c4b9e55d0ca99b3d9",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-100-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "0ac98224b97a738845e22a4c419d90e821d932233304cc0595e113fb8df0f11e",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-100-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-130-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "b19f552c6990f2f7b31de99f91f528acebec44c55cd71aa7fe8aa2f418743998",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-130.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 633.84375,
+          "agendaTop": 649.4375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-130-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-130-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "light",
+      "sha256": "de0470c6fed5f0aa3b9202330d644512401d8148fad5e7e982e95676078b301d",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-130.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 633.84375,
+          "agendaTop": 649.4375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-130-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-130-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "af76c711f1c1ecf312d0fc33ab71d8af502fc2dfecc7c76e7a28c0a229903781",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-130.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 633.84375,
+          "agendaTop": 649.4375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-130-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-130-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 130,
+      "mode": "dark",
+      "sha256": "8e149d00e5a1d0e54311a907b2bf46fd56b3dfea32be3a97c9b28291bd9d412b",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-130.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 633.84375,
+          "agendaTop": 649.4375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-130-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-140-light-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "daf85a2163c58fad5258f2b2734c75a1933b2cb6fab76cf7a17eb8567f98ac9a",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-800-844-140-light-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-140-light-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "6d8697eb56f0177ce6d4c7a4bfb7272b277d8537059b463a74c1c4873d3fcf55",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-140-light-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-140-dark-top.png",
+      "kind": "original",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "e115951ec898da5b62712eaf8f62a222d4bfe05bef486acdd3b8834794f50f5b",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/original-mobile-800-844-140-dark-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-screenshots/home-redesign/final-polish/mobile-800-844-140-dark-bottom.png",
+      "kind": "original",
+      "position": "bottom",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "e5e0f8548874e60348deb3c65e2f0c621edc3867c55884278de8b560dc0b7719",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-original-800-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": true
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/final-polish/mobile-800-844-140-dark-bottom.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-360-844-100-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "3ec578135865518005a3903bb9040d6d46b8cc9ebfca299c84a662dc1430abac",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-360-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-360-844-100-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "8c988cc053a3f2038836a84276e35862dc2f88bada47449c9466646142671541",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-360-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-360-844-100-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "1ded9ec29fdc1206b49ad8eb6dffa5938e996e63fd26142b0c27448bbf74a728",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-360-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-360-844-100-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "e933b71d4a36b54dd6387c2d0a0b7d737f69a2528f7212d4ca3e3b5275914416",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-360-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-360-844-140-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "cf2e31f89a7adfeace5bef45863220efed5d83a25e9f2087f2de0b92e2cc5bc5",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-360-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-360-844-140-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "13e3a7bfccf1dc796bedc8bd24e5cb34bfc583c761e4b522a7ce43ba99294475",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-360-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-360-844-140-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "e9d5e3fbb1aabf439fef6ce5799d165ec62bec0c4077209ad1449199e722ffd5",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-360-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-360-844-140-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 360,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "1798b21dbb542efe38b91b2a06d0beea17fe7fe5fa65251678b6b9ee5570d64c",
+      "dimensions": [
+        360,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-360-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 730.09375,
+          "agendaTop": 746.890625,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-360-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-390-844-100-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "7e1df0b1a4a7509b0835f0e89a263adb45ca21380f74ca3415a348363a286109",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-390-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-390-844-100-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "00b381b42e6b1282215dddfb503b9a48154159dab42ea0366e4e4282e27d7d4e",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-390-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-390-844-100-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "631b0a0d9164df725814df8f4b562aad86d868b8e9e8816a55d7a56df5f15260",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-390-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-390-844-100-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "5d9b0257c796f9830eac4ffcb80e05c45cc2f6b43c8d0a8318d6c9354cdf5dc6",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 512.75,
+          "agendaTop": 524.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-390-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-390-844-140-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "75e2155b3c125c40319af5f58a828701cfcd2d38de9cb07161cf20ab2e1caa70",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-390-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-390-844-140-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "dedff4f74c076b6eb75f11476ec2d548d1067711842163b68b5e4c1e2cf8eb03",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-390-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-390-844-140-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "cd9c3167d23dfe449fd50429fecb189a80732cbd1c36c45b8ea785dce69dfe9f",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-390-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-390-844-140-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "f829357af1a664232b8e76c16986874595fbf3ac4f2a751555fba0f0bdf467a3",
+      "dimensions": [
+        390,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-390-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-390-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-430-844-100-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "d5fe515dc9b76b1b70d4321ed834b594ffcdb904380d2ff13a8beeb2335f317f",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-430-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-430-844-100-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "481b5988a32517e1616a1b929e91550ea0a8f2a4545272a6335fb744dfde2ab9",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-430-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-430-844-100-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "5ea85a4bd71233a98770152b1d14ed47e3e92895790197d6eea897ac3c92a4a7",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-430-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-430-844-100-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "b9d00cf399c21dcd6e1064d767eb091342c48bb8a4bae6e2222e054b304ea738",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 508.75,
+          "agendaTop": 520.75,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-430-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-430-844-140-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "2d56c676fd109bf89642d272812fe4a9508be9cf6800f57ccff55e8c5c8e4ea4",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-430-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-430-844-140-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "5e12903c1cab0d19817b495bbe1e042a757c50629acf73f0cd144fcc8393b67c",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-430-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-430-844-140-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "d5f41fad1ffdc5e89812ce35cd1ce6f6f9692eca50fbe4fde68c72e7a0600546",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-observation",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [
+        "REFERENCE-FAB-01"
+      ],
+      "notes": [
+        "设计演示原有的放大加号遮住日期或计数，仅为参考图观察，不计为实页第一阶段实现缺陷。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-430-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-430-844-140-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 430,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "ad22b28bcac849e4d68326a4e544991a8b3d477f24f607196bba89daed40c239",
+      "dimensions": [
+        430,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-430-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 730.3125,
+          "agendaTop": 747.109375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-430-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-800-844-100-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "db09dfc26949c60365d12a8fb7a529450c5852017a8f8512f987a06ace04f06d",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-100.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-800-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-800-844-100-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "light",
+      "sha256": "f2ea8de0212c2a0e7c01e923a39855b46aa1b0acc27dc927d15e2a9bb0734612",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-100.png",
+      "contactCell": 2,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-800-844-100-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-800-844-100-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "3057eaff58fdaaa7182961c9b52dfa1035eb45414f173b5d338d533dbc2b234e",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-100.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-800-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-800-844-100-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 100,
+      "mode": "dark",
+      "sha256": "e40d5e66366bdf2af5831dd5fd9930ef52d2471efefc412c4b9e55d0ca99b3d9",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-100.png",
+      "contactCell": 4,
+      "archivedFailureImage": null,
+      "visualStatus": "pass",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 16,
+          "scale": 100,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            53.703125,
+            53.71875,
+            53.71875,
+            53.703125,
+            53.71875,
+            53.71875,
+            53.71875
+          ],
+          "weekBottom": 622.34375,
+          "agendaTop": 131.6875,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-800-844-100-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-800-844-140-light-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "b6365442557c3acdd84f22e7a1a242d53357b397c275403d15ea78004baff3fb",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-140.png",
+      "contactCell": 1,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-800-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-800-844-140-light-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "light",
+      "sha256": "daf85a2163c58fad5258f2b2734c75a1933b2cb6fab76cf7a17eb8567f98ac9a",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-140.png",
+      "contactCell": 2,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/comparison-real-real-mobile-800-844-140-light-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-800-844-140-light-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/demo-mobile-800-844-140-dark-top.png",
+      "kind": "demo",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "067526e5d2760fab0366b3d244ecc05a719d21dfbec719a99a74ddedd5337a0e",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-140.png",
+      "contactCell": 3,
+      "archivedFailureImage": null,
+      "visualStatus": "reference-reviewed",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": true,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "demo",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": null,
+        "coverageGap": null
+      },
+      "findings": [],
+      "notes": [
+        "逐图检查可见文字、日期及按钮，未见横向越界和正文裁切。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/demo-mobile-800-844-140-dark-top.png"
+    },
+    {
+      "file": "docs/tangyou-home-redesign/visual-compare/screenshots/real-mobile-800-844-140-dark-top.png",
+      "kind": "comparison-real",
+      "position": "top",
+      "viewport": {
+        "width": 800,
+        "height": 844
+      },
+      "fontScale": 140,
+      "mode": "dark",
+      "sha256": "e115951ec898da5b62712eaf8f62a222d4bfe05bef486acdd3b8834794f50f5b",
+      "dimensions": [
+        800,
+        844
+      ],
+      "manifestVerified": true,
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/before-fab-fix/mobile-compare-800-140.png",
+      "contactCell": 4,
+      "archivedFailureImage": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/comparison-real-real-mobile-800-844-140-dark-top.png",
+      "visualStatus": "fail",
+      "checks": {
+        "noHorizontalOverflow": true,
+        "noBodyTextClipping": true,
+        "noFloatingButtonImportantContentOcclusion": false,
+        "lastAgendaItemClearOfFabAndBottomNav": null
+      },
+      "geometry": {
+        "report": "docs/tangyou-home-redesign/verification/mobile-fab-overlap-before/capture-report.json",
+        "kind": "real",
+        "failures": [],
+        "bottomFailures": null,
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        },
+        "coverageGap": "本轮几何检测未覆盖悬浮按钮与标题计数相交；视觉检测发现并报告缺口。"
+      },
+      "findings": [
+        "MOBILE-FAB-01"
+      ],
+      "notes": [
+        "首屏悬浮加号盖住当天标题右侧“5 项”；滚到底的末项避让正常。"
+      ],
+      "archivedSourceFile": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/screenshots/real-mobile-800-844-140-dark-top.png"
+    }
+  ],
+  "archivedCandidateManifest": "docs/tangyou-home-redesign/verification/candidates/20261128-fab-before/visual-compare/review-file-list.json"
+}

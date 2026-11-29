@@ -2,16 +2,34 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { JSDOM } from "jsdom";
 import { readFileSync } from "node:fs";
 import ejs from "ejs";
+import { resolve } from "node:path";
 
 const source = readFileSync("src/public/reading-preferences.js", "utf8");
 const template = readFileSync("src/views/partials/reading-preferences.ejs", "utf8");
+const appSource = readFileSync("src/public/app.js", "utf8");
+const paletteSource = readFileSync("src/public/palette.js", "utf8");
 const pages: JSDOM[] = [];
 const key = "bwc.readingScale";
 afterEach(() => { for (const page of pages.splice(0)) page.window.close(); });
 
-function mount(options: { stored?: string; blocked?: boolean; controls?: boolean; twoPanels?: boolean } = {}) {
+type ReadingAPI = {
+  setScale(value: number | string): { scale: number; persisted: boolean };
+  getScale(): number;
+  isPanelOpen(): boolean;
+  closePanel(): void;
+};
+
+function mount(options: { stored?: string; blocked?: boolean; controls?: boolean; twoPanels?: boolean; popover?: boolean; sharedDialogs?: boolean } = {}) {
   const render = (readingId: string) => ejs.render(template, { readingId, t: (value: string) => value });
-  const markup = options.controls === false ? "" : render("reading") + (options.twoPanels ? render("reading-copy") : "");
+  let markup = options.controls === false ? "" : render("reading") + (options.twoPanels ? render("reading-copy") : "");
+  if (options.popover) {
+    const filename = resolve("src/views/partials/tangyou-reading-popover.ejs");
+    markup += ejs.render(readFileSync(filename, "utf8"), {
+      readingPopoverId: "reading-popover",
+      t: (value: string) => value === "reading.storageUnavailable" ? "Cannot save this preference." : value,
+    }, { filename }) + '<button type="button" id="outside">Outside</button>';
+  }
+  if (options.sharedDialogs) markup += '<style>.hidden {display:none}</style><div id="bwc-palette" class="hidden"><input id="palette-input" aria-label="Search"><ul id="palette-results"></ul></div>';
   const page = new JSDOM("<!doctype html><html><body>" + markup + "</body></html>", {
     url: "https://calendar.test/app/profile", runScripts: "outside-only", pretendToBeVisual: true,
   });
@@ -19,6 +37,11 @@ function mount(options: { stored?: string; blocked?: boolean; controls?: boolean
   if (options.stored !== undefined) page.window.localStorage.setItem(key, options.stored);
   if (options.blocked) Object.defineProperty(page.window, "localStorage", { get() { throw new Error("Storage unavailable"); } });
   page.window.eval(source);
+  if (options.sharedDialogs) {
+    Object.defineProperty(page.window.HTMLElement.prototype, "getClientRects", { configurable: true, value: () => [{ x: 0, y: 0, width: 100, height: 44 }] });
+    page.window.eval(appSource);
+    page.window.eval(paletteSource);
+  }
   page.window.document.dispatchEvent(new page.window.Event("DOMContentLoaded"));
   const document = page.window.document;
   const click = (selector: string) => document.querySelector<HTMLButtonElement>(selector)!.click();
@@ -119,5 +142,160 @@ describe("device-local reading size controls", () => {
     expect(document.documentElement.style.fontSize).toBe("115%");
     page.window.dispatchEvent(new page.window.StorageEvent("storage", { key, newValue: "130" }));
     expect(document.documentElement.style.fontSize).toBe("130%");
+  });
+});
+
+describe("home reading popover", () => {
+  it("calls the shared setter, persists presets, updates checks and returns focus", () => {
+    const { page, document, click } = mount({ popover: true });
+    const api = (page.window as unknown as { BwcReadingPreferences: ReadingAPI }).BwcReadingPreferences;
+    const setScale = vi.spyOn(api, "setScale");
+    const panel = document.querySelector<HTMLElement>("[data-reading-popover]")!;
+    const toggle = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
+    click("[data-reading-toggle]");
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    expect(document.documentElement.dataset.readingOpen).toBe("true");
+    expect(panel.hidden).toBe(false);
+    expect(document.activeElement).toBe(panel.querySelector('[data-reading-preset="100"]'));
+    click('#reading-popover [data-reading-preset="130"]');
+    expect(setScale).toHaveBeenCalledWith("130");
+    expect(page.window.localStorage.getItem(key)).toBe("130");
+    expect(api.getScale()).toBe(130);
+    expect(api.isPanelOpen()).toBe(false);
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+    expect(document.querySelector('[data-reading-preset="130"]')!.getAttribute("aria-pressed")).toBe("true");
+    expect(panel.querySelector<HTMLElement>('[data-reading-preset="130"] [data-reading-check]')!.hidden).toBe(false);
+    expect(panel.querySelector<HTMLElement>('[data-reading-preset="100"] [data-reading-check]')!.hidden).toBe(true);
+  });
+
+  it("closes on Escape or an outside click and restores the text button focus", () => {
+    const { page, document, click } = mount({ popover: true });
+    const panel = document.querySelector<HTMLElement>("[data-reading-popover]")!;
+    const toggle = document.querySelector("[data-reading-toggle]")!;
+    click("[data-reading-toggle]");
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+    click("[data-reading-toggle]");
+    click("#outside");
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+    expect(document.documentElement.dataset.readingOpen).toBe("false");
+  });
+
+  it("does not close the popover for an input method Escape", () => {
+    const { page, document, click } = mount({ popover: true });
+    click("[data-reading-toggle]");
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", isComposing: true, bubbles: true }));
+    expect(document.querySelector<HTMLElement>("[data-reading-popover]")!.hidden).toBe(false);
+  });
+
+  it("keeps a failed-save warning visible while applying the size for this page", () => {
+    const { page, document, click } = mount({ popover: true });
+    vi.spyOn(page.window.Storage.prototype, "setItem").mockImplementation(() => { throw new Error("Quota exceeded"); });
+    const api = (page.window as unknown as { BwcReadingPreferences: ReadingAPI }).BwcReadingPreferences;
+    click("[data-reading-toggle]");
+    click('#reading-popover [data-reading-preset="115"]');
+    expect(document.documentElement.style.fontSize).toBe("115%");
+    expect(page.window.localStorage.getItem(key)).toBe(null);
+    expect(document.querySelector<HTMLElement>("[data-reading-popover]")!.hidden).toBe(false);
+    expect(document.querySelector<HTMLElement>("#reading-popover [data-reading-storage-warning]")!.hidden).toBe(false);
+    expect(api.setScale(130)).toEqual({ scale: 130, persisted: false });
+    expect(document.querySelector<HTMLElement>("#reading-popover [data-reading-storage-warning]")!.textContent).toContain("Cannot save");
+  });
+
+  it("synchronizes an open popover without choosing a preset for arbitrary sizes", () => {
+    const { page, document, click } = mount({ popover: true, stored: "127" });
+    const panel = document.querySelector<HTMLElement>("[data-reading-popover]")!;
+    click("[data-reading-toggle]");
+    expect(panel.querySelectorAll('[data-reading-preset][aria-pressed="true"]')).toHaveLength(0);
+    expect(Array.from(panel.querySelectorAll<HTMLElement>("[data-reading-check]"), check => check.hidden)).toEqual([true, true, true]);
+    page.window.dispatchEvent(new page.window.StorageEvent("storage", { key, newValue: "115", storageArea: page.window.localStorage }));
+    expect(panel.querySelector('[data-reading-preset="115"]')!.getAttribute("aria-pressed")).toBe("true");
+    expect(panel.querySelector<HTMLElement>('[data-reading-preset="115"] [data-reading-check]')!.hidden).toBe(false);
+    expect(panel.hidden).toBe(false);
+    expect(page.window.localStorage.getItem(key)).toBe("127");
+  });
+});
+
+describe("reading popover with the real shared dialog stack", () => {
+  it("lets Escape close only the palette above it, then restores each layer's own focus", async () => {
+    const { page, document, click } = mount({ popover: true, sharedDialogs: true });
+    const common = (page.window as unknown as { bwc: { dialogs: { top(): HTMLElement | null } } }).bwc;
+    const toggle = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
+    const panel = document.querySelector<HTMLElement>("[data-reading-popover]")!;
+    const palette = document.getElementById("bwc-palette")!;
+    click("[data-reading-toggle]");
+    const selectedPreset = document.activeElement;
+    selectedPreset!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+    expect(common.dialogs.top()).toBe(palette);
+    expect(panel.hidden).toBe(false);
+    expect(document.activeElement).toBe(document.getElementById("palette-input"));
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(panel.hidden).toBe(false);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+    await vi.waitFor(() => expect(palette.classList.contains("hidden")).toBe(true));
+    expect(common.dialogs.top()).toBeNull();
+    expect(document.activeElement).toBe(selectedPreset);
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+  });
+
+  it("does not close or steal focus from beneath a shared dialog on outside clicks or API close", async () => {
+    const { page, document, click } = mount({ popover: true, sharedDialogs: true });
+    const api = (page.window as unknown as { BwcReadingPreferences: ReadingAPI }).BwcReadingPreferences;
+    click("[data-reading-toggle]");
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+    const paletteInput = document.getElementById("palette-input")!;
+    expect(document.activeElement).toBe(paletteInput);
+    paletteInput.click();
+    api.closePanel();
+    expect(document.querySelector<HTMLElement>("[data-reading-popover]")!.hidden).toBe(false);
+    expect(document.activeElement).toBe(paletteInput);
+    paletteInput.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    await vi.waitFor(() => expect(document.getElementById("bwc-palette")!.classList.contains("hidden")).toBe(true));
+    api.closePanel();
+    expect(document.querySelector<HTMLElement>("[data-reading-popover]")!.hidden).toBe(true);
+    expect(document.activeElement).toBe(document.querySelector("[data-reading-toggle]"));
+  });
+});
+
+
+describe("shared reading popover on every Tangyou page", () => {
+  it.each(["home", "calendar", "notifications", "profile"])("uses the same persistence and focus path on %s", section => {
+    const filename = resolve("src/views/partials/tangyou-header.ejs");
+    const header = ejs.render(readFileSync(filename, "utf8"), {
+      tySection: section, t: (value: string) => value,
+    }, { filename });
+    const settings = section === "profile" ? ejs.render(template, { readingId: "reading", t: (value: string) => value }) : "";
+    const page = new JSDOM("<!doctype html><html><body>" + header + settings + "</body></html>", {
+      url: "https://calendar.test/app/" + section, runScripts: "outside-only", pretendToBeVisual: true,
+    });
+    pages.push(page);
+    page.window.eval(source);
+    page.window.document.dispatchEvent(new page.window.Event("DOMContentLoaded"));
+    const document = page.window.document;
+    const api = (page.window as unknown as { BwcReadingPreferences: ReadingAPI }).BwcReadingPreferences;
+    const setScale = vi.spyOn(api, "setScale");
+    const toggle = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
+    const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+    const ids = Array.from(document.querySelectorAll("[id]"), node => node.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    toggle.click();
+    expect(panel.hidden).toBe(false);
+    panel.querySelector<HTMLButtonElement>('[data-reading-preset="115"]')!.click();
+    expect(setScale).toHaveBeenCalledWith("115");
+    expect(page.window.localStorage.getItem(key)).toBe("115");
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
+    expect(Array.from(document.querySelectorAll('[data-reading-preset="115"]'), button => button.getAttribute("aria-pressed"))).toEqual(section === "profile" ? ["true", "true"] : ["true"]);
+    expect(Array.from(document.querySelectorAll('[data-reading-preset="115"]'), button => button.querySelector("span")?.textContent || button.textContent!.trim())).toEqual(section === "profile" ? ["ty.fontLarge", "ty.fontLarge"] : ["ty.fontLarge"]);
+    toggle.click();
+    document.activeElement!.dispatchEvent(new page.window.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+    expect(panel.hidden).toBe(true);
+    expect(document.activeElement).toBe(toggle);
   });
 });

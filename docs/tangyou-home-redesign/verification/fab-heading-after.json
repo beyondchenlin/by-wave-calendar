@@ -1,0 +1,278 @@
+{
+  "startedAt": "2026-11-28T09:11:28.059Z",
+  "finishedAt": "2026-11-28T09:13:14.110Z",
+  "sourceHashes": {
+    "src/public/tangyou.css": "75b9528cb5e3449e7ab3e73d2f4b54eb1ec5544ad9fa8c720bcd4e9a8b062c83",
+    "scripts/visual-sweep-core.mjs": "9757fa34c0486c4e06d942a56834ed8b76612b45b18cdebbb021c7cfdd6a53f6"
+  },
+  "expected": 8,
+  "count": 8,
+  "failed": 0,
+  "errors": [],
+  "results": [
+    {
+      "width": 360,
+      "height": 844,
+      "scale": 130,
+      "mode": "light",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 130,
+      "mode": "light",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "scale": 130,
+      "mode": "light",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 360,
+      "height": 844,
+      "scale": 130,
+      "mode": "dark",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 360,
+          "scrollWidth": 360,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.5625,
+            46.578125,
+            46.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scale": 130,
+      "mode": "dark",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 390,
+          "scrollWidth": 390,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            50.84375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375,
+            50.859375
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 430,
+      "height": 844,
+      "scale": 130,
+      "mode": "dark",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 430,
+          "scrollWidth": 430,
+          "rootFont": 20.8,
+          "scale": 130,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.5625,
+            56.578125,
+            56.578125
+          ],
+          "weekBottom": 682.75,
+          "agendaTop": 698.34375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 800,
+      "height": 844,
+      "scale": 140,
+      "mode": "light",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "light",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    },
+    {
+      "width": 800,
+      "height": 844,
+      "scale": 140,
+      "mode": "dark",
+      "top": {
+        "failures": [],
+        "measured": {
+          "rootWidth": 800,
+          "scrollWidth": 800,
+          "rootFont": 22.4,
+          "scale": 140,
+          "palette": "emerald",
+          "mode": "dark",
+          "columnWidths": [
+            109.421875,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375,
+            109.421875,
+            109.4375
+          ],
+          "weekBottom": 677.9375,
+          "agendaTop": 694.734375,
+          "boardScroll": false,
+          "selectedDate": "2026-11-28"
+        }
+      },
+      "bottom": {
+        "failures": []
+      }
+    }
+  ]
+}

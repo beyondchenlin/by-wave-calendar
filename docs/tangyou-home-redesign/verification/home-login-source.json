@@ -1,0 +1,10 @@
+{
+  "sourceBefore": "617adcb2886a959f9654a04f688d6d7df8b5ec115e26bd94c4232eb0fd22624a",
+  "sourceAfter": "937249e4e4e3961b03f125247e9f4dd91112d812060e7d831a7678409f14be78",
+  "sourceFileCount": 587,
+  "changedFiles": [
+    "scripts/visual-sweep.mjs"
+  ],
+  "evidenceDirectory": "gates-937249e4-ce6cb9",
+  "assetVersion": "0d8c07db7d02a08f"
+}

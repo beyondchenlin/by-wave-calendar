@@ -131,6 +131,18 @@
     return selectEvents(events, days);
   }
 
+  // Status and countdowns use civil-day boundaries for all-day entries, just
+  // like grouping above. Their UTC storage dates are not local clock instants.
+  function eventWindow(event) {
+    var span = bounds(event);
+    if (!span) return null;
+    if (!span.allDay) return { start: span.start, end: span.end, first: span.first };
+    var firstDay = dayWindow(parseDateKey(span.first));
+    var lastDay = dayWindow(parseDateKey(span.last));
+    if (!firstDay || !lastDay) return null;
+    return { start: firstDay.start, end: lastDay.end, first: span.first };
+  }
+
   root.BWC_TANGYOU_DATES = Object.freeze({
     parseDateKey: parseDateKey,
     dateKey: dateKey,
@@ -138,5 +150,6 @@
     weekStart: weekStart,
     eventsForDay: eventsForDay,
     eventsForWeek: eventsForWeek,
+    eventWindow: eventWindow,
   });
 })(typeof window !== "undefined" ? window : globalThis);

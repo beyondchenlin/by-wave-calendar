@@ -1,0 +1,1105 @@
+{
+  "generatedAt": "2026-11-28T10:16:02.139Z",
+  "mobile": {
+    "count": 80,
+    "changed": 47,
+    "unchanged": 33,
+    "files": [
+      {
+        "case": "original:top:360:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-100-light-top.png",
+        "beforeHash": "8c988cc053a3f2038836a84276e35862dc2f88bada47449c9466646142671541",
+        "afterHash": "c6618fdfc059e31c575cc7cee33e38ce25a72e991a88c794b824aea633ed5ebb"
+      },
+      {
+        "case": "original:bottom:360:844:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-100-light-bottom.png",
+        "beforeHash": "f27789e18b52f44b724a1a2fd8fe2e6bc67ef6dbe3b92dba5ac137a943b7b6a4",
+        "afterHash": "f27789e18b52f44b724a1a2fd8fe2e6bc67ef6dbe3b92dba5ac137a943b7b6a4"
+      },
+      {
+        "case": "original:top:360:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-100-dark-top.png",
+        "beforeHash": "e933b71d4a36b54dd6387c2d0a0b7d737f69a2528f7212d4ca3e3b5275914416",
+        "afterHash": "d71811d960566406cd0b6cc1c989c751c6ef8d45e0c6d96de23f68d953b5f5aa"
+      },
+      {
+        "case": "original:bottom:360:844:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-100-dark-bottom.png",
+        "beforeHash": "437eed609347eea885af456ffc01d72ddd11f9c6b89d289e25d1595ee613a613",
+        "afterHash": "437eed609347eea885af456ffc01d72ddd11f9c6b89d289e25d1595ee613a613"
+      },
+      {
+        "case": "original:top:360:844:130:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-130-light-top.png",
+        "beforeHash": "abc702555c6012126cd33f4c4a7ab7c201e890e6a13a924deffc2fec11108a97",
+        "afterHash": "78f923631a2191957debdbcf37c02767a3ee0bd987b3f2d7466ccd649a24fe4d"
+      },
+      {
+        "case": "original:bottom:360:844:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-130-light-bottom.png",
+        "beforeHash": "e3156f56fb3225fb651339869915a48f98c292f9ccb76fc30d80e149a2c30818",
+        "afterHash": "e3156f56fb3225fb651339869915a48f98c292f9ccb76fc30d80e149a2c30818"
+      },
+      {
+        "case": "original:top:360:844:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-130-dark-top.png",
+        "beforeHash": "25ee339cbc1af10d488c3ccc5a26f75ab127279dcf52ea163b9d3c56469b2158",
+        "afterHash": "38f2a591b2ac89da48effeaaebfa892e2e32d506add2f3f2f6c8547c5cf0db87"
+      },
+      {
+        "case": "original:bottom:360:844:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-130-dark-bottom.png",
+        "beforeHash": "81795ba328048d6f402ae1ee8b9348e49c0454cac5ffc5e6b0597830ba2ccd75",
+        "afterHash": "81795ba328048d6f402ae1ee8b9348e49c0454cac5ffc5e6b0597830ba2ccd75"
+      },
+      {
+        "case": "original:top:360:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-140-light-top.png",
+        "beforeHash": "13e3a7bfccf1dc796bedc8bd24e5cb34bfc583c761e4b522a7ce43ba99294475",
+        "afterHash": "e5a10dbdcf7add920683b84e19df341bea2c27e7d2122e5995cae3e3af41d0c1"
+      },
+      {
+        "case": "original:bottom:360:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-140-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-140-light-bottom.png",
+        "beforeHash": "90249037bafcafd4b595c9f96dde29d557a9c827ac08c8400e6551e7f9071f8b",
+        "afterHash": "90249037bafcafd4b595c9f96dde29d557a9c827ac08c8400e6551e7f9071f8b"
+      },
+      {
+        "case": "original:top:360:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-140-dark-top.png",
+        "beforeHash": "1798b21dbb542efe38b91b2a06d0beea17fe7fe5fa65251678b6b9ee5570d64c",
+        "afterHash": "edd0a21e746b47f571d3cfe053ef470dd8cbf0070c8ced9562a6d335501f130e"
+      },
+      {
+        "case": "original:bottom:360:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-360-844-140-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-360-844-140-dark-bottom.png",
+        "beforeHash": "13c33afe19c9040d8b87e4875122412455837fb48287ecc3a4745b4a7782f93e",
+        "afterHash": "13c33afe19c9040d8b87e4875122412455837fb48287ecc3a4745b4a7782f93e"
+      },
+      {
+        "case": "original:top:390:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-100-light-top.png",
+        "beforeHash": "00b381b42e6b1282215dddfb503b9a48154159dab42ea0366e4e4282e27d7d4e",
+        "afterHash": "ab5b200ebec4230fe11f328c179bf57fcc4e6de6c20c61dbce0385e4733b722c"
+      },
+      {
+        "case": "original:bottom:390:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-100-light-bottom.png",
+        "beforeHash": "0664d5208bad3abc81ae3658d8d8d7f87f1f8e7d5c4d31898db64c4451fc64e0",
+        "afterHash": "7b80ddeb3e05548befce03aed236b0f8644636ae9939578a9488cafee8abe6c7"
+      },
+      {
+        "case": "original:top:390:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-100-dark-top.png",
+        "beforeHash": "5d9b0257c796f9830eac4ffcb80e05c45cc2f6b43c8d0a8318d6c9354cdf5dc6",
+        "afterHash": "38dbad8dc151aff05ebd5fff8a2ab659104cd6ffde07ca39020d19036ddc6c21"
+      },
+      {
+        "case": "original:bottom:390:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-100-dark-bottom.png",
+        "beforeHash": "0338ffe4bad6fd808654ae1d0a54cced83160c3fab108c39ab668607cd444a0c",
+        "afterHash": "37a53279f65e1d55ea9adcb4c7abeba606100a996b28ca8edee27c91ee26647d"
+      },
+      {
+        "case": "original:top:390:844:130:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-130-light-top.png",
+        "beforeHash": "985e24e8eb8db6c23def5dfc9a46ddcf87b18891f4bf2201de0bc233ab03aaef",
+        "afterHash": "0ef68674ae3d616e478c3dc6743a755197a6860d710abce47031ae984ca165f8"
+      },
+      {
+        "case": "original:bottom:390:844:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-130-light-bottom.png",
+        "beforeHash": "efa0efb8dc149f236d3e0bf3518fcb5aa702b5961ff3f99c6cfa3791583f4145",
+        "afterHash": "efa0efb8dc149f236d3e0bf3518fcb5aa702b5961ff3f99c6cfa3791583f4145"
+      },
+      {
+        "case": "original:top:390:844:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-130-dark-top.png",
+        "beforeHash": "d646673e2fc8323e646ea106dae993c2891efacf767d57c145825825a14c83de",
+        "afterHash": "849d6b675452b3a0409cb9cd482de097e51bacc01198c737a2fb30d8e38346c7"
+      },
+      {
+        "case": "original:bottom:390:844:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-130-dark-bottom.png",
+        "beforeHash": "c6058877d52257f842b989a7d4b2c2a23bb33f38b592a52290495cbb10a245d3",
+        "afterHash": "c6058877d52257f842b989a7d4b2c2a23bb33f38b592a52290495cbb10a245d3"
+      },
+      {
+        "case": "original:top:390:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-140-light-top.png",
+        "beforeHash": "dedff4f74c076b6eb75f11476ec2d548d1067711842163b68b5e4c1e2cf8eb03",
+        "afterHash": "5a62b5874c2fcd01451791301f8fac80207fe6c6a44993cb91636a56f52c9d93"
+      },
+      {
+        "case": "original:bottom:390:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-140-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-140-light-bottom.png",
+        "beforeHash": "b0eb251636d0964f2157acec756d304be512fd0fc08b69cb99b37e948b64f92b",
+        "afterHash": "b0eb251636d0964f2157acec756d304be512fd0fc08b69cb99b37e948b64f92b"
+      },
+      {
+        "case": "original:top:390:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-140-dark-top.png",
+        "beforeHash": "f829357af1a664232b8e76c16986874595fbf3ac4f2a751555fba0f0bdf467a3",
+        "afterHash": "fc3ed7485b876c4b4a060d83c39e1272c79a0f301ce9e435581470ea890c5f60"
+      },
+      {
+        "case": "original:bottom:390:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-390-844-140-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-390-844-140-dark-bottom.png",
+        "beforeHash": "368541f5a070aafcbb50cbd3ffdd0a6999bffadf6447b42cc3837fe631ce4398",
+        "afterHash": "368541f5a070aafcbb50cbd3ffdd0a6999bffadf6447b42cc3837fe631ce4398"
+      },
+      {
+        "case": "original:top:430:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-100-light-top.png",
+        "beforeHash": "481b5988a32517e1616a1b929e91550ea0a8f2a4545272a6335fb744dfde2ab9",
+        "afterHash": "62fe1febaacb7a105e2fa0ed1f9e1a4dc34ec83faf47a8fbe6e42f7cb9f4da51"
+      },
+      {
+        "case": "original:bottom:430:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-100-light-bottom.png",
+        "beforeHash": "a5064b2a855a3af0ba367f03978b26da03e8f12605873410fa92228614467d28",
+        "afterHash": "5379cb34af9571743c98c873e715e86120bcd196f6b20e96f002921502b35bfc"
+      },
+      {
+        "case": "original:top:430:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-100-dark-top.png",
+        "beforeHash": "b9d00cf399c21dcd6e1064d767eb091342c48bb8a4bae6e2222e054b304ea738",
+        "afterHash": "0d9bf5769d57e28f9865158db67c2355ea1e4ccd573dad4a3e938e86ea86d0f4"
+      },
+      {
+        "case": "original:bottom:430:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-100-dark-bottom.png",
+        "beforeHash": "cc20810abb770cb5e34fb8682853eb204889507984573eafb083dac0e7715135",
+        "afterHash": "7d02e47cacfb5835f6da6ab8004a4cb44551a62502fab5f47931f54ffbc420cc"
+      },
+      {
+        "case": "original:top:430:844:130:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-130-light-top.png",
+        "beforeHash": "cd8295cf3f2acd464bfcf3a6e0e3e4fad5a24b57cc6011987c457f7fae8a6f39",
+        "afterHash": "308d23430d6e0b1d1f937cb40bb1887f491c6c5c85ab5e6330eab9e76a958cd3"
+      },
+      {
+        "case": "original:bottom:430:844:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-130-light-bottom.png",
+        "beforeHash": "2a98de444458c3dc07262ee3ad43eac6ee9ea66e05eb9e5cbcfd068e33905990",
+        "afterHash": "2a98de444458c3dc07262ee3ad43eac6ee9ea66e05eb9e5cbcfd068e33905990"
+      },
+      {
+        "case": "original:top:430:844:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-130-dark-top.png",
+        "beforeHash": "b2c77acb3095d80fb8f2f9a60f2391e023315d154674897316770f18505c8c35",
+        "afterHash": "494187ba267a2c11a8a4d728778dc420c0164fea1893064c4a6d34add3988836"
+      },
+      {
+        "case": "original:bottom:430:844:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-130-dark-bottom.png",
+        "beforeHash": "e2f34e9cb9834be4dce5d1e07215a7dbf70c71894b150b20bcb267b7bb84b56d",
+        "afterHash": "e2f34e9cb9834be4dce5d1e07215a7dbf70c71894b150b20bcb267b7bb84b56d"
+      },
+      {
+        "case": "original:top:430:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-140-light-top.png",
+        "beforeHash": "5e12903c1cab0d19817b495bbe1e042a757c50629acf73f0cd144fcc8393b67c",
+        "afterHash": "7a18f7c1ce7a0a01113feb26a5af0f084b9a5a9b8f341d6437da899bc52a1a58"
+      },
+      {
+        "case": "original:bottom:430:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-140-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-140-light-bottom.png",
+        "beforeHash": "6a697bbd2e67571ac6427cc62d802944aafc644de4913a6d5ecbe932dd2394f6",
+        "afterHash": "6a697bbd2e67571ac6427cc62d802944aafc644de4913a6d5ecbe932dd2394f6"
+      },
+      {
+        "case": "original:top:430:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-140-dark-top.png",
+        "beforeHash": "ad22b28bcac849e4d68326a4e544991a8b3d477f24f607196bba89daed40c239",
+        "afterHash": "16ca8a7d085d387404f8c56ed5598f78ee1c5101c43d73ca60913b2d5ad1d573"
+      },
+      {
+        "case": "original:bottom:430:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-430-844-140-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-430-844-140-dark-bottom.png",
+        "beforeHash": "67475c8dc1ed0e20b68ec6f5ae1e46a78ada6a6db846ffbef041877e3e8fdcf8",
+        "afterHash": "67475c8dc1ed0e20b68ec6f5ae1e46a78ada6a6db846ffbef041877e3e8fdcf8"
+      },
+      {
+        "case": "original:top:800:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-100-light-top.png",
+        "beforeHash": "f2ea8de0212c2a0e7c01e923a39855b46aa1b0acc27dc927d15e2a9bb0734612",
+        "afterHash": "7a983767baebe5d433750854c94a04c5fa9fe474052cd9d5fb91511bb2d972e2"
+      },
+      {
+        "case": "original:bottom:800:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-100-light-bottom.png",
+        "beforeHash": "e4966e122ff2306ee4f63fdaa407c52a5a15890d6330479fa284b953491cc95d",
+        "afterHash": "968d1f153f19c64acff01e4958a70692cb3037abafe6d3993e450c0e348eb47d"
+      },
+      {
+        "case": "original:top:800:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-100-dark-top.png",
+        "beforeHash": "e40d5e66366bdf2af5831dd5fd9930ef52d2471efefc412c4b9e55d0ca99b3d9",
+        "afterHash": "97206b599469b7027043132a18bdee56511f19752c1e541bf308a627d9ac1b15"
+      },
+      {
+        "case": "original:bottom:800:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-100-dark-bottom.png",
+        "beforeHash": "0ac98224b97a738845e22a4c419d90e821d932233304cc0595e113fb8df0f11e",
+        "afterHash": "902e9d2d1262ab2fc08348855d2b6d7af6c2446307bb078dc5d7c844a225ceff"
+      },
+      {
+        "case": "original:top:800:844:130:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-130-light-top.png",
+        "beforeHash": "b19f552c6990f2f7b31de99f91f528acebec44c55cd71aa7fe8aa2f418743998",
+        "afterHash": "23fdd374515a7362e68e020ea47446da6369d44105f8afa6bd186d9bf80d36fd"
+      },
+      {
+        "case": "original:bottom:800:844:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-130-light-bottom.png",
+        "beforeHash": "de0470c6fed5f0aa3b9202330d644512401d8148fad5e7e982e95676078b301d",
+        "afterHash": "de0470c6fed5f0aa3b9202330d644512401d8148fad5e7e982e95676078b301d"
+      },
+      {
+        "case": "original:top:800:844:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-130-dark-top.png",
+        "beforeHash": "af76c711f1c1ecf312d0fc33ab71d8af502fc2dfecc7c76e7a28c0a229903781",
+        "afterHash": "0249b5a4d072699e191457bc71a63ec4d622076a7b4b824877fa02c93f7d2713"
+      },
+      {
+        "case": "original:bottom:800:844:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-130-dark-bottom.png",
+        "beforeHash": "8e149d00e5a1d0e54311a907b2bf46fd56b3dfea32be3a97c9b28291bd9d412b",
+        "afterHash": "8e149d00e5a1d0e54311a907b2bf46fd56b3dfea32be3a97c9b28291bd9d412b"
+      },
+      {
+        "case": "original:top:800:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-140-light-top.png",
+        "beforeHash": "daf85a2163c58fad5258f2b2734c75a1933b2cb6fab76cf7a17eb8567f98ac9a",
+        "afterHash": "9a92eb3663926736cca57d560a026b8792396c1143697e1e87e0925cefa4768c"
+      },
+      {
+        "case": "original:bottom:800:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-140-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-140-light-bottom.png",
+        "beforeHash": "6d8697eb56f0177ce6d4c7a4bfb7272b277d8537059b463a74c1c4873d3fcf55",
+        "afterHash": "6d8697eb56f0177ce6d4c7a4bfb7272b277d8537059b463a74c1c4873d3fcf55"
+      },
+      {
+        "case": "original:top:800:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-140-dark-top.png",
+        "beforeHash": "e115951ec898da5b62712eaf8f62a222d4bfe05bef486acdd3b8834794f50f5b",
+        "afterHash": "db7b727bc47cb110754bfbace9a7dcf4575614cccf22bc4c81a6526561fdfbfb"
+      },
+      {
+        "case": "original:bottom:800:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\mobile-800-844-140-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\mobile-800-844-140-dark-bottom.png",
+        "beforeHash": "e5e0f8548874e60348deb3c65e2f0c621edc3867c55884278de8b560dc0b7719",
+        "afterHash": "e5e0f8548874e60348deb3c65e2f0c621edc3867c55884278de8b560dc0b7719"
+      },
+      {
+        "case": "demo:top:360:844:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-360-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-360-844-100-light-top.png",
+        "beforeHash": "3ec578135865518005a3903bb9040d6d46b8cc9ebfca299c84a662dc1430abac",
+        "afterHash": "3ec578135865518005a3903bb9040d6d46b8cc9ebfca299c84a662dc1430abac"
+      },
+      {
+        "case": "comparison-real:top:360:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-360-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-360-844-100-light-top.png",
+        "beforeHash": "8c988cc053a3f2038836a84276e35862dc2f88bada47449c9466646142671541",
+        "afterHash": "c6618fdfc059e31c575cc7cee33e38ce25a72e991a88c794b824aea633ed5ebb"
+      },
+      {
+        "case": "demo:top:360:844:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-360-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-360-844-100-dark-top.png",
+        "beforeHash": "1ded9ec29fdc1206b49ad8eb6dffa5938e996e63fd26142b0c27448bbf74a728",
+        "afterHash": "1ded9ec29fdc1206b49ad8eb6dffa5938e996e63fd26142b0c27448bbf74a728"
+      },
+      {
+        "case": "comparison-real:top:360:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-360-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-360-844-100-dark-top.png",
+        "beforeHash": "e933b71d4a36b54dd6387c2d0a0b7d737f69a2528f7212d4ca3e3b5275914416",
+        "afterHash": "d71811d960566406cd0b6cc1c989c751c6ef8d45e0c6d96de23f68d953b5f5aa"
+      },
+      {
+        "case": "demo:top:360:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-360-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-360-844-140-light-top.png",
+        "beforeHash": "cf2e31f89a7adfeace5bef45863220efed5d83a25e9f2087f2de0b92e2cc5bc5",
+        "afterHash": "cf2e31f89a7adfeace5bef45863220efed5d83a25e9f2087f2de0b92e2cc5bc5"
+      },
+      {
+        "case": "comparison-real:top:360:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-360-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-360-844-140-light-top.png",
+        "beforeHash": "13e3a7bfccf1dc796bedc8bd24e5cb34bfc583c761e4b522a7ce43ba99294475",
+        "afterHash": "e5a10dbdcf7add920683b84e19df341bea2c27e7d2122e5995cae3e3af41d0c1"
+      },
+      {
+        "case": "demo:top:360:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-360-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-360-844-140-dark-top.png",
+        "beforeHash": "e9d5e3fbb1aabf439fef6ce5799d165ec62bec0c4077209ad1449199e722ffd5",
+        "afterHash": "e9d5e3fbb1aabf439fef6ce5799d165ec62bec0c4077209ad1449199e722ffd5"
+      },
+      {
+        "case": "comparison-real:top:360:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-360-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-360-844-140-dark-top.png",
+        "beforeHash": "1798b21dbb542efe38b91b2a06d0beea17fe7fe5fa65251678b6b9ee5570d64c",
+        "afterHash": "edd0a21e746b47f571d3cfe053ef470dd8cbf0070c8ced9562a6d335501f130e"
+      },
+      {
+        "case": "demo:top:390:844:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-390-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-390-844-100-light-top.png",
+        "beforeHash": "7e1df0b1a4a7509b0835f0e89a263adb45ca21380f74ca3415a348363a286109",
+        "afterHash": "7e1df0b1a4a7509b0835f0e89a263adb45ca21380f74ca3415a348363a286109"
+      },
+      {
+        "case": "comparison-real:top:390:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-390-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-390-844-100-light-top.png",
+        "beforeHash": "00b381b42e6b1282215dddfb503b9a48154159dab42ea0366e4e4282e27d7d4e",
+        "afterHash": "ab5b200ebec4230fe11f328c179bf57fcc4e6de6c20c61dbce0385e4733b722c"
+      },
+      {
+        "case": "demo:top:390:844:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-390-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-390-844-100-dark-top.png",
+        "beforeHash": "631b0a0d9164df725814df8f4b562aad86d868b8e9e8816a55d7a56df5f15260",
+        "afterHash": "631b0a0d9164df725814df8f4b562aad86d868b8e9e8816a55d7a56df5f15260"
+      },
+      {
+        "case": "comparison-real:top:390:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-390-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-390-844-100-dark-top.png",
+        "beforeHash": "5d9b0257c796f9830eac4ffcb80e05c45cc2f6b43c8d0a8318d6c9354cdf5dc6",
+        "afterHash": "38dbad8dc151aff05ebd5fff8a2ab659104cd6ffde07ca39020d19036ddc6c21"
+      },
+      {
+        "case": "demo:top:390:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-390-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-390-844-140-light-top.png",
+        "beforeHash": "75e2155b3c125c40319af5f58a828701cfcd2d38de9cb07161cf20ab2e1caa70",
+        "afterHash": "d93947141d236d829c3410206842edc19aec31e5a2188fb1b9826c081dc8490d"
+      },
+      {
+        "case": "comparison-real:top:390:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-390-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-390-844-140-light-top.png",
+        "beforeHash": "dedff4f74c076b6eb75f11476ec2d548d1067711842163b68b5e4c1e2cf8eb03",
+        "afterHash": "5a62b5874c2fcd01451791301f8fac80207fe6c6a44993cb91636a56f52c9d93"
+      },
+      {
+        "case": "demo:top:390:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-390-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-390-844-140-dark-top.png",
+        "beforeHash": "cd9c3167d23dfe449fd50429fecb189a80732cbd1c36c45b8ea785dce69dfe9f",
+        "afterHash": "cd9c3167d23dfe449fd50429fecb189a80732cbd1c36c45b8ea785dce69dfe9f"
+      },
+      {
+        "case": "comparison-real:top:390:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-390-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-390-844-140-dark-top.png",
+        "beforeHash": "f829357af1a664232b8e76c16986874595fbf3ac4f2a751555fba0f0bdf467a3",
+        "afterHash": "fc3ed7485b876c4b4a060d83c39e1272c79a0f301ce9e435581470ea890c5f60"
+      },
+      {
+        "case": "demo:top:430:844:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-430-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-430-844-100-light-top.png",
+        "beforeHash": "d5fe515dc9b76b1b70d4321ed834b594ffcdb904380d2ff13a8beeb2335f317f",
+        "afterHash": "d5fe515dc9b76b1b70d4321ed834b594ffcdb904380d2ff13a8beeb2335f317f"
+      },
+      {
+        "case": "comparison-real:top:430:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-430-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-430-844-100-light-top.png",
+        "beforeHash": "481b5988a32517e1616a1b929e91550ea0a8f2a4545272a6335fb744dfde2ab9",
+        "afterHash": "62fe1febaacb7a105e2fa0ed1f9e1a4dc34ec83faf47a8fbe6e42f7cb9f4da51"
+      },
+      {
+        "case": "demo:top:430:844:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-430-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-430-844-100-dark-top.png",
+        "beforeHash": "5ea85a4bd71233a98770152b1d14ed47e3e92895790197d6eea897ac3c92a4a7",
+        "afterHash": "5ea85a4bd71233a98770152b1d14ed47e3e92895790197d6eea897ac3c92a4a7"
+      },
+      {
+        "case": "comparison-real:top:430:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-430-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-430-844-100-dark-top.png",
+        "beforeHash": "b9d00cf399c21dcd6e1064d767eb091342c48bb8a4bae6e2222e054b304ea738",
+        "afterHash": "0d9bf5769d57e28f9865158db67c2355ea1e4ccd573dad4a3e938e86ea86d0f4"
+      },
+      {
+        "case": "demo:top:430:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-430-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-430-844-140-light-top.png",
+        "beforeHash": "2d56c676fd109bf89642d272812fe4a9508be9cf6800f57ccff55e8c5c8e4ea4",
+        "afterHash": "2d56c676fd109bf89642d272812fe4a9508be9cf6800f57ccff55e8c5c8e4ea4"
+      },
+      {
+        "case": "comparison-real:top:430:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-430-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-430-844-140-light-top.png",
+        "beforeHash": "5e12903c1cab0d19817b495bbe1e042a757c50629acf73f0cd144fcc8393b67c",
+        "afterHash": "7a18f7c1ce7a0a01113feb26a5af0f084b9a5a9b8f341d6437da899bc52a1a58"
+      },
+      {
+        "case": "demo:top:430:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-430-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-430-844-140-dark-top.png",
+        "beforeHash": "d5f41fad1ffdc5e89812ce35cd1ce6f6f9692eca50fbe4fde68c72e7a0600546",
+        "afterHash": "d5f41fad1ffdc5e89812ce35cd1ce6f6f9692eca50fbe4fde68c72e7a0600546"
+      },
+      {
+        "case": "comparison-real:top:430:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-430-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-430-844-140-dark-top.png",
+        "beforeHash": "ad22b28bcac849e4d68326a4e544991a8b3d477f24f607196bba89daed40c239",
+        "afterHash": "16ca8a7d085d387404f8c56ed5598f78ee1c5101c43d73ca60913b2d5ad1d573"
+      },
+      {
+        "case": "demo:top:800:844:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-800-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-800-844-100-light-top.png",
+        "beforeHash": "db09dfc26949c60365d12a8fb7a529450c5852017a8f8512f987a06ace04f06d",
+        "afterHash": "db09dfc26949c60365d12a8fb7a529450c5852017a8f8512f987a06ace04f06d"
+      },
+      {
+        "case": "comparison-real:top:800:844:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-800-844-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-800-844-100-light-top.png",
+        "beforeHash": "f2ea8de0212c2a0e7c01e923a39855b46aa1b0acc27dc927d15e2a9bb0734612",
+        "afterHash": "7a983767baebe5d433750854c94a04c5fa9fe474052cd9d5fb91511bb2d972e2"
+      },
+      {
+        "case": "demo:top:800:844:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-800-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-800-844-100-dark-top.png",
+        "beforeHash": "3057eaff58fdaaa7182961c9b52dfa1035eb45414f173b5d338d533dbc2b234e",
+        "afterHash": "3057eaff58fdaaa7182961c9b52dfa1035eb45414f173b5d338d533dbc2b234e"
+      },
+      {
+        "case": "comparison-real:top:800:844:100:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-800-844-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-800-844-100-dark-top.png",
+        "beforeHash": "e40d5e66366bdf2af5831dd5fd9930ef52d2471efefc412c4b9e55d0ca99b3d9",
+        "afterHash": "97206b599469b7027043132a18bdee56511f19752c1e541bf308a627d9ac1b15"
+      },
+      {
+        "case": "demo:top:800:844:140:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-800-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-800-844-140-light-top.png",
+        "beforeHash": "b6365442557c3acdd84f22e7a1a242d53357b397c275403d15ea78004baff3fb",
+        "afterHash": "b6365442557c3acdd84f22e7a1a242d53357b397c275403d15ea78004baff3fb"
+      },
+      {
+        "case": "comparison-real:top:800:844:140:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-800-844-140-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-800-844-140-light-top.png",
+        "beforeHash": "daf85a2163c58fad5258f2b2734c75a1933b2cb6fab76cf7a17eb8567f98ac9a",
+        "afterHash": "9a92eb3663926736cca57d560a026b8792396c1143697e1e87e0925cefa4768c"
+      },
+      {
+        "case": "demo:top:800:844:140:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-mobile-800-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-mobile-800-844-140-dark-top.png",
+        "beforeHash": "067526e5d2760fab0366b3d244ecc05a719d21dfbec719a99a74ddedd5337a0e",
+        "afterHash": "067526e5d2760fab0366b3d244ecc05a719d21dfbec719a99a74ddedd5337a0e"
+      },
+      {
+        "case": "comparison-real:top:800:844:140:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-mobile-800-844-140-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-mobile-800-844-140-dark-top.png",
+        "beforeHash": "e115951ec898da5b62712eaf8f62a222d4bfe05bef486acdd3b8834794f50f5b",
+        "afterHash": "db7b727bc47cb110754bfbace9a7dcf4575614cccf22bc4c81a6526561fdfbfb"
+      }
+    ]
+  },
+  "desktop": {
+    "count": 56,
+    "changed": 5,
+    "unchanged": 51,
+    "files": [
+      {
+        "case": "original:top:1024:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-100-light-top.png",
+        "beforeHash": "ccc2a1319bee5c5353ecec2ff56f1e905625fe29d59645cf2aed684d977571cf",
+        "afterHash": "ccc2a1319bee5c5353ecec2ff56f1e905625fe29d59645cf2aed684d977571cf"
+      },
+      {
+        "case": "original:bottom:1024:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-100-light-bottom.png",
+        "beforeHash": "eaffb28861cb0213e91a770cdad60d6823350e15a334d62e94b578c192541080",
+        "afterHash": "eaffb28861cb0213e91a770cdad60d6823350e15a334d62e94b578c192541080"
+      },
+      {
+        "case": "original:top:1024:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-100-dark-top.png",
+        "beforeHash": "d5c69b51843e969fac47ac052c1c32a823e9520f106abec8c1500dd8487d17e3",
+        "afterHash": "d5c69b51843e969fac47ac052c1c32a823e9520f106abec8c1500dd8487d17e3"
+      },
+      {
+        "case": "original:bottom:1024:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-100-dark-bottom.png",
+        "beforeHash": "e606da1f0fe7d143f4fbea5e98629a66efd445968e130229ac1e1ad33e0c2323",
+        "afterHash": "e606da1f0fe7d143f4fbea5e98629a66efd445968e130229ac1e1ad33e0c2323"
+      },
+      {
+        "case": "original:top:1024:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-130-light-top.png",
+        "beforeHash": "9c754ea6dafb671faae67a402b288e3bfab026c7a40edfa1efba64e7e44f85b9",
+        "afterHash": "9c754ea6dafb671faae67a402b288e3bfab026c7a40edfa1efba64e7e44f85b9"
+      },
+      {
+        "case": "original:bottom:1024:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-130-light-bottom.png",
+        "beforeHash": "a9890875a2f78f731f52c9c3622b2ff5bcad83b541c60760ca2e4308f61e93fe",
+        "afterHash": "a9890875a2f78f731f52c9c3622b2ff5bcad83b541c60760ca2e4308f61e93fe"
+      },
+      {
+        "case": "original:top:1024:768:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-130-dark-top.png",
+        "beforeHash": "2f55e8f30d9e331907a32ee045ea850777f81e5fd6c8ad9c8f8c242934d00d95",
+        "afterHash": "2f55e8f30d9e331907a32ee045ea850777f81e5fd6c8ad9c8f8c242934d00d95"
+      },
+      {
+        "case": "original:bottom:1024:768:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1024-768-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1024-768-130-dark-bottom.png",
+        "beforeHash": "1b1df1b2ef176ab65b3b924b76fb17e323777864dc5b6fc769b6c52b7aefa3ba",
+        "afterHash": "1b1df1b2ef176ab65b3b924b76fb17e323777864dc5b6fc769b6c52b7aefa3ba"
+      },
+      {
+        "case": "original:top:1280:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-100-light-top.png",
+        "beforeHash": "ded9774aeaabbf65daa78f7476ef030fe090423f7096eb8da1fabb9bbd5cbc3f",
+        "afterHash": "ded9774aeaabbf65daa78f7476ef030fe090423f7096eb8da1fabb9bbd5cbc3f"
+      },
+      {
+        "case": "original:bottom:1280:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-100-light-bottom.png",
+        "beforeHash": "c2488f3027cfcd5798a4a2b0592a70d6ef86ff31241f77d01bd3ab9bdb92196f",
+        "afterHash": "c2488f3027cfcd5798a4a2b0592a70d6ef86ff31241f77d01bd3ab9bdb92196f"
+      },
+      {
+        "case": "original:top:1280:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-100-dark-top.png",
+        "beforeHash": "370bb1b15efbc5cf613a557168f94440362bc9ef6870d47a149f768b22bfa17f",
+        "afterHash": "370bb1b15efbc5cf613a557168f94440362bc9ef6870d47a149f768b22bfa17f"
+      },
+      {
+        "case": "original:bottom:1280:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-100-dark-bottom.png",
+        "beforeHash": "619097f61729709c4aa6227f6d224b37aaf1a21f4bb29a2df068614d15391f34",
+        "afterHash": "619097f61729709c4aa6227f6d224b37aaf1a21f4bb29a2df068614d15391f34"
+      },
+      {
+        "case": "original:top:1280:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-130-light-top.png",
+        "beforeHash": "08d60d2d35fa616aab9b27383346ae049fe7e782f23653f0d52a4fde4509b0d4",
+        "afterHash": "08d60d2d35fa616aab9b27383346ae049fe7e782f23653f0d52a4fde4509b0d4"
+      },
+      {
+        "case": "original:bottom:1280:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-130-light-bottom.png",
+        "beforeHash": "a368cf3a06076f259465efdae1f630968ee7597c99f7b9c2ac4434bad25289b0",
+        "afterHash": "a368cf3a06076f259465efdae1f630968ee7597c99f7b9c2ac4434bad25289b0"
+      },
+      {
+        "case": "original:top:1280:768:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-130-dark-top.png",
+        "beforeHash": "53ff70ffdd89b11d501dcca0e844f1eb327dd1ff78359526d140c8ffaf54c8f3",
+        "afterHash": "53ff70ffdd89b11d501dcca0e844f1eb327dd1ff78359526d140c8ffaf54c8f3"
+      },
+      {
+        "case": "original:bottom:1280:768:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1280-768-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1280-768-130-dark-bottom.png",
+        "beforeHash": "aba79223ee06493a5dee0df891a58f455547da54e03669109112c1e7a0bd9a14",
+        "afterHash": "aba79223ee06493a5dee0df891a58f455547da54e03669109112c1e7a0bd9a14"
+      },
+      {
+        "case": "original:top:1440:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-100-light-top.png",
+        "beforeHash": "90142e3e574b4b743844830e09944583e9146f8fe816d9a86d9eca99c687c609",
+        "afterHash": "90142e3e574b4b743844830e09944583e9146f8fe816d9a86d9eca99c687c609"
+      },
+      {
+        "case": "original:bottom:1440:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-100-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-100-light-bottom.png",
+        "beforeHash": "70c680b02ab70c6456da8394ba9340a44824f84fd2824390bb5c283b99c6db2b",
+        "afterHash": "70c680b02ab70c6456da8394ba9340a44824f84fd2824390bb5c283b99c6db2b"
+      },
+      {
+        "case": "original:top:1440:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-100-dark-top.png",
+        "beforeHash": "eeec58311f118b7f9fb85839929a6cb1ea49fa97e0b5eb2a2bc2d7cc60912cab",
+        "afterHash": "eeec58311f118b7f9fb85839929a6cb1ea49fa97e0b5eb2a2bc2d7cc60912cab"
+      },
+      {
+        "case": "original:bottom:1440:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-100-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-100-dark-bottom.png",
+        "beforeHash": "27701176d1a773dd71c0fc3813648657af5f55940125c6ae95be0576f425f8f5",
+        "afterHash": "27701176d1a773dd71c0fc3813648657af5f55940125c6ae95be0576f425f8f5"
+      },
+      {
+        "case": "original:top:1440:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-130-light-top.png",
+        "beforeHash": "9991649fed8324c23c087415d185eecc2c823b7770968b8a9237c871da8ab835",
+        "afterHash": "9991649fed8324c23c087415d185eecc2c823b7770968b8a9237c871da8ab835"
+      },
+      {
+        "case": "original:bottom:1440:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-130-light-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-130-light-bottom.png",
+        "beforeHash": "4e6f1d0b6cd8710bf1ba3f1a98a4e0a30b9a2cd027f1a8527c397a0f0ee73e53",
+        "afterHash": "4e6f1d0b6cd8710bf1ba3f1a98a4e0a30b9a2cd027f1a8527c397a0f0ee73e53"
+      },
+      {
+        "case": "original:top:1440:768:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-130-dark-top.png",
+        "beforeHash": "0095c5540a2e2b07ba9abb1aef6d8e74a81664ae00291c871ce8a72791ba82b3",
+        "afterHash": "32a11f356ca93c2022f4e7ba86a7e0f851cdffe2f4f28189511962497c8220af"
+      },
+      {
+        "case": "original:bottom:1440:768:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\final-polish\\desktop-1440-768-130-dark-bottom.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-screenshots\\home-redesign\\final-polish\\desktop-1440-768-130-dark-bottom.png",
+        "beforeHash": "795328be28ccc65f03abf36409ba4152e9cf62a3e89a4c1342ff7ff58ab378c2",
+        "afterHash": "d662e83ed8016c3a22a0632de4539994387e6170fbdc3d6d06b62451d296a1bd"
+      },
+      {
+        "case": "demo:top:1024:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1024-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1024-768-100-light-top.png",
+        "beforeHash": "2e6aad9d87356ed5beb076aea0967986a3edb7787e9669fabaa50cd52fc4eb0d",
+        "afterHash": "2e6aad9d87356ed5beb076aea0967986a3edb7787e9669fabaa50cd52fc4eb0d"
+      },
+      {
+        "case": "comparison-real:top:1024:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1024-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1024-768-100-light-top.png",
+        "beforeHash": "ccc2a1319bee5c5353ecec2ff56f1e905625fe29d59645cf2aed684d977571cf",
+        "afterHash": "ccc2a1319bee5c5353ecec2ff56f1e905625fe29d59645cf2aed684d977571cf"
+      },
+      {
+        "case": "demo:top:1024:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1024-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1024-768-130-light-top.png",
+        "beforeHash": "8762bfc9780d96537c5d98dd6c80542406803bc2b1ea2e524135c08d42e0dfb1",
+        "afterHash": "8762bfc9780d96537c5d98dd6c80542406803bc2b1ea2e524135c08d42e0dfb1"
+      },
+      {
+        "case": "comparison-real:top:1024:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1024-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1024-768-130-light-top.png",
+        "beforeHash": "9c754ea6dafb671faae67a402b288e3bfab026c7a40edfa1efba64e7e44f85b9",
+        "afterHash": "9c754ea6dafb671faae67a402b288e3bfab026c7a40edfa1efba64e7e44f85b9"
+      },
+      {
+        "case": "demo:top:1280:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1280-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1280-768-100-light-top.png",
+        "beforeHash": "f7932377d6ee6415e5203e07876554985facc44dae259f4a36d5eae4f281fa91",
+        "afterHash": "f7932377d6ee6415e5203e07876554985facc44dae259f4a36d5eae4f281fa91"
+      },
+      {
+        "case": "comparison-real:top:1280:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1280-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1280-768-100-light-top.png",
+        "beforeHash": "ded9774aeaabbf65daa78f7476ef030fe090423f7096eb8da1fabb9bbd5cbc3f",
+        "afterHash": "ded9774aeaabbf65daa78f7476ef030fe090423f7096eb8da1fabb9bbd5cbc3f"
+      },
+      {
+        "case": "demo:top:1280:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1280-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1280-768-130-light-top.png",
+        "beforeHash": "04170128c6ec98ab9bef1f85fbde8eff8dab59bae61a6c66d3c38a17d1f9306b",
+        "afterHash": "04170128c6ec98ab9bef1f85fbde8eff8dab59bae61a6c66d3c38a17d1f9306b"
+      },
+      {
+        "case": "comparison-real:top:1280:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1280-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1280-768-130-light-top.png",
+        "beforeHash": "08d60d2d35fa616aab9b27383346ae049fe7e782f23653f0d52a4fde4509b0d4",
+        "afterHash": "08d60d2d35fa616aab9b27383346ae049fe7e782f23653f0d52a4fde4509b0d4"
+      },
+      {
+        "case": "demo:top:1366:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1366-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1366-768-100-light-top.png",
+        "beforeHash": "e31a024a7d44a4cfeb3e20fda758e96d5e2629cc20c4ef5d7e96ac007544c0fb",
+        "afterHash": "e31a024a7d44a4cfeb3e20fda758e96d5e2629cc20c4ef5d7e96ac007544c0fb"
+      },
+      {
+        "case": "comparison-real:top:1366:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1366-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1366-768-100-light-top.png",
+        "beforeHash": "680845beeecfced4df71b1add8ed7b12fea48cd67c49b7d2a292406373fb9925",
+        "afterHash": "680845beeecfced4df71b1add8ed7b12fea48cd67c49b7d2a292406373fb9925"
+      },
+      {
+        "case": "demo:top:1366:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1366-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1366-768-130-light-top.png",
+        "beforeHash": "62a5a48c38364d19aab6074a919f82796a76c94fb21c4d78aae6fdd4425f4a71",
+        "afterHash": "62a5a48c38364d19aab6074a919f82796a76c94fb21c4d78aae6fdd4425f4a71"
+      },
+      {
+        "case": "comparison-real:top:1366:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1366-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1366-768-130-light-top.png",
+        "beforeHash": "096e1218c91528be7db9c4ac1d76c8c70391ed85f23d20c8897dd131244bf69b",
+        "afterHash": "096e1218c91528be7db9c4ac1d76c8c70391ed85f23d20c8897dd131244bf69b"
+      },
+      {
+        "case": "demo:top:1440:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1440-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1440-768-100-light-top.png",
+        "beforeHash": "fd34a9475fcfbe2b2b96cc5799862e3492801c10a9372342008488c5a3d47f7e",
+        "afterHash": "fd34a9475fcfbe2b2b96cc5799862e3492801c10a9372342008488c5a3d47f7e"
+      },
+      {
+        "case": "comparison-real:top:1440:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1440-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1440-768-100-light-top.png",
+        "beforeHash": "90142e3e574b4b743844830e09944583e9146f8fe816d9a86d9eca99c687c609",
+        "afterHash": "90142e3e574b4b743844830e09944583e9146f8fe816d9a86d9eca99c687c609"
+      },
+      {
+        "case": "demo:top:1440:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1440-768-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1440-768-100-dark-top.png",
+        "beforeHash": "885e4271cf5f314edc58b131f6e175cf98c0702281520b4b39508823d244656d",
+        "afterHash": "885e4271cf5f314edc58b131f6e175cf98c0702281520b4b39508823d244656d"
+      },
+      {
+        "case": "comparison-real:top:1440:768:100:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1440-768-100-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1440-768-100-dark-top.png",
+        "beforeHash": "eeec58311f118b7f9fb85839929a6cb1ea49fa97e0b5eb2a2bc2d7cc60912cab",
+        "afterHash": "eeec58311f118b7f9fb85839929a6cb1ea49fa97e0b5eb2a2bc2d7cc60912cab"
+      },
+      {
+        "case": "demo:top:1440:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1440-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1440-768-130-light-top.png",
+        "beforeHash": "7704f84f4efa91ff2a5a58e00a7d98ebbc8921b638786588ec9644a409ef9a64",
+        "afterHash": "7704f84f4efa91ff2a5a58e00a7d98ebbc8921b638786588ec9644a409ef9a64"
+      },
+      {
+        "case": "comparison-real:top:1440:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1440-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1440-768-130-light-top.png",
+        "beforeHash": "9991649fed8324c23c087415d185eecc2c823b7770968b8a9237c871da8ab835",
+        "afterHash": "9991649fed8324c23c087415d185eecc2c823b7770968b8a9237c871da8ab835"
+      },
+      {
+        "case": "demo:top:1440:768:130:dark",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1440-768-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1440-768-130-dark-top.png",
+        "beforeHash": "10967b377e3a0542e939dbe8207991bc3428ff6e6c4322429dc0ba1ef51d4983",
+        "afterHash": "10967b377e3a0542e939dbe8207991bc3428ff6e6c4322429dc0ba1ef51d4983"
+      },
+      {
+        "case": "comparison-real:top:1440:768:130:dark",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1440-768-130-dark-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1440-768-130-dark-top.png",
+        "beforeHash": "0095c5540a2e2b07ba9abb1aef6d8e74a81664ae00291c871ce8a72791ba82b3",
+        "afterHash": "32a11f356ca93c2022f4e7ba86a7e0f851cdffe2f4f28189511962497c8220af"
+      },
+      {
+        "case": "demo:top:1536:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1536-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1536-768-100-light-top.png",
+        "beforeHash": "68b17d1db59331d66e5769b3fb4031faa61aab55f55a15de82920daf092d42c1",
+        "afterHash": "68b17d1db59331d66e5769b3fb4031faa61aab55f55a15de82920daf092d42c1"
+      },
+      {
+        "case": "comparison-real:top:1536:768:100:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1536-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1536-768-100-light-top.png",
+        "beforeHash": "65d453cf02e050dcc6af36bd024c2fc2b475bdcd080b685417f627ded0199417",
+        "afterHash": "b26742516e1d06d9dc731a9ea9fc416e9140e63bfdb05fd4f50bbe687bc715ea"
+      },
+      {
+        "case": "demo:top:1536:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1536-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1536-768-130-light-top.png",
+        "beforeHash": "ade5102afb0ebda3f5ff5f38cf3ca896958b6a13b1a3f81ae44c146aade6ec9a",
+        "afterHash": "ade5102afb0ebda3f5ff5f38cf3ca896958b6a13b1a3f81ae44c146aade6ec9a"
+      },
+      {
+        "case": "comparison-real:top:1536:768:130:light",
+        "changed": true,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1536-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1536-768-130-light-top.png",
+        "beforeHash": "cc881d6f36f87542cbe25299aecf3a40ff47ad02e15296d54f045c889a1b17c6",
+        "afterHash": "09920bfb7e31612c3f015b104b7d7ebe476340f2fceb6bbf102226d852aea04b"
+      },
+      {
+        "case": "demo:top:1920:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1920-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1920-768-100-light-top.png",
+        "beforeHash": "b07dfe8c9ebb7fa00c14729d954212280adb3e24df74a30034d8512a8fd02777",
+        "afterHash": "b07dfe8c9ebb7fa00c14729d954212280adb3e24df74a30034d8512a8fd02777"
+      },
+      {
+        "case": "comparison-real:top:1920:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1920-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1920-768-100-light-top.png",
+        "beforeHash": "4dd21724f30dd7fbf5a43f2c6b9a9bfb94c815dfcb65ba693d9f01500a4569d0",
+        "afterHash": "4dd21724f30dd7fbf5a43f2c6b9a9bfb94c815dfcb65ba693d9f01500a4569d0"
+      },
+      {
+        "case": "demo:top:1920:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-1920-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-1920-768-130-light-top.png",
+        "beforeHash": "d4e353baf984a6ec30ee856dbb30f3d41ed550d48a089fa94421c84aae24d9df",
+        "afterHash": "d4e353baf984a6ec30ee856dbb30f3d41ed550d48a089fa94421c84aae24d9df"
+      },
+      {
+        "case": "comparison-real:top:1920:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-1920-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-1920-768-130-light-top.png",
+        "beforeHash": "de3bcc9e0890b1007ccbf736fa543246a73201924f45eb9d57c051e366eb75f1",
+        "afterHash": "de3bcc9e0890b1007ccbf736fa543246a73201924f45eb9d57c051e366eb75f1"
+      },
+      {
+        "case": "demo:top:2560:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-2560-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-2560-768-100-light-top.png",
+        "beforeHash": "d9deadca1a3c6ecab3f1f7a52943cf833fabbc97a1bd8cb58b968aa4f6d3f8cf",
+        "afterHash": "d9deadca1a3c6ecab3f1f7a52943cf833fabbc97a1bd8cb58b968aa4f6d3f8cf"
+      },
+      {
+        "case": "comparison-real:top:2560:768:100:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-2560-768-100-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-2560-768-100-light-top.png",
+        "beforeHash": "097bcf3cb7faa26eb6363cafbfdb436a358bc8a9b3490e98f21ef8d11bf4d844",
+        "afterHash": "097bcf3cb7faa26eb6363cafbfdb436a358bc8a9b3490e98f21ef8d11bf4d844"
+      },
+      {
+        "case": "demo:top:2560:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\demo-desktop-2560-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\demo-desktop-2560-768-130-light-top.png",
+        "beforeHash": "be1b899be45443960c35bdac441373a1d0ca70ba83c9351e1d3b56ee982ba857",
+        "afterHash": "be1b899be45443960c35bdac441373a1d0ca70ba83c9351e1d3b56ee982ba857"
+      },
+      {
+        "case": "comparison-real:top:2560:768:130:light",
+        "changed": false,
+        "before": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\verification\\candidates\\20261128-fab-before\\visual-compare\\screenshots\\real-desktop-2560-768-130-light-top.png",
+        "after": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-compare\\screenshots\\real-desktop-2560-768-130-light-top.png",
+        "beforeHash": "c5ca4403c823ecb8a8fa5b0457227d9087f98454db2ab42bfdc3f4deb62d1286",
+        "afterHash": "c5ca4403c823ecb8a8fa5b0457227d9087f98454db2ab42bfdc3f4deb62d1286"
+      }
+    ]
+  }
+}

@@ -1,62 +1,96 @@
-<div id="tangyou-home" class="ty-page" data-can-create="<%= canCreatePlan ? 'true' : 'false' %>" data-locale="<%= typeof currentLocale !== 'undefined' ? currentLocale : 'zh-CN' %>">
-  <section class="ty-hero" aria-labelledby="ty-home-heading">
-    <div class="ty-hero-copy">
-      <p class="ty-eyebrow" id="ty-today-date"><%= t('ty.welcome') %></p>
-      <h1 id="ty-home-heading"><%= t('ty.heroTitle') %></h1>
-      <p class="ty-hero-description"><%= t('ty.heroDescription') %></p>
-      <a class="ty-button ty-primary" href="/app?new=1" data-ty-new><%- include('../partials/tangyou-icon', {icon:'plus'}) %><%= t('ty.addPlan') %></a>
-    </div>
-    <div class="ty-hero-decoration" aria-hidden="true"><%- include('../partials/tangyou-icon', {icon:'leaf'}) %></div>
-  </section>
-
-  <div class="ty-home-grid">
-    <section class="ty-card ty-agenda" aria-labelledby="ty-agenda-heading">
-      <div class="ty-section-heading">
-        <div><p class="ty-eyebrow"><%= t('ty.yourWeek') %></p><h2 id="ty-agenda-heading"><%= t('ty.agenda') %></h2></div>
-        <a class="ty-text-link" href="/app" id="ty-calendar-link"><%= t('ty.fullCalendar') %><%- include('../partials/tangyou-icon', {icon:'right'}) %></a>
-      </div>
-      <div class="ty-week-toolbar">
-        <div class="ty-week-title"><p id="ty-week-period"></p><small class="ty-muted"><%= t('ty.deviceTime') %></small></div>
-        <div class="ty-week-controls">
-          <button class="ty-icon-button" type="button" id="ty-prev-week" aria-label="<%= t('ty.previousWeek') %>"><%- include('../partials/tangyou-icon', {icon:'left'}) %></button>
-          <button class="ty-button ty-today-button" type="button" id="ty-today"><%= t('ty.today') %></button>
-          <button class="ty-icon-button" type="button" id="ty-next-week" aria-label="<%= t('ty.nextWeek') %>"><%- include('../partials/tangyou-icon', {icon:'right'}) %></button>
-        </div>
-      </div>
-      <div class="ty-week-scroll" tabindex="0" role="group" aria-label="<%= t('ty.chooseDate') %>"><div id="ty-week-days" class="ty-week-days"></div></div>
-      <div class="ty-agenda-summary">
-        <h3 id="ty-selected-date"></h3>
-        <span class="ty-count" id="ty-day-count">—</span>
-      </div>
-      <div id="ty-agenda-status" class="ty-agenda-status" role="status"><%= t('ty.loading') %></div>
-      <button type="button" class="ty-button" id="ty-retry" hidden><%= t('ty.retry') %></button>
-      <ul id="ty-event-list" class="ty-event-list" aria-label="<%= t('ty.agenda') %>"></ul>
-      <a class="ty-button ty-secondary ty-add-bottom" href="/app?new=1" data-ty-new><%- include('../partials/tangyou-icon', {icon:'plus'}) %><%= t('ty.addSelected') %></a>
-      <noscript><p class="ty-muted"><%= t('ty.noScript') %></p><a class="ty-button" href="/app"><%= t('ty.fullCalendar') %></a></noscript>
+<% const tyCreateHref = canCreatePlan ? '/app?new=1' : '/app/calendars'; %>
+<div id="tangyou-home" class="ty-page ty-home" data-can-create="<%= canCreatePlan ? 'true' : 'false' %>" data-locale="<%= typeof currentLocale !== 'undefined' ? currentLocale : 'zh-CN' %>" aria-busy="true">
+  <div class="ty-home-top">
+    <section class="ty-home-greeting" aria-labelledby="ty-home-heading">
+      <p id="ty-today-date" class="ty-home-date"></p>
+      <h1 id="ty-home-heading"><%= t('ty.loading') %></h1>
     </section>
-
-    <aside class="ty-home-aside">
-      <section class="ty-card ty-overview" aria-labelledby="ty-overview-heading">
-        <div class="ty-section-heading"><h2 id="ty-overview-heading"><%= t('ty.overview') %></h2><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'calendar'}) %></span></div>
-        <div class="ty-metrics">
-          <div><span><%= t('ty.selectedCount') %></span><strong id="ty-selected-total">—</strong></div>
-          <div><span><%= t('ty.weekCount') %></span><strong id="ty-week-total">—</strong></div>
-        </div>
-        <p class="ty-muted"><%= t('ty.countHint') %></p>
-      </section>
-      <section class="ty-card" aria-labelledby="ty-tools-heading">
-        <div class="ty-section-heading"><h2 id="ty-tools-heading"><%= t('ty.quickTools') %></h2></div>
-        <div class="ty-tools">
-          <a class="ty-tool" href="/app/calendars"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'list'}) %></span><strong><%= t('ty.myCalendars') %></strong><small><%= t('ty.myCalendarsHint') %></small></a>
-          <a class="ty-tool" href="/app/profile#reading"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'text'}) %></span><strong><%= t('reading.title') %></strong><small><%= t('ty.readingHint') %></small></a>
-          <a class="ty-tool" href="/app/settings/notifications"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'bell'}) %></span><strong><%= t('ty.reminders') %></strong><small><%= t('ty.remindersHint') %></small></a>
-          <a class="ty-tool" href="/app/settings/calendar-sync"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'calendar'}) %></span><strong><%= t('ty.sync') %></strong><small><%= t('ty.syncHint') %></small></a>
-        </div>
-      </section>
-      <div class="ty-gentle-note"><span class="ty-soft-icon"><%- include('../partials/tangyou-icon', {icon:'leaf'}) %></span><p><%= t('ty.planHint') %></p></div>
-    </aside>
+    <div class="ty-home-top-actions">
+      <form id="ty-search-form" class="ty-home-search" action="/app/search" method="get" role="search">
+        <%- include('../partials/tangyou-icon', {icon:'search'}) %>
+        <label class="ty-sr-only" for="ty-search-input"><%= t('ty.searchSchedules') %></label>
+        <input id="ty-search-input" name="q" type="search" placeholder="<%= t('ty.searchPlaceholder') %>" autocomplete="off" maxlength="200" />
+      </form>
+      <a id="ty-top-new" class="ty-button ty-primary" href="<%= tyCreateHref %>" data-ty-new>
+        <%- include('../partials/tangyou-icon', {icon:'plus'}) %><span data-ty-new-label><%= t(canCreatePlan ? 'ty.addSchedule' : 'ty.createCalendar') %></span>
+      </a>
+    </div>
   </div>
+
+  <div class="ty-home-layout">
+      <section id="ty-next-card" class="ty-next-card is-empty" aria-labelledby="ty-next-label" title="<%= t('ty.nextRangeNotice') %>">
+        <div class="ty-next-label">
+          <h2 id="ty-next-label"><%= t('ty.nextItem') %></h2>
+          <span id="ty-next-countdown" class="ty-next-countdown" hidden></span>
+        </div>
+        <div id="ty-next-status" class="ty-next-status" role="status"><%= t('ty.loading') %></div>
+        <button id="ty-next-retry" class="ty-button ty-next-retry" type="button" hidden><%= t('ty.retry') %></button>
+        <div id="ty-next-content" hidden>
+          <div class="ty-next-main">
+            <span id="ty-next-time" class="ty-next-time"></span>
+            <h3 id="ty-next-title" class="ty-next-title"></h3>
+          </div>
+          <p id="ty-next-note" class="ty-next-note"></p>
+          <div class="ty-next-actions">
+            <a id="ty-next-open" class="ty-button ty-next-open" href="/app"><%= t('ty.viewEdit') %></a>
+            <button id="ty-next-day" class="ty-button ty-next-day" type="button" hidden><%= t('ty.viewThatDay') %></button>
+          </div>
+        </div>
+        <p id="ty-next-range" class="ty-next-range"><%= t('ty.nextRangeNotice') %></p>
+      </section>
+
+      <section class="ty-card ty-week-card" aria-labelledby="ty-agenda-heading">
+        <h2 id="ty-agenda-heading" class="ty-sr-only"><%= t('ty.agenda') %></h2>
+        <div class="ty-week-toolbar">
+          <p id="ty-week-period" class="ty-week-period" title="<%= t('ty.deviceTime') %>"></p>
+          <div class="ty-week-controls">
+            <button class="ty-button ty-today-button" type="button" id="ty-today" hidden><%= t('ty.backToToday') %></button>
+            <button class="ty-icon-button" type="button" id="ty-prev-week" aria-label="<%= t('ty.previousWeek') %>"><%- include('../partials/tangyou-icon', {icon:'left'}) %></button>
+            <button class="ty-icon-button" type="button" id="ty-next-week" aria-label="<%= t('ty.nextWeek') %>"><%- include('../partials/tangyou-icon', {icon:'right'}) %></button>
+          </div>
+        </div>
+        <div class="ty-week-scroll" role="group" aria-label="<%= t('ty.chooseDate') %>"><div id="ty-week-days" class="ty-week-days"></div></div>
+      </section>
+
+      <section class="ty-agenda" aria-labelledby="ty-selected-date">
+        <div class="ty-agenda-summary">
+          <h2 id="ty-selected-date"></h2>
+          <span class="ty-day-total" id="ty-day-count">—</span>
+          <a id="ty-day-new" class="ty-button ty-secondary" href="<%= tyCreateHref %>" data-ty-new>
+            <%- include('../partials/tangyou-icon', {icon:'plus'}) %><span data-ty-new-label><%= t(canCreatePlan ? 'ty.addToDay' : 'ty.createCalendar') %></span>
+          </a>
+        </div>
+        <div id="ty-agenda-status" class="ty-agenda-status" role="status"><%= t('ty.loading') %></div>
+        <button type="button" class="ty-button ty-secondary" id="ty-retry" hidden><%= t('ty.retry') %></button>
+        <a id="ty-empty-add" class="ty-button ty-secondary ty-empty-add" href="<%= tyCreateHref %>" data-ty-new hidden>
+          <%- include('../partials/tangyou-icon', {icon:'plus'}) %><span data-ty-new-label><%= t(canCreatePlan ? 'ty.addOne' : 'ty.createCalendar') %></span>
+        </a>
+        <ul id="ty-event-list" class="ty-event-list" aria-label="<%= t('ty.agenda') %>"></ul>
+        <a class="ty-text-link ty-full-calendar" href="/app" id="ty-calendar-link"><%= t('ty.fullCalendar') %><%- include('../partials/tangyou-icon', {icon:'right'}) %></a>
+        <noscript><p class="ty-muted"><%= t('ty.noScript') %></p><a class="ty-button" href="/app"><%= t('ty.fullCalendar') %></a></noscript>
+      </section>
+      <section class="ty-card ty-month" aria-labelledby="ty-month-heading">
+        <h2 id="ty-month-heading" class="ty-sr-only"><%= t('ty.monthCalendar') %></h2>
+        <div class="ty-month-heading">
+          <p id="ty-month-label"></p>
+          <button id="ty-prev-month" class="ty-icon-button" type="button" aria-label="<%= t('ty.previousMonth') %>"><%- include('../partials/tangyou-icon', {icon:'left'}) %></button>
+          <button id="ty-next-month" class="ty-icon-button" type="button" aria-label="<%= t('ty.nextMonth') %>"><%- include('../partials/tangyou-icon', {icon:'right'}) %></button>
+        </div>
+        <div id="ty-month-days" class="ty-month-days" role="group" aria-label="<%= t('ty.monthCalendar') %>"></div>
+        <p id="ty-month-notice" class="ty-month-notice" hidden></p>
+      </section>
+      <section class="ty-card ty-overview" aria-labelledby="ty-overview-heading" title="<%= t('ty.countHint') %>">
+        <h2 id="ty-overview-heading"><%= t('ty.weekOverview') %></h2>
+        <div class="ty-metrics">
+          <div><span><%= t('ty.overviewWeek') %></span><strong id="ty-week-total">—</strong><span><%= t('ty.itemUnit') %></span></div>
+          <div><span><%= t('ty.overviewDay') %></span><strong id="ty-selected-total">—</strong><span><%= t('ty.itemUnit') %></span></div>
+        </div>
+      </section>
+  </div>
+
+  <a id="ty-new-fab" class="ty-new-fab" href="<%= tyCreateHref %>" data-ty-new aria-label="<%= t(canCreatePlan ? 'ty.addSchedule' : 'ty.createCalendar') %>" title="<%= t(canCreatePlan ? 'ty.addSchedule' : 'ty.createCalendar') %>"><%- include('../partials/tangyou-icon', {icon:'plus'}) %></a>
 </div>
 <script type="application/json" id="ty-home-strings" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(homeStrings) : JSON.stringify(homeStrings).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
+<script type="application/json" id="ty-owned-calendar-ids" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []) : JSON.stringify(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
 <script src="<%= typeof jsBasePath !== 'undefined' ? jsBasePath : '/static' %>/tangyou-dates.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>
 <script src="<%= typeof jsBasePath !== 'undefined' ? jsBasePath : '/static' %>/tangyou-home.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>

@@ -1,0 +1,28 @@
+最终冻结源码集合：9c5b9502cd121ecdb1af79174e8f2f7e6e11251cbdeb66b8d4fe489168a95d3c
+资源版本：285eeed611d404e1
+命令：node scripts/visual-sweep.mjs
+进程：58560；两个专属账号均以全新会话正常从首页登录。
+本轮包含真实主滚动区、固定安全区、日期文字及原有全部几何与错误检查。
+
+[Reading 17 new lines (total: 42 lines)]
+
+{"progress":6400,"total":8192,"failed":0}
+{"progress":6656,"total":8192,"failed":0}
+{"progress":6912,"total":8192,"failed":0}
+{"progress":7168,"total":8192,"failed":0}
+{"progress":7424,"total":8192,"failed":0}
+{"progress":7680,"total":8192,"failed":0}
+{"progress":7936,"total":8192,"failed":0}
+{"progress":8192,"total":8192,"failed":0}
+{
+  "reportPath": "D:\\demo1\\by-wave-calendar\\docs\\tangyou-home-redesign\\visual-sweep.json",
+  "combinationCount": 8192,
+  "expected": 8192,
+  "failedCount": 0,
+  "consoleErrorCount": 0,
+  "errors": [],
+  "failureRules": {}
+}
+✅ Process completed with exit code 0 (runtime: 1174.56s)
+
+[executed on device: DESKTOP-MK0M4SP (eb630c39-e0ce-4701-ae31-f38ae8d43033)]

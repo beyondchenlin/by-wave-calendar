@@ -79,12 +79,34 @@ describe("糖友应用壳层与账户入口", () => {
   it("保留搜索、通知徽标和字号快捷入口，装饰图标不抢读屏焦点", () => {
     const document = mount(render("partials/tangyou-header.ejs") + render("partials/tangyou-bottom-nav.ejs"));
 
-    expect(document.querySelector('a[href="/app/search"][data-bwc-search]')?.getAttribute("aria-label")).toBe("nav.search");
+    const search = document.querySelector('a[href="/app/search"]')!;
+    expect(search.getAttribute("aria-label")).toBe("nav.search");
+    expect(search.hasAttribute("data-bwc-search")).toBe(false);
     expect(document.querySelector("#bwc-notif-badge")?.closest("a")?.getAttribute("href")).toBe("/app/notifications");
-    expect(document.querySelector('a[href="/app/profile#reading"]')?.textContent).toBe("ty.fontShort");
+    const fontButton = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
+    expect(fontButton.tagName).toBe("BUTTON");
+    expect(fontButton.textContent).toBe("ty.fontShort");
+    expect(fontButton.getAttribute("aria-expanded")).toBe("false");
+    const popover = document.getElementById(fontButton.getAttribute("aria-controls")!)!;
+    expect(popover.hidden).toBe(true);
+    expect(popover.getAttribute("role")).toBe("dialog");
+    expect(Array.from(popover.querySelectorAll("[data-reading-preset]"), button => button.getAttribute("data-reading-preset"))).toEqual(["100", "115", "130"]);
+    expect(popover.querySelector('a[href="/app/profile#reading"]')?.textContent?.trim()).toBe("ty.moreReadingSettings");
     for (const icon of document.querySelectorAll("svg")) expect(icon.getAttribute("aria-hidden")).toBe("true");
     const ids = Array.from(document.querySelectorAll("[id]"), element => element.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it.each(["calendar", "notifications", "profile"])("首页以外的 %s 保留原搜索和阅读设置入口", section => {
+    const document = mount(render("partials/tangyou-header.ejs", { tySection: section }));
+    expect(document.querySelector('a[href="/app/search"][data-bwc-search]')?.getAttribute("aria-label")).toBe("nav.search");
+    const fontToggle = document.querySelector<HTMLButtonElement>("[data-reading-toggle]")!;
+    expect(fontToggle.textContent).toBe("ty.fontShort");
+    expect(fontToggle.getAttribute("aria-controls")).toBe("ty-reading-popover");
+    const popover = document.getElementById("ty-reading-popover")!;
+    expect(popover.hidden).toBe(true);
+    expect(popover.querySelector('a[href="/app/profile#reading"]')?.textContent?.trim()).toBe("ty.moreReadingSettings");
+    expect(popover.querySelectorAll("[data-reading-preset]")).toHaveLength(3);
   });
 
   it("导航翻译作为文本及属性值转义，不生成可执行节点或行内事件", () => {
@@ -146,6 +168,59 @@ describe("糖友应用壳层与账户入口", () => {
     expect(language.querySelector<HTMLInputElement>('input[name="return_to"]')?.value).toBe("/app/profile");
     expect(language.querySelector<HTMLSelectElement>('select[name="locale"]')?.value).toBe("zh-CN");
     expect(document.querySelector("#reading [data-reading-controls]")).not.toBeNull();
+    expect(inlineHandlers(document)).toEqual([]);
+  });
+});
+
+
+describe("糖友完整日历的共用快速输入", () => {
+  const calendarLocals = {
+    calendars: [],
+    timezones: [],
+    appShell: true,
+    tySection: undefined,
+    publicBaseUrl: "https://calendar.test",
+    jsStrings: {},
+    jsonForScript: (value: unknown) => JSON.stringify(value).replace(/</g, "\\u003c"),
+  };
+
+  it.each([
+    { name: "实际日历路由", currentPath: "/app", currentUser: defaultLocals.user, bareLayout: false, tangyou: true },
+    { name: "带日期查询的日历", currentPath: "/app?date=2026-11-28", currentUser: defaultLocals.user, bareLayout: false, tangyou: true },
+    { name: "裸布局", currentPath: "/app", currentUser: defaultLocals.user, bareLayout: true, tangyou: false },
+    { name: "无登录壳层", currentPath: "/app", currentUser: null, bareLayout: false, tangyou: false },
+    { name: "非应用路径", currentPath: "/legacy-calendar", currentUser: defaultLocals.user, bareLayout: false, tangyou: false },
+  ])("在 $name 使用真实页面上下文选择提示并保留原事件控制入口", ({ name: _name, tangyou, ...shell }) => {
+    const document = mount(render("app/calendar-app.ejs", { ...calendarLocals, ...shell }));
+    const expected = tangyou ? "ty.quickAddPlaceholder" : "app.event.nlPlaceholder";
+    for (const id of ["quick-add-input", "nl-input"]) {
+      const input = document.getElementById(id)!;
+      expect(input.getAttribute("placeholder")).toBe(expected);
+      expect(input.getAttribute("aria-label")).toBe(expected);
+      expect(input.closest("div")?.querySelector("svg")?.getAttribute("aria-hidden")).toBe("true");
+    }
+    for (const id of ["btn-toggle-sidebar", "btn-today", "btn-prev", "btn-next", "period-label", "btn-new-event"]) {
+      expect(document.querySelector(".ty-calendar-toolbar")?.contains(document.getElementById(id))).toBe(true);
+    }
+    expect(document.querySelectorAll(".ty-calendar-views [data-view]")).toHaveLength(3);
+    expect(document.querySelector(".ty-calendar-quickfill")?.className).not.toContain("violet");
+    expect(document.getElementById("calendar")).not.toBeNull();
+    expect(inlineHandlers(document)).toEqual([]);
+  });
+
+  it("快速输入提示作为属性文本转义", () => {
+    const hostile = '提示"><img src=x onerror="alert(1)">';
+    const document = mount(render("app/calendar-app.ejs", {
+      ...calendarLocals,
+      currentPath: "/app",
+      currentUser: defaultLocals.user,
+      t: (key: string) => key === "ty.quickAddPlaceholder" ? hostile : key,
+    }));
+    expect(document.querySelector("img")).toBeNull();
+    for (const id of ["quick-add-input", "nl-input"]) {
+      expect(document.getElementById(id)!.getAttribute("placeholder")).toBe(hostile);
+      expect(document.getElementById(id)!.getAttribute("aria-label")).toBe(hostile);
+    }
     expect(inlineHandlers(document)).toEqual([]);
   });
 });

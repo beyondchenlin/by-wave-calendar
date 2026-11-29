@@ -19,7 +19,7 @@ export function registerTangyouPages(
     // The window API also returns shared calendars; only owned calendars
     // accept writes in the existing event API. Never infer this from count.
     const owned = await db.select({id:schema.calendars.id}).from(schema.calendars)
-      .where(eq(schema.calendars.ownerId, user.id)).limit(1);
+      .where(eq(schema.calendars.ownerId, user.id));
     return reply.header("Cache-Control", "no-store").view("app/tangyou-home", {
       title: tForRequest(req)("ty.home"),
       user,
@@ -27,6 +27,7 @@ export function registerTangyouPages(
       flash: readFlash(req, reply),
       homeStrings: clientStrings(isValidLocale(locale) ? locale : "zh-CN", "ty."),
       canCreatePlan: owned.length > 0,
+      ownedCalendarIds: owned.map((calendar) => calendar.id),
     });
   });
 

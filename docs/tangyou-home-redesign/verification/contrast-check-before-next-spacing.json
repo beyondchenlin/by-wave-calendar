@@ -1,0 +1,776 @@
+{
+  "generatedAt": "2026-11-28T10:44:43.001Z",
+  "timezone": "Asia/Shanghai",
+  "mode": "offline-source-calculation",
+  "scope": "绿色与靛蓝的浅深色主文字、次要文字、主按钮及已确认的跨月日期透明度问题；按当前主内容滚动区候选源码离线重算，未发起网络请求。",
+  "minimumRequiredRatio": 4.5,
+  "visualRuntimeVerified": false,
+  "runtimeNote": "当前颜色值经实际源文件重新解析与计算，结果绑定本次样式摘要。独立主滚动区的几何、截图和完整检查尚待对应新候选验证；本文件不将颜色通过等同于整体验收通过。",
+  "sources": [
+    {
+      "path": "src/public/tangyou.css",
+      "sha256": "8f0c11dd9ac33d6004e07347dc2fb6746ba576ce6aeaab66c40b84d64b6133ea"
+    },
+    {
+      "path": "src/styles/input.css",
+      "sha256": "86a0e1b0b178b64af4470014fcccd30a7fcbbe58ca1206e1f2080136f711336d"
+    }
+  ],
+  "method": {
+    "colorMix": "Encoded sRGB channels: mixed = weight * first + (1 - weight) * second. CSS color-mix(in srgb, ...) is evaluated before luminance conversion.",
+    "alphaComposite": "For each encoded sRGB channel: output = opacity * groupPixel + (1 - opacity) * underlyingPaper. When an entire button has opacity, both its opaque text and its optional current-week background are composited independently over the paper.",
+    "linearChannel": "s = channel / 255; linear = s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4",
+    "relativeLuminance": "L = 0.2126 * linearRed + 0.7152 * linearGreen + 0.0722 * linearBlue",
+    "contrastRatio": "(max(Lforeground, Lbackground) + 0.05) / (min(Lforeground, Lbackground) + 0.05)",
+    "rounding": "No channel rounding before calculation; displayed ratios are rounded to eight decimal places.",
+    "antialiasing": "Font rasterization and edge antialiasing are excluded from the source-color calculation."
+  },
+  "fix": {
+    "selector": ".ty-month-day:is(.is-outside-month,.is-outside,.is-other-month)",
+    "before": "color:var(--ty-muted); opacity:.72;",
+    "after": "color:var(--ty-muted);",
+    "observedAfterInCurrentSource": true,
+    "reason": "跨月日期仍是可点击日期按钮，不能按禁用控件豁免。移除整体透明度，保留次要文字颜色区分月份。",
+    "codeEditedByThisCheck": false
+  },
+  "results": [
+    {
+      "palette": "emerald",
+      "mode": "light",
+      "resolvedColors": {
+        "bg": [
+          243.5,
+          247.5,
+          243.5
+        ],
+        "paper": [
+          255,
+          255,
+          255
+        ],
+        "ink": [
+          38,
+          50,
+          56
+        ],
+        "muted": [
+          94,
+          109,
+          115
+        ],
+        "soft": [
+          239,
+          245,
+          235
+        ],
+        "accent": [
+          71,
+          120,
+          93
+        ],
+        "onAccent": [
+          255,
+          255,
+          255
+        ]
+      },
+      "mainChecks": [
+        {
+          "name": "inkOnPaper",
+          "ratio": 13.15987845,
+          "passes": true
+        },
+        {
+          "name": "inkOnBackground",
+          "ratio": 12.2164836,
+          "passes": true
+        },
+        {
+          "name": "inkOnSoft",
+          "ratio": 11.86315372,
+          "passes": true
+        },
+        {
+          "name": "mutedOnPaper",
+          "ratio": 5.36953482,
+          "passes": true
+        },
+        {
+          "name": "mutedOnBackground",
+          "ratio": 4.9846079,
+          "passes": true
+        },
+        {
+          "name": "mutedOnSoft",
+          "ratio": 4.84044114,
+          "passes": true
+        },
+        {
+          "name": "primary",
+          "ratio": 5.10629652,
+          "passes": true
+        },
+        {
+          "name": "accentOnPaper",
+          "ratio": 5.10629652,
+          "passes": true
+        },
+        {
+          "name": "accentOnBackground",
+          "ratio": 4.74024041,
+          "passes": true
+        },
+        {
+          "name": "accentOnSoft",
+          "ratio": 4.60314134,
+          "passes": true
+        },
+        {
+          "name": "nextCard",
+          "ratio": 5.10629652,
+          "passes": true
+        }
+      ],
+      "outsideDate": {
+        "enabled": true,
+        "before": {
+          "opacity": 0.72,
+          "textComposite": [
+            139.07999999999998,
+            149.88,
+            154.2
+          ],
+          "paper": [
+            255,
+            255,
+            255
+          ],
+          "currentWeekComposite": [
+            243.48,
+            247.8,
+            240.6
+          ],
+          "onPaper": {
+            "ratio": 3.03380224,
+            "passes": false
+          },
+          "onCurrentWeek": {
+            "ratio": 2.81649766,
+            "passes": false
+          }
+        },
+        "after": {
+          "opacity": 1,
+          "text": [
+            94,
+            109,
+            115
+          ],
+          "paper": [
+            255,
+            255,
+            255
+          ],
+          "currentWeekBackground": [
+            239,
+            245,
+            235
+          ],
+          "onPaper": {
+            "ratio": 5.36953482,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 4.84044114,
+            "passes": true
+          }
+        }
+      }
+    },
+    {
+      "palette": "emerald",
+      "mode": "dark",
+      "resolvedColors": {
+        "bg": [
+          21.8,
+          28.700000000000003,
+          29.549999999999997
+        ],
+        "paper": [
+          32,
+          40.6,
+          42.3
+        ],
+        "ink": [
+          232,
+          237,
+          240
+        ],
+        "muted": [
+          187,
+          198,
+          204
+        ],
+        "soft": [
+          32,
+          48.760000000000005,
+          42.980000000000004
+        ],
+        "accent": [
+          161,
+          210,
+          175
+        ],
+        "onAccent": [
+          20,
+          34,
+          24
+        ]
+      },
+      "mainChecks": [
+        {
+          "name": "inkOnPaper",
+          "ratio": 12.6536789,
+          "passes": true
+        },
+        {
+          "name": "inkOnBackground",
+          "ratio": 14.5358403,
+          "passes": true
+        },
+        {
+          "name": "inkOnSoft",
+          "ratio": 11.6239252,
+          "passes": true
+        },
+        {
+          "name": "mutedOnPaper",
+          "ratio": 8.57352547,
+          "passes": true
+        },
+        {
+          "name": "mutedOnBackground",
+          "ratio": 9.8487877,
+          "passes": true
+        },
+        {
+          "name": "mutedOnSoft",
+          "ratio": 7.87581379,
+          "passes": true
+        },
+        {
+          "name": "primary",
+          "ratio": 9.71348771,
+          "passes": true
+        },
+        {
+          "name": "accentOnPaper",
+          "ratio": 8.78004366,
+          "passes": true
+        },
+        {
+          "name": "accentOnBackground",
+          "ratio": 10.08602427,
+          "passes": true
+        },
+        {
+          "name": "accentOnSoft",
+          "ratio": 8.06552557,
+          "passes": true
+        },
+        {
+          "name": "nextCard",
+          "ratio": 5.10629652,
+          "passes": true
+        }
+      ],
+      "outsideDate": {
+        "enabled": true,
+        "before": {
+          "opacity": 0.72,
+          "textComposite": [
+            143.6,
+            153.928,
+            158.724
+          ],
+          "paper": [
+            32,
+            40.6,
+            42.3
+          ],
+          "currentWeekComposite": [
+            32,
+            46.4752,
+            42.78960000000001
+          ],
+          "onPaper": {
+            "ratio": 5.18489148,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 4.88195171,
+            "passes": true
+          }
+        },
+        "after": {
+          "opacity": 1,
+          "text": [
+            187,
+            198,
+            204
+          ],
+          "paper": [
+            32,
+            40.6,
+            42.3
+          ],
+          "currentWeekBackground": [
+            32,
+            48.760000000000005,
+            42.980000000000004
+          ],
+          "onPaper": {
+            "ratio": 8.57352547,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 7.87581379,
+            "passes": true
+          }
+        }
+      }
+    },
+    {
+      "palette": "indigo",
+      "mode": "light",
+      "resolvedColors": {
+        "bg": [
+          243,
+          246,
+          253.5
+        ],
+        "paper": [
+          255,
+          255,
+          255
+        ],
+        "ink": [
+          38,
+          50,
+          56
+        ],
+        "muted": [
+          94,
+          109,
+          115
+        ],
+        "soft": [
+          238,
+          242,
+          255
+        ],
+        "accent": [
+          67,
+          56,
+          202
+        ],
+        "onAccent": [
+          255,
+          255,
+          255
+        ]
+      },
+      "mainChecks": [
+        {
+          "name": "inkOnPaper",
+          "ratio": 13.15987845,
+          "passes": true
+        },
+        {
+          "name": "inkOnBackground",
+          "ratio": 12.16849869,
+          "passes": true
+        },
+        {
+          "name": "inkOnSoft",
+          "ratio": 11.7688673,
+          "passes": true
+        },
+        {
+          "name": "mutedOnPaper",
+          "ratio": 5.36953482,
+          "passes": true
+        },
+        {
+          "name": "mutedOnBackground",
+          "ratio": 4.96502895,
+          "passes": true
+        },
+        {
+          "name": "mutedOnSoft",
+          "ratio": 4.8019701,
+          "passes": true
+        },
+        {
+          "name": "primary",
+          "ratio": 7.90311148,
+          "passes": true
+        },
+        {
+          "name": "accentOnPaper",
+          "ratio": 7.90311148,
+          "passes": true
+        },
+        {
+          "name": "accentOnBackground",
+          "ratio": 7.3077424,
+          "passes": true
+        },
+        {
+          "name": "accentOnSoft",
+          "ratio": 7.06774539,
+          "passes": true
+        },
+        {
+          "name": "nextCard",
+          "ratio": 7.90311148,
+          "passes": true
+        }
+      ],
+      "outsideDate": {
+        "enabled": true,
+        "before": {
+          "opacity": 0.72,
+          "textComposite": [
+            139.07999999999998,
+            149.88,
+            154.2
+          ],
+          "paper": [
+            255,
+            255,
+            255
+          ],
+          "currentWeekComposite": [
+            242.76,
+            245.64,
+            255
+          ],
+          "onPaper": {
+            "ratio": 3.03380224,
+            "passes": false
+          },
+          "onCurrentWeek": {
+            "ratio": 2.8004812,
+            "passes": false
+          }
+        },
+        "after": {
+          "opacity": 1,
+          "text": [
+            94,
+            109,
+            115
+          ],
+          "paper": [
+            255,
+            255,
+            255
+          ],
+          "currentWeekBackground": [
+            238,
+            242,
+            255
+          ],
+          "onPaper": {
+            "ratio": 5.36953482,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 4.8019701,
+            "passes": true
+          }
+        }
+      }
+    },
+    {
+      "palette": "indigo",
+      "mode": "dark",
+      "resolvedColors": {
+        "bg": [
+          24.35,
+          26.45,
+          42.3
+        ],
+        "paper": [
+          34.55,
+          38.35,
+          55.05
+        ],
+        "ink": [
+          232,
+          237,
+          240
+        ],
+        "muted": [
+          187,
+          198,
+          204
+        ],
+        "soft": [
+          40.33,
+          41.410000000000004,
+          84.63
+        ],
+        "accent": [
+          165,
+          180,
+          252
+        ],
+        "onAccent": [
+          20,
+          34,
+          24
+        ]
+      },
+      "mainChecks": [
+        {
+          "name": "inkOnPaper",
+          "ratio": 12.65406654,
+          "passes": true
+        },
+        {
+          "name": "inkOnBackground",
+          "ratio": 14.52907313,
+          "passes": true
+        },
+        {
+          "name": "inkOnSoft",
+          "ratio": 11.52728387,
+          "passes": true
+        },
+        {
+          "name": "mutedOnPaper",
+          "ratio": 8.57378811,
+          "passes": true
+        },
+        {
+          "name": "mutedOnBackground",
+          "ratio": 9.84420258,
+          "passes": true
+        },
+        {
+          "name": "mutedOnSoft",
+          "ratio": 7.81033426,
+          "passes": true
+        },
+        {
+          "name": "primary",
+          "ratio": 8.28312629,
+          "passes": true
+        },
+        {
+          "name": "accentOnPaper",
+          "ratio": 7.48736609,
+          "passes": true
+        },
+        {
+          "name": "accentOnBackground",
+          "ratio": 8.59680081,
+          "passes": true
+        },
+        {
+          "name": "accentOnSoft",
+          "ratio": 6.8206528,
+          "passes": true
+        },
+        {
+          "name": "nextCard",
+          "ratio": 7.90311148,
+          "passes": true
+        }
+      ],
+      "outsideDate": {
+        "enabled": true,
+        "before": {
+          "opacity": 0.72,
+          "textComposite": [
+            144.314,
+            153.298,
+            162.29399999999998
+          ],
+          "paper": [
+            34.55,
+            38.35,
+            55.05
+          ],
+          "currentWeekComposite": [
+            38.7116,
+            40.553200000000004,
+            76.3476
+          ],
+          "onPaper": {
+            "ratio": 5.18255482,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 4.85604251,
+            "passes": true
+          }
+        },
+        "after": {
+          "opacity": 1,
+          "text": [
+            187,
+            198,
+            204
+          ],
+          "paper": [
+            34.55,
+            38.35,
+            55.05
+          ],
+          "currentWeekBackground": [
+            40.33,
+            41.410000000000004,
+            84.63
+          ],
+          "onPaper": {
+            "ratio": 8.57378811,
+            "passes": true
+          },
+          "onCurrentWeek": {
+            "ratio": 7.81033426,
+            "passes": true
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "paletteModes": 4,
+    "mainChecks": 44,
+    "mainFailures": 0,
+    "outsideDateChecks": 8,
+    "outsideDateFailuresBefore": 4,
+    "outsideDateFailuresAfter": 0
+  },
+  "previousCandidate": {
+    "evidence": "verification/candidates/20261128-fab-before/contrast-check.json",
+    "generatedAt": "2026-11-28T08:31:43.966Z",
+    "sources": [
+      {
+        "path": "src/public/tangyou.css",
+        "sha256": "a20b018398bda37d5b5b64c74b57975c507b67d06af71da7b7812b4b85c4d784"
+      },
+      {
+        "path": "src/styles/input.css",
+        "sha256": "86a0e1b0b178b64af4470014fcccd30a7fcbbe58ca1206e1f2080136f711336d"
+      }
+    ],
+    "reason": "手机标题避让修复仅改布局；重新读取源变量与源文件摘要，重新计算全部颜色比率。",
+    "resolvedColorsAndRatiosUnchanged": true,
+    "comparisonNote": "比率按记录的八位小数完全相同；浮点混色通道采用 1e-12 容差比较，最大二进制舍入差 2.842170943040401e-14。计算对比度前不将颜色通道取整。"
+  },
+  "sourceDeclarations": [
+    {
+      "palette": "emerald",
+      "mode": "light",
+      "declarations": {
+        "--brand-50": "239 245 235",
+        "--brand-300": "161 210 175",
+        "--brand-600": "71 120 93",
+        "--brand-700": "54 97 72",
+        "--brand-900": "32 61 44",
+        "--ty-bg": "color-mix(in srgb,rgb(var(--brand-50)) 50%,#f8fafc)",
+        "--ty-paper": "#ffffff",
+        "--ty-ink": "#263238",
+        "--ty-muted": "#5e6d73",
+        "--ty-accent": "rgb(var(--brand-600))",
+        "--ty-soft": "rgb(var(--brand-50))",
+        "--ty-on-accent": "#ffffff",
+        "--ty-next-bg": "rgb(var(--brand-600))",
+        "--ty-next-ink": "#fff"
+      }
+    },
+    {
+      "palette": "emerald",
+      "mode": "dark",
+      "declarations": {
+        "--brand-50": "239 245 235",
+        "--brand-300": "161 210 175",
+        "--brand-600": "71 120 93",
+        "--brand-700": "54 97 72",
+        "--brand-900": "32 61 44",
+        "--ty-bg": "color-mix(in srgb,rgb(var(--brand-900)) 15%,#14171b)",
+        "--ty-paper": "color-mix(in srgb,rgb(var(--brand-900)) 15%,#20252a)",
+        "--ty-ink": "#e8edf0",
+        "--ty-muted": "#bbc6cc",
+        "--ty-accent": "rgb(var(--brand-300))",
+        "--ty-soft": "color-mix(in srgb,rgb(var(--brand-900)) 40%,var(--ty-paper))",
+        "--ty-on-accent": "#142218",
+        "--ty-next-bg": "rgb(var(--brand-600))",
+        "--ty-next-ink": "#fff"
+      }
+    },
+    {
+      "palette": "indigo",
+      "mode": "light",
+      "declarations": {
+        "--brand-50": "238 242 255",
+        "--brand-300": "165 180 252",
+        "--brand-600": "79  70 229",
+        "--brand-700": "67  56 202",
+        "--brand-900": "49  46 129",
+        "--ty-bg": "color-mix(in srgb,rgb(var(--brand-50)) 50%,#f8fafc)",
+        "--ty-paper": "#ffffff",
+        "--ty-ink": "#263238",
+        "--ty-muted": "#5e6d73",
+        "--ty-accent": "rgb(var(--brand-700))",
+        "--ty-soft": "rgb(var(--brand-50))",
+        "--ty-on-accent": "#ffffff",
+        "--ty-next-bg": "rgb(var(--brand-700))",
+        "--ty-next-ink": "#fff"
+      }
+    },
+    {
+      "palette": "indigo",
+      "mode": "dark",
+      "declarations": {
+        "--brand-50": "238 242 255",
+        "--brand-300": "165 180 252",
+        "--brand-600": "79  70 229",
+        "--brand-700": "67  56 202",
+        "--brand-900": "49  46 129",
+        "--ty-bg": "color-mix(in srgb,rgb(var(--brand-900)) 15%,#14171b)",
+        "--ty-paper": "color-mix(in srgb,rgb(var(--brand-900)) 15%,#20252a)",
+        "--ty-ink": "#e8edf0",
+        "--ty-muted": "#bbc6cc",
+        "--ty-accent": "rgb(var(--brand-300))",
+        "--ty-soft": "color-mix(in srgb,rgb(var(--brand-900)) 40%,var(--ty-paper))",
+        "--ty-on-accent": "#142218",
+        "--ty-next-bg": "rgb(var(--brand-700))",
+        "--ty-next-ink": "#fff"
+      }
+    }
+  ],
+  "previousLayoutCandidate": {
+    "evidence": "verification/contrast-check-before-main-scroll.json",
+    "generatedAt": "2026-11-28T09:10:27Z",
+    "sources": [
+      {
+        "path": "src/public/tangyou.css",
+        "sha256": "75b9528cb5e3449e7ab3e73d2f4b54eb1ec5544ad9fa8c720bcd4e9a8b062c83"
+      },
+      {
+        "path": "src/styles/input.css",
+        "sha256": "86a0e1b0b178b64af4470014fcccd30a7fcbbe58ca1206e1f2080136f711336d"
+      }
+    ],
+    "reason": "手机正文改为独立滚动区及操作区预留；颜色声明未改，仍重新读取当前文件并复算。",
+    "resolvedColorsAndRatiosUnchanged": true,
+    "maximumChannelDifference": 0,
+    "channelComparisonTolerance": 1e-12,
+    "displayedRatiosMatch": true
+  }
+}

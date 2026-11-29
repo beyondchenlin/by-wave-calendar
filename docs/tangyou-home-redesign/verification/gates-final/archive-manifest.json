@@ -1,0 +1,96 @@
+{
+  "recordedAt": "2026-11-28T02:57:06.198692+00:00",
+  "sourceDirectory": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-final",
+  "archiveDirectory": "docs/tangyou-home-redesign/verification/gates-final",
+  "fileCountIncludingThisManifest": 18,
+  "files": [
+    {
+      "path": "docs/tangyou-home-redesign/verification/archive-evidence.py",
+      "bytes": 15956,
+      "sha256": "d3eac02f5f99b7cc2debb127f85190127d6a2ef0323824c45aed3a6a686ecf5a"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/01-build/command.log",
+      "bytes": 2447,
+      "sha256": "628318ee9cd9868b60f8f623412c1f6d4aa37e52cf2b99795da68816b7805b92"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/02-typecheck/command.log",
+      "bytes": 434,
+      "sha256": "a54fe51fdc0903c03f01daa2de60924f410795a2f508c515c805db461ee9e0c0"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/03-test/command.log",
+      "bytes": 18809,
+      "sha256": "661a7d16f4d0dd1f4d46519bca2cd0843aba9b1ac0f3be671ca282c0d8fe900b"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/03-test/report-unit-summary.json",
+      "bytes": 1060,
+      "sha256": "40912b626f10c75107508bd140880fd7e36eed57bda0d4d6a63e0ca1c1fc54b0"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/04-test-int/command.log",
+      "bytes": 64322,
+      "sha256": "99a0e56565af9bea79b8c0cde84db244cef0099f3e4a6d0471b494b05191fc91"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/04-test-int/report-integration-summary.json",
+      "bytes": 2561,
+      "sha256": "a9aa2e5a6481ab7c43a661dbbada2624eaf048bc8561fe862d04da8fcc17231d"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/05-i18n-check/command.log",
+      "bytes": 1137,
+      "sha256": "71312e27ac01c8a423fe55da04cb57efeaba1f004b7a4adf0f721cd2ce43a69a"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/06-audit-prod/command.log",
+      "bytes": 85,
+      "sha256": "e657801b7a8612e800e8950dc89f3dce3e751b675fb047d2cf1a52f0c5e1f6f3"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/07-check/command.log",
+      "bytes": 84809,
+      "sha256": "7ce91ee64ef582961f0f29211a4dc1874948eef7efa6219a18611783c8843a26"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/07-check/report-integration-summary.json",
+      "bytes": 2558,
+      "sha256": "dab42b68c4f8b2d61183df4ad7915dd67b7a65c661ba7c85d7eb6d942c2f8f2b"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/07-check/report-unit-summary.json",
+      "bytes": 1061,
+      "sha256": "d473b25485f5533347836458d2950e81abbb0f3e839dbb5e558e91565f74ac0e"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/results.json",
+      "bytes": 6104,
+      "sha256": "768b5af1828676184cb9d9e8aee80616fe07e3c452f71c3336dfe1ec2a6f5a12"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/skipped-performance-tests.json",
+      "bytes": 3742,
+      "sha256": "38aadcc3b01d1c318a41fb51d31a63e19e710491cc66bd6ec3c2c0a83623a41c"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/source-after.json",
+      "bytes": 63353,
+      "sha256": "1f63a7b5127d874d7058dc093d4ccf59acdadca7fc07743201abfe8e0450f6b7"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/source-before.json",
+      "bytes": 63353,
+      "sha256": "1f63a7b5127d874d7058dc093d4ccf59acdadca7fc07743201abfe8e0450f6b7"
+    },
+    {
+      "path": "docs/tangyou-home-redesign/verification/gates-final/source-comparison.json",
+      "bytes": 567,
+      "sha256": "001af865a7a3a6360b8136ca4bf006dbdfeafde74e01cded439dea1ef5c8a475"
+    }
+  ],
+  "manifestSelfHashExcluded": true,
+  "fullTestReportsCopied": false,
+  "note": "原始七条命令日志、原结果、源码前后清单均按字节复制。四份大型测试报告保留原地，仅归档带原报告散列的小摘要。"
+}

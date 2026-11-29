@@ -1,0 +1,13 @@
+{
+  "recordedAggregateSha256": "adbbdaeb940e54b836f549f1cb5743e4cea37ae8d06e32cecb4bbb47183142ff",
+  "beforeAfterObjectsEqual": true,
+  "beforeAfterFileBytesEqual": true,
+  "filesBefore": 582,
+  "filesAfter": 582,
+  "addedFiles": [],
+  "removedFiles": [],
+  "changedFiles": [],
+  "currentWorktreeAlsoMatchesEveryRecordedFile": true,
+  "currentMismatches": [],
+  "scopeNote": "比较门禁记录中全部源码、测试、脚本与配置条目；文档和构建产物是否纳入由原始清单决定，不把清单范围外内容声称为已散列。"
+}

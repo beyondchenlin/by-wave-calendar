@@ -1,0 +1,4741 @@
+{
+  "startedAt": "2026-11-28T08:15:35.178Z",
+  "finishedAt": "2026-11-28T08:18:46.634Z",
+  "source": "real local application /api/events",
+  "fixedTime": "2026-11-28T10:20:00+08:00",
+  "fixtureRunId": "7b5e6db2-8fed-4513-a254-46475bfb1f51",
+  "smoke": true,
+  "expectedCombinationCount": 128,
+  "combinationCount": 128,
+  "failedCount": 24,
+  "consoleErrorCount": 44,
+  "errors": [
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+      "retryAfter": 23
+    },
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/static/favicon.svg?v=bc1c5f27e9d8f0c3",
+      "retryAfter": 23
+    },
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-11-27T16%3A00%3A00.000Z&to=2026-12-11T16%3A00%3A00.000Z",
+      "retryAfter": 23
+    },
+    {
+      "caseId": "visual-a-emerald-320-640-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-1024-720-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 23
+    },
+    {
+      "caseId": "visual-a-emerald-1024-720-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-1024-720-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 23
+    },
+    {
+      "caseId": "visual-a-emerald-1024-720-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-1280-720-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 22
+    },
+    {
+      "caseId": "visual-a-emerald-1280-720-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-1440-720-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 22
+    },
+    {
+      "caseId": "visual-a-emerald-1440-720-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-emerald-2560-720-100-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 22
+    },
+    {
+      "caseId": "visual-a-emerald-2560-720-100-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-320-640-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-11-27T16%3A00%3A00.000Z&to=2026-12-11T16%3A00%3A00.000Z",
+      "retryAfter": 7
+    },
+    {
+      "caseId": "visual-a-indigo-320-640-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-320-640-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+      "retryAfter": 7
+    },
+    {
+      "caseId": "visual-a-indigo-320-640-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-896-720-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 6
+    },
+    {
+      "caseId": "visual-a-indigo-896-720-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-1024-720-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 6
+    },
+    {
+      "caseId": "visual-a-indigo-1024-720-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-1280-720-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 6
+    },
+    {
+      "caseId": "visual-a-indigo-1280-720-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-1440-720-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 6
+    },
+    {
+      "caseId": "visual-a-indigo-1440-720-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-a-indigo-2560-720-140-dark",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 6
+    },
+    {
+      "caseId": "visual-a-indigo-2560-720-140-dark",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-320-640-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+      "retryAfter": 10
+    },
+    {
+      "caseId": "visual-b-indigo-320-640-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-320-640-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/static/favicon.svg?v=bc1c5f27e9d8f0c3",
+      "retryAfter": 10
+    },
+    {
+      "caseId": "visual-b-indigo-320-640-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-896-720-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 9
+    },
+    {
+      "caseId": "visual-b-indigo-896-720-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-1024-720-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 9
+    },
+    {
+      "caseId": "visual-b-indigo-1024-720-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-1280-720-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 9
+    },
+    {
+      "caseId": "visual-b-indigo-1280-720-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-1440-720-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 9
+    },
+    {
+      "caseId": "visual-b-indigo-1440-720-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    },
+    {
+      "caseId": "visual-b-indigo-2560-720-100-light",
+      "type": "http",
+      "status": 429,
+      "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+      "retryAfter": 9
+    },
+    {
+      "caseId": "visual-b-indigo-2560-720-100-light",
+      "type": "console",
+      "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+    }
+  ],
+  "results": [
+    {
+      "id": "visual-a-emerald-1024-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-emerald-1024-720-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 23
+            },
+            {
+              "caseId": "visual-a-emerald-1024-720-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            },
+            {
+              "caseId": "visual-a-emerald-1024-720-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 23
+            },
+            {
+              "caseId": "visual-a-emerald-1024-720-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 420.03125,
+        "agendaTop": 432.03125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1024-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 538.484375,
+        "agendaTop": 550.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1024-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1024-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1280-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-emerald-1280-720-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 22
+            },
+            {
+              "caseId": "visual-a-emerald-1280-720-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 339.28125,
+        "agendaTop": 356.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1280-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 476.03125,
+        "agendaTop": 493.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1280-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1280-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1440-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-emerald-1440-720-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 22
+            },
+            {
+              "caseId": "visual-a-emerald-1440-720-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 339.28125,
+        "agendaTop": 356.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1440-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 459.140625,
+        "agendaTop": 476.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1440-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-1440-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-2560-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-emerald-2560-720-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 22
+            },
+            {
+              "caseId": "visual-a-emerald-2560-720-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 339.28125,
+        "agendaTop": 356.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-2560-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 391.578125,
+        "agendaTop": 409.171875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-2560-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 596.390625,
+        "agendaTop": 621.015625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-2560-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 596.390625,
+        "agendaTop": 621.015625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-320-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+              "retryAfter": 23
+            },
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            },
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/static/favicon.svg?v=bc1c5f27e9d8f0c3",
+              "retryAfter": 23
+            },
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            },
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-11-27T16%3A00%3A00.000Z&to=2026-12-11T16%3A00%3A00.000Z",
+              "retryAfter": 23
+            },
+            {
+              "caseId": "visual-a-emerald-320-640-100-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 454.328125,
+        "agendaTop": 466.328125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-320-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 543.3125,
+        "agendaTop": 555.3125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-320-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 727.8125,
+        "agendaTop": 744.609375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-320-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 727.8125,
+        "agendaTop": 744.609375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-360-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 454.328125,
+        "agendaTop": 466.328125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-360-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 512.75,
+        "agendaTop": 524.75,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-360-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 730.09375,
+        "agendaTop": 746.890625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-360-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 730.09375,
+        "agendaTop": 746.890625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-800-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 392.96875,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-800-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 622.34375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-800-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 677.9375,
+        "agendaTop": 694.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-800-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 677.9375,
+        "agendaTop": 694.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-896-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 420.03125,
+        "agendaTop": 432.03125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-896-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 555.375,
+        "agendaTop": 567.375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-896-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-emerald-896-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1024-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 538.484375,
+        "agendaTop": 550.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1024-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 538.484375,
+        "agendaTop": 550.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1024-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-1024-720-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 6
+            },
+            {
+              "caseId": "visual-a-indigo-1024-720-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 564.46875,
+        "agendaTop": 581.265625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1024-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1280-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 476.03125,
+        "agendaTop": 493.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1280-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 476.03125,
+        "agendaTop": 493.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1280-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-1280-720-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 6
+            },
+            {
+              "caseId": "visual-a-indigo-1280-720-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 564.46875,
+        "agendaTop": 581.265625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1280-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1440-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 459.140625,
+        "agendaTop": 476.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1440-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 459.140625,
+        "agendaTop": 476.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1440-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-1440-720-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 6
+            },
+            {
+              "caseId": "visual-a-indigo-1440-720-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 564.46875,
+        "agendaTop": 581.265625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-1440-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-2560-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 391.578125,
+        "agendaTop": 409.171875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-2560-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 391.578125,
+        "agendaTop": 409.171875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-2560-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-2560-720-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 6
+            },
+            {
+              "caseId": "visual-a-indigo-2560-720-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 452.984375,
+        "agendaTop": 477.609375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-2560-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 596.390625,
+        "agendaTop": 621.015625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-320-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 543.3125,
+        "agendaTop": 555.3125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-320-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 543.3125,
+        "agendaTop": 555.3125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-320-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-320-640-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-11-27T16%3A00%3A00.000Z&to=2026-12-11T16%3A00%3A00.000Z",
+              "retryAfter": 7
+            },
+            {
+              "caseId": "visual-a-indigo-320-640-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            },
+            {
+              "caseId": "visual-a-indigo-320-640-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+              "retryAfter": 7
+            },
+            {
+              "caseId": "visual-a-indigo-320-640-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 633.625,
+        "agendaTop": 650.421875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-320-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 727.8125,
+        "agendaTop": 744.609375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-360-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 512.75,
+        "agendaTop": 524.75,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-360-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 512.75,
+        "agendaTop": 524.75,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-360-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 635.90625,
+        "agendaTop": 652.703125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-360-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 730.09375,
+        "agendaTop": 746.890625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-800-640-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 622.34375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-800-640-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 622.34375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-800-640-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 508.09375,
+        "agendaTop": 524.890625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-800-640-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 677.9375,
+        "agendaTop": 694.734375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-896-720-100-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 555.375,
+        "agendaTop": 567.375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-896-720-100-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 555.375,
+        "agendaTop": 567.375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-896-720-140-dark",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-a-indigo-896-720-140-dark",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 6
+            },
+            {
+              "caseId": "visual-a-indigo-896-720-140-dark",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 564.46875,
+        "agendaTop": 581.265625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-a-indigo-896-720-140-light",
+      "account": "visual-a@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 606.328125,
+        "agendaTop": 623.125,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1024-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1024-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1024-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1024-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1280-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1280-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1280-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1280-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1440-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1440-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1440-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-1440-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-2560-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-2560-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-2560-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 415.1875,
+        "agendaTop": 439.8125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-2560-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 415.1875,
+        "agendaTop": 439.8125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-320-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-320-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-320-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 446.6875,
+        "agendaTop": 463.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-320-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 446.6875,
+        "agendaTop": 463.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-360-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-360-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-360-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 448.96875,
+        "agendaTop": 465.765625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-360-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 448.96875,
+        "agendaTop": 465.765625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-800-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 368.234375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-800-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 368.234375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-800-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 439.59375,
+        "agendaTop": 456.390625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-800-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 439.59375,
+        "agendaTop": 456.390625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-896-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-896-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-896-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 544.71875,
+        "agendaTop": 561.515625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-emerald-896-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "emerald",
+      "scale": 140,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "emerald",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 544.71875,
+        "agendaTop": 561.515625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1024-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1024-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-1024-720-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 9
+            },
+            {
+              "caseId": "visual-b-indigo-1024-720-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          124.84375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.859375,
+          124.84375
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1024-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1024-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1024,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1024,
+        "scrollWidth": 1024,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1280-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1280-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-1280-720-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 9
+            },
+            {
+              "caseId": "visual-b-indigo-1280-720-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          108.390625,
+          108.40625,
+          108.40625,
+          108.390625,
+          108.40625,
+          108.40625,
+          108.40625
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1280-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1280-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1280,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1280,
+        "scrollWidth": 1280,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          152.96875,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375,
+          152.984375
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1440-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1440-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-1440-720-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 9
+            },
+            {
+              "caseId": "visual-b-indigo-1440-720-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          110.109375,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125,
+          110.109375,
+          110.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1440-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-1440-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 1440,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 1440,
+        "scrollWidth": 1440,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125,
+          175.84375,
+          175.84375,
+          175.828125
+        ],
+        "weekBottom": 488.828125,
+        "agendaTop": 505.625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-2560-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-2560-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-2560-720-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 9
+            },
+            {
+              "caseId": "visual-b-indigo-2560-720-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          174.109375,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125,
+          174.109375,
+          174.125
+        ],
+        "weekBottom": 312.28125,
+        "agendaTop": 329.875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-2560-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 415.1875,
+        "agendaTop": 439.8125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-2560-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 2560,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 2560,
+        "scrollWidth": 2560,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          232,
+          232,
+          232,
+          232,
+          232,
+          232,
+          232
+        ],
+        "weekBottom": 415.1875,
+        "agendaTop": 439.8125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-320-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-320-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-320-640-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-11-21T16%3A00%3A00.000Z&to=2026-11-30T16%3A00%3A00.000Z",
+              "retryAfter": 10
+            },
+            {
+              "caseId": "visual-b-indigo-320-640-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            },
+            {
+              "caseId": "visual-b-indigo-320-640-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/static/favicon.svg?v=bc1c5f27e9d8f0c3",
+              "retryAfter": 10
+            },
+            {
+              "caseId": "visual-b-indigo-320-640-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 363.828125,
+        "agendaTop": 375.828125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-320-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 446.6875,
+        "agendaTop": 463.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-320-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 320,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 320,
+        "scrollWidth": 320,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          44.28125,
+          44.28125,
+          44.28125,
+          44.296875,
+          44.28125,
+          44.28125,
+          44.28125
+        ],
+        "weekBottom": 446.6875,
+        "agendaTop": 463.484375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-360-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 341.9375,
+        "agendaTop": 353.9375,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-360-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 363.828125,
+        "agendaTop": 375.828125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-360-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 448.96875,
+        "agendaTop": 465.765625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-360-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 360,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 360,
+        "scrollWidth": 360,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.5625,
+          46.578125,
+          46.578125
+        ],
+        "weekBottom": 448.96875,
+        "agendaTop": 465.765625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-800-640-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 368.234375,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-800-640-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        }
+      ],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          53.703125,
+          53.71875,
+          53.71875,
+          53.703125,
+          53.71875,
+          53.71875,
+          53.71875
+        ],
+        "weekBottom": 379.171875,
+        "agendaTop": 131.6875,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-800-640-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 439.59375,
+        "agendaTop": 456.390625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-800-640-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 800,
+      "height": 640,
+      "failures": [],
+      "measured": {
+        "rootWidth": 800,
+        "scrollWidth": 800,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "weekBottom": 439.59375,
+        "agendaTop": 456.390625,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-896-720-100-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-896-720-100-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 100,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [
+        {
+          "rule": "load-state",
+          "busy": "false",
+          "status": "安排读取失败，请检查连接后重试。"
+        },
+        {
+          "rule": "console-errors",
+          "errors": [
+            {
+              "caseId": "visual-b-indigo-896-720-100-light",
+              "type": "http",
+              "status": 429,
+              "url": "http://127.0.0.1:3000/api/events?from=2026-10-30T16%3A00%3A00.000Z&to=2026-12-01T16%3A00%3A00.000Z",
+              "retryAfter": 9
+            },
+            {
+              "caseId": "visual-b-indigo-896-720-100-light",
+              "type": "console",
+              "text": "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+            }
+          ]
+        }
+      ],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 16,
+        "scale": 100,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625,
+          106.578125,
+          106.5625
+        ],
+        "weekBottom": 365.453125,
+        "agendaTop": 377.453125,
+        "boardScroll": false,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-896-720-140-dark",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "dark",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "dark",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 544.71875,
+        "agendaTop": 561.515625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    },
+    {
+      "id": "visual-b-indigo-896-720-140-light",
+      "account": "visual-b@tangyou.local",
+      "palette": "indigo",
+      "scale": 140,
+      "mode": "light",
+      "width": 896,
+      "height": 720,
+      "failures": [],
+      "measured": {
+        "rootWidth": 896,
+        "scrollWidth": 896,
+        "rootFont": 22.4,
+        "scale": 140,
+        "palette": "indigo",
+        "mode": "light",
+        "columnWidths": [
+          140,
+          140,
+          140,
+          140,
+          140,
+          140,
+          140
+        ],
+        "weekBottom": 544.71875,
+        "agendaTop": 561.515625,
+        "boardScroll": true,
+        "selectedDate": "2026-11-28"
+      }
+    }
+  ]
+}

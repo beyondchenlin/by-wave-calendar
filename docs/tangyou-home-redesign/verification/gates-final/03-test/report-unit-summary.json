@@ -1,0 +1,30 @@
+{
+  "sourceReport": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-final\\03-test\\reports\\vitest-unit-cafd092c-05b4-48eb-8f29-897a09a9391f.json",
+  "sourceReportSha256": "073f5b5cef9975926730f47cafdf95dadcd2011f640aae8e9c79e5e509780534",
+  "sourceReportBytes": 648964,
+  "success": true,
+  "counts": {
+    "total": 1926,
+    "passed": 1926,
+    "failed": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "fileCounts": {
+    "total": 117,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0
+  },
+  "reporterSuiteCounts": {
+    "numTotalTestSuites": 462,
+    "numPassedTestSuites": 462,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0
+  },
+  "reporterSuiteCountNote": "报告中的套件计数包含嵌套描述组，不等于实际测试文件数；文件数由测试文件明细逐个计算。",
+  "caseIdentityAndStatusSha256": "2fb8753b8ed14766d9ae1532c836aff61e7d6a5c99f9880d58926204fc9c0a8e",
+  "duplicateDisplayNamesDisambiguatedByOccurrence": 7,
+  "skippedTests": [],
+  "failedTests": []
+}

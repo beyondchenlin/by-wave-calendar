@@ -1,0 +1,17 @@
+{
+  "preparedAt": "2026-11-28T18:58:42.777014+08:00",
+  "sourceSha256": "9c5b9502cd121ecdb1af79174e8f2f7e6e11251cbdeb66b8d4fe489168a95d3c",
+  "sourceFileCount": 587,
+  "changedSince937": [
+    "scripts/visual-compare.mjs",
+    "scripts/visual-sweep-core.mjs",
+    "scripts/visual-sweep.mjs",
+    "src/public/tangyou-home.js",
+    "src/public/tangyou.css",
+    "test/tangyou_home.test.ts"
+  ],
+  "gateLabel": "gates-9c5b9502-9bb2d2",
+  "assetVersion": "285eeed611d404e1",
+  "head": "bf68dcc7a19483e94da02ed2012501258a79f009",
+  "branch": "dev"
+}

@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-28",
+  "timezone": "Asia/Shanghai",
+  "assetVersion": "bb200992f5648031",
+  "surface": "Windows Chrome extension-controlled real local app",
+  "url": "http://127.0.0.1:3000/app/home",
+  "requiredCases": 36,
+  "requiredScreenshots": 72,
+  "supplementCases": 5,
+  "supplementScreenshots": 10,
+  "layout": {
+    "pageOverflowCount": 0,
+    "visibleTargetsBelow44Count": 0,
+    "minimumMobileFooterGapPx": 15.515625,
+    "lowScaleStripWidth360ViewportPx": 311,
+    "lowScaleMinimumDateTargetWidthPx": 44.421875
+  },
+  "interactions": [
+    {
+      "name": "reading-popover-escape-outside",
+      "result": "passed",
+      "observed": "关闭后展开状态为否，焦点回到字号按钮。"
+    },
+    {
+      "name": "slash-search",
+      "result": "passed",
+      "observed": "首页搜索框获得焦点，不打开旧全局搜索面板。"
+    },
+    {
+      "name": "search-escape-enter",
+      "result": "passed",
+      "observed": "退出键清空输入；回车进入带查询参数的真实搜索页。"
+    },
+    {
+      "name": "view-other-day",
+      "result": "passed",
+      "observed": "下一项的看那天切到2026-11-29；今天仍是2026-11-28；新建地址跟随选中日期。"
+    },
+    {
+      "name": "event-instance-deep-link",
+      "result": "passed",
+      "observed": "打开2026-11-29 09:00—10:00的专用验收实例；点击编辑后字段启用，未保存改动。"
+    },
+    {
+      "name": "arrow-shortcut",
+      "result": "passed",
+      "observed": "右箭头在非输入状态切至次日；焦点在输入框时，普通方向键和Ctrl（控制键）组合方向键都保持当前日期。独立修饰键抑制由自动化回归覆盖。"
+    },
+    {
+      "name": "today-shortcut",
+      "result": "passed",
+      "observed": "T快捷键返回2026-11-28。"
+    },
+    {
+      "name": "new-shortcut",
+      "result": "passed",
+      "observed": "N快捷键打开当日新建窗；取消后没有新增记录。"
+    },
+    {
+      "name": "horizontal-swipe",
+      "result": "passed",
+      "observed": {
+        "days": [
+          "2026-11-30",
+          "2026-12-01",
+          "2026-12-02",
+          "2026-12-03",
+          "2026-12-04",
+          "2026-12-05",
+          "2026-12-06"
+        ],
+        "interaction": "swipe-left",
+        "selected": "2026-12-05",
+        "url": "/app/home"
+      }
+    }
+  ],
+  "temporaryFixture": {
+    "eventId": "9531dcde-a644-4a06-8d43-4c6287c41a00",
+    "calendarId": "01b1a4e0-c36a-4da3-92f6-ecfa891d9d23",
+    "createdThrough": "existing-full-calendar",
+    "removedThrough": "existing-full-calendar-delete-confirmation",
+    "removed": true,
+    "preservedOriginalEventId": "ab6d9591-fdaa-4251-b6e2-bb5890787a61",
+    "afterCleanup": {
+      "weekTotal": 1,
+      "selectedTotal": 1,
+      "tomorrowTotal": 0,
+      "nextStatus": "近期没有安排"
+    }
+  },
+  "preferencesRestored": {
+    "readingScale": 100,
+    "appearance": "system",
+    "brand": "emerald",
+    "density": "comfortable",
+    "viewportOverrideReset": true
+  },
+  "limits": [
+    "未将桌面尺寸模拟计作实体手机锁屏、安全区和触摸全流程验收。",
+    "真实输入法组合、浏览器保存拒绝与恢复竞态由自动化回归覆盖，没有冒充手工实机验证。",
+    "设计演示的文件协议访问被浏览器策略阻止，已阅读源码，没有绕过访问策略。"
+  ]
+}

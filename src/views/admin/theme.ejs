@@ -20,7 +20,7 @@
         ];
       %>
       <% palettes.forEach(function(p){ %>
-        <label class="palette-card group cursor-pointer rounded-xl border-2 p-3 transition <%= currentPalette === p.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>">
+        <label class="palette-card group cursor-pointer rounded-xl border-2 p-3 transition <%= currentPalette === p.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>" aria-checked="<%= currentPalette === p.id ? 'true' : 'false' %>">
           <input type="radio" name="palette" value="<%= p.id %>" <%= currentPalette === p.id ? 'checked' : '' %> class="sr-only" />
           <div class="flex items-center gap-1.5 mb-2">
             <% p.colors.forEach(function(c){ %>
@@ -44,7 +44,7 @@
         { id: 'comfortable', name: t("adminTheme.density.comfortable"), desc: t("adminTheme.density.comfortableDesc") },
         { id: 'compact',     name: t("adminTheme.density.compact"),     desc: t("adminTheme.density.compactDesc") },
       ]; densities.forEach(function(d){ %>
-        <label class="cursor-pointer rounded-xl border-2 p-4 transition <%= currentDensity === d.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>">
+        <label data-theme-density-card class="cursor-pointer rounded-xl border-2 p-4 transition <%= currentDensity === d.id ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-slate-300 bg-white' %>" aria-checked="<%= currentDensity === d.id ? 'true' : 'false' %>">
           <input type="radio" name="density" value="<%= d.id %>" <%= currentDensity === d.id ? 'checked' : '' %> class="sr-only" />
           <div class="text-sm font-medium text-slate-900"><%= d.name %></div>
           <div class="mt-1 text-xs text-slate-500"><%= d.desc %></div>
@@ -72,9 +72,11 @@
     </div>
   </section>
 
-  <div class="flex justify-end gap-2">
+  <div class="flex flex-wrap items-center justify-end gap-2">
+    <button type="reset" class="rounded-lg border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"><%= t("common.cancel") %></button>
     <button type="submit" class="rounded-lg bg-brand-600 px-5 py-2 text-sm font-medium text-white hover:bg-brand-700"><%= t("adminTheme.save") %></button>
   </div>
 </form>
+<script src="/static/admin-theme-preview.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>
 
 <%- include('_nav_end') %>

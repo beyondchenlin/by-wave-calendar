@@ -2249,6 +2249,12 @@
         recIso = occurrenceRefIso(r, !!payload.allDay);
       } catch (_e) { /* ignore — recurrenceId is optional */ }
     }
+    // Verified home links carry the server identity separately from the
+    // civil dates used by the all-day form. Grid clicks retain their logic.
+    if (typeof payload.canonicalRecurrenceId === "string") {
+      const canonical = new Date(payload.canonicalRecurrenceId);
+      if (Number.isFinite(canonical.getTime())) recIso = canonical.toISOString();
+    }
     form.dataset.recurrenceId = recIso;
     form.dataset.seriesBase = payload.masterStartsAt || "";
     form.dataset.hasRrule = (payload.rrule && String(payload.rrule).trim()) ? "1" : "";
@@ -2766,15 +2772,47 @@
 
   // Open an existing event's editor. Shared by grid clicks and by the
   // ?event=&cal= deep link (push notifications and the in-app inbox point
-  // here). occStart/occEnd are the clicked occurrence's bounds; deep
-  // links don't know them and pass null → master bounds are used.
-  async function openExistingEvent(calId, id, occStart, occEnd) {
-    // Fetch just this one event (server filters by ?eventId) rather than
-    // pulling the entire calendar's event list to find one by id. Falls back
-    // gracefully on older servers that ignore the param (returns all → .find).
-    const evs = await fetch(`/api/calendars/${calId}/events?eventId=${encodeURIComponent(id)}`, fetchOpts()).then((r) => r.json()).catch(() => []);
-    const fresh = (evs || []).find((e) => e.id === id);
+  // here). Grid bounds come from the selected occurrence. Home links carry
+  // an instance reference that is verified against the current server data.
+  async function openExistingEvent(calId, id, occStart, occEnd, occurrenceContext) {
+    // Grid clicks and old notification links keep their existing path.
+    // Home links additionally verify a real instance before opening it.
+    const options = occurrenceContext ? fetchOpts({ signal: occurrenceContext.signal, cache: "no-store" }) : fetchOpts();
+    const evs = await fetch(`/api/calendars/${encodeURIComponent(calId)}/events?eventId=${encodeURIComponent(id)}`, options)
+      .then((r) => r.ok ? r.json() : []).catch(() => []);
+    const fresh = Array.isArray(evs) ? evs.find((e) => e && e.id === id && e.calendarId === calId) : null;
     if (!fresh) return;
+    let canonicalRecurrenceId;
+    if (occurrenceContext) {
+      const occurrence = occurrenceContext.event;
+      if (occurrenceContext.signal.aborted || !occurrence ||
+          occurrence.id !== fresh.id || occurrence.calendarId !== fresh.calendarId ||
+          !!occurrence.allDay !== !!fresh.allDay ||
+          !Number.isFinite(Date.parse(fresh.updatedAt)) ||
+          Date.parse(fresh.updatedAt) !== Date.parse(occurrence.updatedAt)) return;
+      const first = Date.parse(occurrence.startsAt);
+      const last = Date.parse(occurrence.endsAt);
+      if (!Number.isFinite(first) || !Number.isFinite(last) || last < first) return;
+      occStart = occurrence.startsAt;
+      occEnd = occurrence.endsAt;
+      // A server occurrence is a UTC civil date for all-day events. The
+      // existing editor expects local dates, while its recurrence key must
+      // remain the original UTC instant (including in negative timezones).
+      canonicalRecurrenceId = new Date(first).toISOString();
+      if (fresh.allDay) {
+        const civil = (instant, endOfDay) => {
+          const utc = new Date(instant);
+          const local = new Date(0);
+          local.setHours(endOfDay ? 23 : 0, endOfDay ? 59 : 0, endOfDay ? 59 : 0, endOfDay ? 999 : 0);
+          local.setFullYear(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
+          return local;
+        };
+        occStart = civil(first, false);
+        occEnd = civil(Math.max(first, last - 1), true);
+      }
+      // Do not replace a form that the user opened while the link loaded.
+      if (window.bwc && window.bwc.dialogs && window.bwc.dialogs.top()) return;
+    }
     const extra = fresh.extra || {};
     openEventModal({
       id: fresh.id,
@@ -2784,17 +2822,14 @@
       description: fresh.description,
       url: extra.url || "",
       meetingPassword: extra.meetingPassword || "",
-      // Show the clicked occurrence's start/end (not the master's) so
-      // editing "仅此次" starts from the right slot. fresh.startsAt is
-      // the master; occStart is the occurrence.
+      // Keep the actual occurrence bounds and the master revision separate.
       startsAt: occStart || fresh.startsAt,
       endsAt: occEnd || fresh.endsAt,
       masterStartsAt: fresh.startsAt,
       allDay: fresh.allDay,
       rrule: fresh.rrule || "",
-      // The occurrence's start doubles as the RECURRENCE-ID. The server
-      // uses this to know which instance to add to exdates / split at.
       recurrenceId: occStart || null,
+      canonicalRecurrenceId,
       category: extra.category,
       timezone: extra.timezone,
       attendees: Array.isArray(extra.attendees) ? extra.attendees : [],
@@ -2810,19 +2845,64 @@
   // load. The params are stripped right away so a refresh (or the version
   // checker's silent reload) doesn't reopen the editor over the user's
   // work. Failures are silent — a deleted event just lands on the calendar.
-  (function openDeepLinkedEvent() {
+  (async function openDeepLinkedEvent() {
     let params;
     try { params = new URLSearchParams(window.location.search); } catch (_e) { return; }
     const eventId = params.get("event");
     const calId = params.get("cal");
     if (!eventId || !calId) return;
-    params.delete("event");
-    params.delete("cal");
+    const hasOccurrence = params.has("occurrenceStart") || params.has("occurrenceEnd");
+    const startValue = params.get("occurrenceStart");
+    const endValue = params.get("occurrenceEnd");
+    for (const name of ["event", "cal", "occurrenceStart", "occurrenceEnd"]) params.delete(name);
     const rest = params.toString();
     try {
       window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
     } catch (_e) { /* history unavailable — the params just stay */ }
-    void openExistingEvent(calId, eventId, null, null);
+    if (!hasOccurrence) {
+      await openExistingEvent(calId, eventId, null, null);
+      return;
+    }
+    // These optional home-link fields are canonical API UTC instants. Reject
+    // malformed or partial links instead of opening the unrelated master.
+    const canonicalInstant = (value) => {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(value)) return NaN;
+      const time = Date.parse(value);
+      if (!Number.isFinite(time)) return NaN;
+      const normalized = value.includes(".") ? value : value.replace("Z", ".000Z");
+      return new Date(time).toISOString() === normalized ? time : NaN;
+    };
+    const first = canonicalInstant(startValue);
+    const hintedEnd = canonicalInstant(endValue);
+    if (!Number.isFinite(first) || !Number.isFinite(hintedEnd) || hintedEnd < first) return;
+    const controller = new AbortController();
+    const cancel = () => controller.abort();
+    window.addEventListener("pagehide", cancel, { once: true });
+    window.addEventListener("bwc-account-changed", cancel, { once: true });
+    const timer = window.setTimeout(cancel, 15000);
+    try {
+      const query = new URLSearchParams({
+        from: new Date(first - 86400000).toISOString(),
+        to: new Date(first + 86400000).toISOString(),
+        calendarIds: calId,
+      });
+      const response = await fetch("/api/events?" + query, fetchOpts({ signal: controller.signal, cache: "no-store" }));
+      if (!response.ok || controller.signal.aborted) return;
+      const data = await response.json();
+      if (controller.signal.aborted || !data || !Array.isArray(data.events) || !Array.isArray(data.calendars)) return;
+      const occurrence = data.events.find((event) => event && !event.deletedAt &&
+        event.id === eventId && event.calendarId === calId && Date.parse(event.startsAt) === first);
+      if (!occurrence || !data.calendars.some((calendar) => calendar && calendar.id === calId)) return;
+      // Never use the URL's end time; the current server occurrence wins.
+      await openExistingEvent(calId, eventId, null, null, { event: occurrence, signal: controller.signal });
+    } catch (_e) {
+      // A removed, changed, inaccessible or timed-out instance lands on its
+      // selected date. It must not silently fall back to editing the series.
+    } finally {
+      window.clearTimeout(timer);
+      window.removeEventListener("pagehide", cancel);
+      window.removeEventListener("bwc-account-changed", cancel);
+    }
   })();
 
   function parseEmails(s) {

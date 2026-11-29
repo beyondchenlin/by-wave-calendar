@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-11-28T08:00:26.224Z",
+  "reason": "清理本任务旧版脚本产生的确切视觉测试数据",
+  "before": {
+    "users": [
+      {
+        "id": "77a9169e-72f1-4b25-a3a4-892f5459034b",
+        "email": "visual-a@tangyou.local"
+      },
+      {
+        "id": "d21f67fa-a80c-4d7e-bed2-80dc38ff59f8",
+        "email": "visual-b@tangyou.local"
+      }
+    ],
+    "calendars": [
+      {
+        "id": "13a707df-52bf-4f4c-9586-fec6d1b9437e",
+        "ownerId": "77a9169e-72f1-4b25-a3a4-892f5459034b"
+      },
+      {
+        "id": "479f8de9-e25d-4bde-99c3-c4ddcbd01cb1",
+        "ownerId": "77a9169e-72f1-4b25-a3a4-892f5459034b"
+      },
+      {
+        "id": "c4f36a98-532e-4b3c-a688-538253f172a0",
+        "ownerId": "34ae7740-53b5-4b1d-b3aa-e8043095ab50"
+      }
+    ],
+    "eventIds": [
+      "551cc740-3a4e-4859-9753-6e6606a16918",
+      "935d5988-a06e-4f68-8bfe-9793d7d2c677",
+      "86e73c5a-953b-4b0f-83d2-9a6fbaa91ced",
+      "9e6f954c-f371-45a8-9c22-c78d78279ffc",
+      "0fc70aab-6026-4e4f-9339-dd7b8a2c5187",
+      "6913844b-eeec-4770-8b8a-7cce376c98d7",
+      "42e714b4-7eec-4252-b410-1b8ce17fe448",
+      "0b713b00-34fd-4cc4-8b2a-7824c8f02863",
+      "dfe37fcc-9ab7-4d20-9196-b5419857ce1a",
+      "042dfef0-5519-4329-b6cb-383b9150c75b",
+      "77039c0e-822c-4642-b0a0-6d472831f878",
+      "8906869c-e380-4e83-8570-cab3ce94e37d",
+      "86278e98-edd0-41ea-a99d-fa00f3d57db1",
+      "9c474d70-bc49-4ee2-802f-2e874afe4ace"
+    ]
+  },
+  "after": {
+    "users": 0,
+    "calendars": 0,
+    "events": 0,
+    "preserved_demo_user": 1
+  },
+  "preservedDemoCalendarIds": []
+}

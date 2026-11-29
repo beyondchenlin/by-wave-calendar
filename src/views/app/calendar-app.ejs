@@ -1,3 +1,10 @@
+<%
+  // The body is rendered before layout.ejs, so its local tySection is unavailable.
+  // Resolve the same shell condition from the real server view locals.
+  const tyCalendarPath = typeof currentPath === 'string' ? currentPath.split('?')[0] : '';
+  const tyCalendarShell = Boolean(typeof currentUser !== 'undefined' && currentUser && (tyCalendarPath === '/app' || tyCalendarPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
+  const tyQuickAddLabel = t(tyCalendarShell ? 'ty.quickAddPlaceholder' : 'app.event.nlPlaceholder');
+%>
 <%# toastui 样式表已移到 layout 的 head（仅 appShell 时输出）：
     放在正文第一行时浏览器要解析到正文才发现它，网格样式迟到。 %>
 
@@ -5,7 +12,7 @@
     notch), and the strips that padding reveals must match the surface. %>
 <div id="calendar-app" class="flex-1 min-h-0 flex flex-col bg-white">
   <!-- Top toolbar -->
-  <header class="flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-3 border-b border-slate-200 bg-white sticky top-14 z-30">
+  <header class="ty-calendar-toolbar flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-3 border-b border-slate-200 bg-white sticky top-14 z-30">
     <button type="button" id="btn-toggle-sidebar" class="p-2 rounded-md hover:bg-slate-100" aria-label="<%= t("app.toolbar.sidebar") %>">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -176,10 +183,10 @@
           输入时在下方实时预览解析结果，回车打开新建表单并回填；
           解析完整（有时间有标题）时预览行另有「直接保存」——不弹窗
           直接建事件，保存后 toast 可打开/撤销；有冲突时自动改开表单。 %>
-      <div class="ty-calendar-quickadd mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50 to-violet-50 px-3 py-1.5">
-        <span class="text-base">🪄</span>
-        <input type="text" id="quick-add-input" placeholder="<%= t("app.event.nlPlaceholder") %>"
-               aria-label="<%= t("app.event.nlPlaceholder") %>"
+      <div class="ty-calendar-quickadd mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50 to-brand-50 px-3 py-1.5">
+        <span class="inline-flex text-brand-700"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
+        <input type="text" id="quick-add-input" placeholder="<%= tyQuickAddLabel %>"
+               aria-label="<%= tyQuickAddLabel %>"
                class="flex-1 min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
         <kbd class="hidden sm:inline-block text-xs text-slate-400 bg-white/60 rounded px-1.5 py-0.5">Enter</kbd>
       </div>
@@ -187,7 +194,7 @@
       <%# "Next event" banner. Hidden when no upcoming event in next 24h
           OR the next event is the one currently in progress. JS toggles
           the .hidden class + fills in #next-event-text. %>
-      <div id="next-event-banner" class="hidden mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50/70 to-violet-50/70 px-3 py-1.5 text-sm">
+      <div id="next-event-banner" class="hidden mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50/70 to-brand-50/70 px-3 py-1.5 text-sm">
         <span class="text-base">🔔</span>
         <span id="next-event-text" class="flex-1 min-w-0 text-slate-700 truncate"></span>
         <button type="button" id="next-event-jump" class="text-xs text-brand-700 hover:text-brand-800 font-medium flex-shrink-0"><%= t("app.banner.jump") %></button>
@@ -253,10 +260,11 @@
 
       <%# Natural-language quick-fill: parses phrases like "明天下午3点牙医"
           (or "15:30 dentist") into an event. %>
-      <div class="rounded-lg bg-gradient-to-r from-brand-50 to-violet-50 border border-brand-100 p-2">
+      <div class="ty-calendar-quickfill rounded-lg bg-gradient-to-r from-brand-50 to-brand-50 border border-brand-100 p-2">
         <label class="flex items-center gap-2">
-          <span class="text-base">🪄</span>
-          <input type="text" id="nl-input" placeholder="<%= t("app.event.nlPlaceholder") %>"
+          <span class="inline-flex text-brand-700"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
+          <input type="text" id="nl-input" placeholder="<%= tyQuickAddLabel %>"
+                 aria-label="<%= tyQuickAddLabel %>"
                  class="flex-1 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
           <kbd class="hidden sm:inline-block text-xs text-slate-400 bg-white/60 rounded px-1.5 py-0.5">Enter</kbd>
         </label>

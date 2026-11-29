@@ -1,0 +1,706 @@
+{
+  "login": {
+    "url": "http://127.0.0.1:3000/app",
+    "title": "日历 · ByWave-Calendar"
+  },
+  "themePreview": {
+    "before": "indigo",
+    "after": "slate",
+    "changedImmediately": true,
+    "previewSamples": [
+      {
+        "palette": "indigo",
+        "active": "indigo",
+        "immediate": true,
+        "primaryColor": "rgb(79, 70, 229)"
+      },
+      {
+        "palette": "emerald",
+        "active": "emerald",
+        "immediate": true,
+        "primaryColor": "rgb(5, 150, 105)"
+      },
+      {
+        "palette": "rose",
+        "active": "rose",
+        "immediate": true,
+        "primaryColor": "rgb(225, 29, 72)"
+      },
+      {
+        "palette": "sky",
+        "active": "sky",
+        "immediate": true,
+        "primaryColor": "rgb(2, 132, 199)"
+      },
+      {
+        "palette": "amber",
+        "active": "amber",
+        "immediate": true,
+        "primaryColor": "rgb(217, 119, 6)"
+      },
+      {
+        "palette": "violet",
+        "active": "violet",
+        "immediate": true,
+        "primaryColor": "rgb(124, 58, 237)"
+      },
+      {
+        "palette": "slate",
+        "active": "slate",
+        "immediate": true,
+        "primaryColor": "rgb(71, 85, 105)"
+      }
+    ],
+    "url": "http://127.0.0.1:3000/admin/theme",
+    "cancelRestored": true
+  },
+  "pages": [
+    {
+      "width": 1024,
+      "route": "/app/home",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 948,
+        "height": 900
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1024,
+      "route": "/app",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 948,
+        "height": 871
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1024,
+      "route": "/app/notifications",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 948,
+        "height": 775
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1024,
+      "route": "/app/profile",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 948,
+        "height": 1774
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1024,
+      "viewportWidth": 1024,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1280,
+      "route": "/app/home",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 1204,
+        "height": 900
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1280,
+      "viewportWidth": 1280,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1280,
+      "route": "/app",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 1204,
+        "height": 871
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1280,
+      "viewportWidth": 1280,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1280,
+      "route": "/app/notifications",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 1204,
+        "height": 775
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1280,
+      "viewportWidth": 1280,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1280,
+      "route": "/app/profile",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 76,
+        "height": 900
+      },
+      "nav": {
+        "x": 8,
+        "y": 72,
+        "width": 59,
+        "height": 204
+      },
+      "main": {
+        "x": 76,
+        "y": 0,
+        "width": 1204,
+        "height": 1780
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1280,
+      "viewportWidth": 1280,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1440,
+      "route": "/app/home",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1216,
+        "height": 900
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1440,
+      "route": "/app",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1216,
+        "height": 871
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1440,
+      "route": "/app/notifications",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1216,
+        "height": 775
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1440,
+      "route": "/app/profile",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1216,
+        "height": 1780
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1920,
+      "route": "/app/home",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1696,
+        "height": 900
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1920,
+      "viewportWidth": 1920,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1920,
+      "route": "/app",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1696,
+        "height": 871
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1920,
+      "viewportWidth": 1920,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1920,
+      "route": "/app/notifications",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1696,
+        "height": 775
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1920,
+      "viewportWidth": 1920,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 1920,
+      "route": "/app/profile",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 1696,
+        "height": 1780
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 1920,
+      "viewportWidth": 1920,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 2560,
+      "route": "/app/home",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 2336,
+        "height": 900
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 2560,
+      "route": "/app",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 2336,
+        "height": 871
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 2560,
+      "route": "/app/notifications",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 2336,
+        "height": 775
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 2560,
+      "route": "/app/profile",
+      "theme": "indigo",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 224,
+        "height": 900
+      },
+      "nav": {
+        "x": 13,
+        "y": 75,
+        "width": 197,
+        "height": 204
+      },
+      "main": {
+        "x": 224,
+        "y": 0,
+        "width": 2336,
+        "height": 1780
+      },
+      "headerPosition": "fixed",
+      "documentWidth": 2560,
+      "viewportWidth": 2560,
+      "horizontalOverflow": false,
+      "bottomNavDisplay": "none"
+    },
+    {
+      "width": 390,
+      "route": "/app/home",
+      "headerPosition": "relative",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 60
+      },
+      "bottomNav": {
+        "display": "grid",
+        "x": 0,
+        "y": 768,
+        "width": 390,
+        "height": 76
+      },
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "/app",
+      "headerPosition": "relative",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 60
+      },
+      "bottomNav": {
+        "display": "grid",
+        "x": 0,
+        "y": 768,
+        "width": 390,
+        "height": 76
+      },
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "/app/notifications",
+      "headerPosition": "relative",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 60
+      },
+      "bottomNav": {
+        "display": "grid",
+        "x": 0,
+        "y": 768,
+        "width": 390,
+        "height": 76
+      },
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "horizontalOverflow": false
+    },
+    {
+      "width": 390,
+      "route": "/app/profile",
+      "headerPosition": "relative",
+      "header": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 60
+      },
+      "bottomNav": {
+        "display": "grid",
+        "x": 0,
+        "y": 768,
+        "width": 390,
+        "height": 76
+      },
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": [
+    "Loading the image 'https://www.google-analytics.com/collect?v=1&t=event&tid=UA-129951699-1&cid=127.0.0.1&dp=127.0.0.1&dh=calendar&el=calendar&ec=use' violates the following Content Security Policy directive: \"img-src 'self' data:\". The action has been blocked."
+  ]
+}

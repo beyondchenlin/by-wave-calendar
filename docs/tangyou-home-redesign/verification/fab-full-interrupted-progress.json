@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-11-28T09:19:59.310Z",
+  "pid": 56416,
+  "sourceSetSha256": "617adcb2886a959f9654a04f688d6d7df8b5ec115e26bd94c4232eb0fd22624a",
+  "expectedCombinations": 8192,
+  "status": "interrupted-not-accepted",
+  "firstReportedFailureAtProgress": 256,
+  "completedAtLeast": 1024,
+  "failedCountAtLastProgress": 1,
+  "exitCode": 1,
+  "runtimeSeconds": 174.49,
+  "progress": [
+    {
+      "progress": 256,
+      "total": 8192,
+      "failed": 1
+    },
+    {
+      "progress": 512,
+      "total": 8192,
+      "failed": 1
+    },
+    {
+      "progress": 768,
+      "total": 8192,
+      "failed": 1
+    },
+    {
+      "progress": 1024,
+      "total": 8192,
+      "failed": 1
+    }
+  ],
+  "termination": "Agent deliberately terminated its own isolated scan to investigate the first reported failure. This is not a successful full run.",
+  "limitation": "The frozen script writes per-case details only in its final report; force termination did not persist the failing case details. Exact failure type was not retained and is not inferred.",
+  "diagnosticScope": "The first failure was already present at progress 256, so the isolated first-256 checks cover its entire possible case range."
+}

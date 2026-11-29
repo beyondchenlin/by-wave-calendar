@@ -1,0 +1,206 @@
+{
+  "generatedAt": "2026-11-28T09:14:52.524787+00:00",
+  "sourceFingerprint": "617adcb2886a959f9654a04f688d6d7df8b5ec115e26bd94c4232eb0fd22624a",
+  "status": "focused-pass-awaiting-final",
+  "scope": "仅针对修前失败的4个视口字号组合、浅深两色8张首屏截图进行独立图像复核，不代替新候选完整80张手机审查。",
+  "sourceReport": "docs/tangyou-home-redesign/verification/fab-heading-after.json",
+  "summary": {
+    "files": 8,
+    "passed": 8,
+    "failed": 0
+  },
+  "files": [
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-360-130-light.png",
+      "sha256": "78f923631a2191957debdbcf37c02767a3ee0bd987b3f2d7466ccd649a24fe4d",
+      "dimensions": [
+        360,
+        844
+      ],
+      "case": {
+        "width": 360,
+        "height": 844,
+        "scale": 130,
+        "mode": "light"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-360-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-390-130-light.png",
+      "sha256": "0ef68674ae3d616e478c3dc6743a755197a6860d710abce47031ae984ca165f8",
+      "dimensions": [
+        390,
+        844
+      ],
+      "case": {
+        "width": 390,
+        "height": 844,
+        "scale": 130,
+        "mode": "light"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-390-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-430-130-light.png",
+      "sha256": "308d23430d6e0b1d1f937cb40bb1887f491c6c5c85ab5e6330eab9e76a958cd3",
+      "dimensions": [
+        430,
+        844
+      ],
+      "case": {
+        "width": 430,
+        "height": 844,
+        "scale": 130,
+        "mode": "light"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-430-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-360-130-dark.png",
+      "sha256": "38f2a591b2ac89da48effeaaebfa892e2e32d506add2f3f2f6c8547c5cf0db87",
+      "dimensions": [
+        360,
+        844
+      ],
+      "case": {
+        "width": 360,
+        "height": 844,
+        "scale": 130,
+        "mode": "dark"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-360-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-390-130-dark.png",
+      "sha256": "849d6b675452b3a0409cb9cd482de097e51bacc01198c737a2fb30d8e38346c7",
+      "dimensions": [
+        390,
+        844
+      ],
+      "case": {
+        "width": 390,
+        "height": 844,
+        "scale": 130,
+        "mode": "dark"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-390-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-430-130-dark.png",
+      "sha256": "494187ba267a2c11a8a4d728778dc420c0164fea1893064c4a6d34add3988836",
+      "dimensions": [
+        430,
+        844
+      ],
+      "case": {
+        "width": 430,
+        "height": 844,
+        "scale": 130,
+        "mode": "dark"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-430-130.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-800-140-light.png",
+      "sha256": "9a92eb3663926736cca57d560a026b8792396c1143697e1e87e0925cefa4768c",
+      "dimensions": [
+        800,
+        844
+      ],
+      "case": {
+        "width": 800,
+        "height": 844,
+        "scale": 140,
+        "mode": "light"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-800-140.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    },
+    {
+      "file": "docs/tangyou-home-redesign/verification/fab-heading-after-800-140-dark.png",
+      "sha256": "db7b727bc47cb110754bfbace9a7dcf4575614cccf22bc4c81a6526561fdfbfb",
+      "dimensions": [
+        800,
+        844
+      ],
+      "case": {
+        "width": 800,
+        "height": 844,
+        "scale": 140,
+        "mode": "dark"
+      },
+      "contactSheet": "docs/tangyou-home-redesign/verification/contact-sheets/mobile-fab-focused-800-140.png",
+      "visualStatus": "pass",
+      "checks": {
+        "dayHeadingComplete": true,
+        "dayCountVisible": true,
+        "noFabTextOcclusion": true,
+        "noHorizontalOverflow": true
+      },
+      "topGeometryFailures": [],
+      "bottomGeometryFailures": []
+    }
+  ]
+}

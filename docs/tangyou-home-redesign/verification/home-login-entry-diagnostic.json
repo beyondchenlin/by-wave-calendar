@@ -1,0 +1,126 @@
+{
+  "generatedAt": "2026-11-28T09:45:20.178Z",
+  "results": [
+    {
+      "entry": "/login",
+      "freshContext": true,
+      "startedAt": "2026-11-28T09:43:58.325Z",
+      "navigation": [
+        {
+          "url": "http://127.0.0.1:3000/login",
+          "at": "2026-11-28T09:43:58.359Z"
+        },
+        {
+          "url": "http://127.0.0.1:3000/app",
+          "at": "2026-11-28T09:43:59.308Z"
+        }
+      ],
+      "consoleErrors": [
+        {
+          "urlAtError": "http://127.0.0.1:3000/app",
+          "location": {
+            "url": "http://127.0.0.1:3000/api/calendars/402784b0-f8fd-41e3-b535-d545742dcba8/events",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "urlAtError": "http://127.0.0.1:3000/app",
+          "location": {
+            "url": "http://127.0.0.1:3000/app",
+            "line": 0,
+            "column": 0,
+            "lineNumber": 0,
+            "columnNumber": 0
+          },
+          "message": "Loading the image 'https://www.google-analytics.com/collect?v=1&t=event&tid=UA-129951699-1&cid=127.0.0.1&dp=127.0.0.1&dh=calendar&el=calendar&ec=use' violates the following Content Security Policy directive: \"img-src 'self' data:\". The action has been blocked."
+        }
+      ],
+      "pageErrors": [],
+      "httpErrors": [
+        {
+          "url": "http://127.0.0.1:3000/api/calendars/402784b0-f8fd-41e3-b535-d545742dcba8/events",
+          "status": 404
+        }
+      ],
+      "blockedRequests": [
+        {
+          "url": "https://www.google-analytics.com/collect?v=1&t=event&tid=UA-129951699-1&cid=127.0.0.1&dp=127.0.0.1&dh=calendar&el=calendar&ec=use",
+          "failure": "csp"
+        }
+      ],
+      "finalUrl": "http://127.0.0.1:3000/app",
+      "resources": {
+        "styles": [
+          "http://127.0.0.1:3000/static/css/styles.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/app.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/lib/toastui-calendar.min.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-calendar.css?v=0d8c07db7d02a08f"
+        ],
+        "scripts": [
+          "http://127.0.0.1:3000/static/reading-preferences.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-shell.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/auth-guard.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/app.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/local-time.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/version-check.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/banners.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/notifications-badge.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/lib/purify.min.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/lib/toastui-calendar.min.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/lib/nl-parse.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/event-store.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-dates.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/calendar-app.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/palette.js?v=0d8c07db7d02a08f"
+        ]
+      },
+      "finishedAt": "2026-11-28T09:44:09.456Z"
+    },
+    {
+      "entry": "/app/home",
+      "freshContext": true,
+      "startedAt": "2026-11-28T09:45:09.562Z",
+      "navigation": [
+        {
+          "url": "http://127.0.0.1:3000/login",
+          "at": "2026-11-28T09:45:09.596Z"
+        },
+        {
+          "url": "http://127.0.0.1:3000/app/home",
+          "at": "2026-11-28T09:45:09.984Z"
+        }
+      ],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "blockedRequests": [],
+      "finalUrl": "http://127.0.0.1:3000/app/home",
+      "resources": {
+        "styles": [
+          "http://127.0.0.1:3000/static/css/styles.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/app.css?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou.css?v=0d8c07db7d02a08f"
+        ],
+        "scripts": [
+          "http://127.0.0.1:3000/static/reading-preferences.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-shell.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/auth-guard.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/app.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/local-time.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/version-check.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/banners.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/notifications-badge.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-dates.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/tangyou-home.js?v=0d8c07db7d02a08f",
+          "http://127.0.0.1:3000/static/palette.js?v=0d8c07db7d02a08f"
+        ]
+      },
+      "finishedAt": "2026-11-28T09:45:20.088Z"
+    }
+  ]
+}

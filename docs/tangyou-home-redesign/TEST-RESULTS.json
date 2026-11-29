@@ -1,0 +1,354 @@
+{
+  "schemaVersion": 1,
+  "projectDirectory": "D:\\demo1\\by-wave-calendar",
+  "environment": "Windows（视窗系统）",
+  "branch": "dev",
+  "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+  "startedAt": "2026-11-28T10:23:27.280078+08:00",
+  "finishedAt": "2026-11-28T10:46:39.424833+08:00",
+  "sequentialCommandOrderVerified": true,
+  "commandCount": 7,
+  "passedCommands": 7,
+  "failedCommands": 0,
+  "sourceIntegrity": {
+    "recordedAggregateSha256": "adbbdaeb940e54b836f549f1cb5743e4cea37ae8d06e32cecb4bbb47183142ff",
+    "beforeAfterObjectsEqual": true,
+    "beforeAfterFileBytesEqual": true,
+    "filesBefore": 582,
+    "filesAfter": 582,
+    "addedFiles": [],
+    "removedFiles": [],
+    "changedFiles": [],
+    "currentWorktreeAlsoMatchesEveryRecordedFile": true,
+    "currentMismatches": [],
+    "scopeNote": "比较门禁记录中全部源码、测试、脚本与配置条目；文档和构建产物是否纳入由原始清单决定，不把清单范围外内容声称为已散列。"
+  },
+  "commands": [
+    {
+      "order": 1,
+      "name": "build",
+      "command": "npm.cmd run build",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:23:27.281078+08:00",
+      "finishedAt": "2026-11-28T10:23:33.678161+08:00",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/01-build/command.log",
+      "logSha256": "628318ee9cd9868b60f8f623412c1f6d4aa37e52cf2b99795da68816b7805b92",
+      "testReportSummaries": [],
+      "countNote": "此命令不产生测试用例计数；空值表示不适用，不冒充通过或跳过用例。"
+    },
+    {
+      "order": 2,
+      "name": "typecheck",
+      "command": "npm.cmd run typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:23:33.685162+08:00",
+      "finishedAt": "2026-11-28T10:23:39.149753+08:00",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/02-typecheck/command.log",
+      "logSha256": "a54fe51fdc0903c03f01daa2de60924f410795a2f508c515c805db461ee9e0c0",
+      "testReportSummaries": [],
+      "countNote": "此命令不产生测试用例计数；空值表示不适用，不冒充通过或跳过用例。"
+    },
+    {
+      "order": 3,
+      "name": "test",
+      "command": "npm.cmd test",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:23:39.156752+08:00",
+      "finishedAt": "2026-11-28T10:24:01.042862+08:00",
+      "passed": 1926,
+      "failed": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/03-test/command.log",
+      "logSha256": "661a7d16f4d0dd1f4d46519bca2cd0843aba9b1ac0f3be671ca282c0d8fe900b",
+      "testReportSummaries": [
+        "docs/tangyou-home-redesign/verification/gates-final/03-test/report-unit-summary.json"
+      ]
+    },
+    {
+      "order": 4,
+      "name": "test-int",
+      "command": "npm.cmd run test:int",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:24:01.068862+08:00",
+      "finishedAt": "2026-11-28T10:35:06.722334+08:00",
+      "passed": 1017,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/04-test-int/command.log",
+      "logSha256": "99a0e56565af9bea79b8c0cde84db244cef0099f3e4a6d0471b494b05191fc91",
+      "testReportSummaries": [
+        "docs/tangyou-home-redesign/verification/gates-final/04-test-int/report-integration-summary.json"
+      ]
+    },
+    {
+      "order": 5,
+      "name": "i18n-check",
+      "command": "npm.cmd run i18n:check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:35:06.739332+08:00",
+      "finishedAt": "2026-11-28T10:35:07.874155+08:00",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/05-i18n-check/command.log",
+      "logSha256": "71312e27ac01c8a423fe55da04cb57efeaba1f004b7a4adf0f721cd2ce43a69a",
+      "testReportSummaries": [],
+      "countNote": "此命令不产生测试用例计数；空值表示不适用，不冒充通过或跳过用例。"
+    },
+    {
+      "order": 6,
+      "name": "audit-prod",
+      "command": "npm.cmd run audit:prod",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:35:07.881156+08:00",
+      "finishedAt": "2026-11-28T10:35:12.029855+08:00",
+      "passed": null,
+      "failed": null,
+      "skipped": null,
+      "todo": null,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/06-audit-prod/command.log",
+      "logSha256": "e657801b7a8612e800e8950dc89f3dce3e751b675fb047d2cf1a52f0c5e1f6f3",
+      "testReportSummaries": [],
+      "countNote": "此命令不产生测试用例计数；空值表示不适用，不冒充通过或跳过用例。"
+    },
+    {
+      "order": 7,
+      "name": "check",
+      "command": "npm.cmd run check",
+      "status": "passed",
+      "exitCode": 0,
+      "startedAt": "2026-11-28T10:35:12.032366+08:00",
+      "finishedAt": "2026-11-28T10:46:39.389381+08:00",
+      "passed": 2943,
+      "failed": 0,
+      "skipped": 6,
+      "todo": 0,
+      "log": "docs/tangyou-home-redesign/verification/gates-final/07-check/command.log",
+      "logSha256": "7ce91ee64ef582961f0f29211a4dc1874948eef7efa6219a18611783c8843a26",
+      "testReportSummaries": [
+        "docs/tangyou-home-redesign/verification/gates-final/07-check/report-integration-summary.json",
+        "docs/tangyou-home-redesign/verification/gates-final/07-check/report-unit-summary.json"
+      ]
+    }
+  ],
+  "testFileCounts": {
+    "unit": {
+      "total": 117,
+      "passed": 117,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integration": {
+      "total": 108,
+      "passed": 105,
+      "failed": 0,
+      "skipped": 3
+    },
+    "compositeCheck": {
+      "total": 225,
+      "passed": 222,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "deduplication": {
+    "uniqueTestCases": 2949,
+    "uniquePassed": 2943,
+    "uniqueFailed": 0,
+    "uniqueSkipped": 6,
+    "uniqueTodo": 0,
+    "reportedTestInstancesAcrossAllCommandInvocations": 5898,
+    "passedExecutionsAcrossAllCommandInvocations": 5886,
+    "failedExecutionsAcrossAllCommandInvocations": 0,
+    "skippedReportInstancesAcrossAllCommandInvocations": 12,
+    "unitRepeatIdentityAndStatusEqual": true,
+    "integrationRepeatIdentityAndStatusEqual": true,
+    "method": "按测试类型、相对文件名、完整用例名称及同名出现序号核对；综合检查中的单元和集成测试与前面独立命令逐项一致。",
+    "note": "综合检查重复运行全部单元与集成测试，并重复类型及八语言检查；其2943通过、6跳过不能再计作新增覆盖。全程5886次通过记录和12次跳过记录，对应2943个不同通过用例和6个不同跳过用例。"
+  },
+  "i18n": {
+    "localeCount": 8,
+    "keysPerLocale": 2824,
+    "locales": {
+      "zh-CN": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "zh-TW": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "en": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "ja": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "ko": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "es": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "fr": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      },
+      "de": {
+        "coveragePercent": 100,
+        "present": 2824,
+        "total": 2824,
+        "missing": 0
+      }
+    }
+  },
+  "productionAudit": {
+    "scope": "production-dependencies",
+    "vulnerabilities": 0,
+    "developmentDependenciesOmitted": true
+  },
+  "skippedPerformanceTests": {
+    "count": 6,
+    "countedAsPassed": false,
+    "sameSixSkippedAgainInCompositeCheck": true,
+    "reason": "这三份原有性能基准文件仅在 BWC_BENCH（性能基准开关）设为1时启用；本轮保持原有跳过，未将其计为通过。",
+    "tests": [
+      {
+        "file": "test/integration/bundle_bench.int.test.ts",
+        "fullName": "calendar bundle bench debug: dump browser log + resources for landing and calendar",
+        "title": "debug: dump browser log + resources for landing and calendar",
+        "status": "skipped"
+      },
+      {
+        "file": "test/integration/bundle_bench.int.test.ts",
+        "fullName": "calendar bundle bench interactions: views, event click, drag, loader failure state",
+        "title": "interactions: views, event click, drag, loader failure state",
+        "status": "skipped"
+      },
+      {
+        "file": "test/integration/bundle_bench.int.test.ts",
+        "fullName": "calendar bundle bench measures pages before/after the calendar bundle split",
+        "title": "measures pages before/after the calendar bundle split",
+        "status": "skipped"
+      },
+      {
+        "file": "test/integration/load_speed_bench.int.test.ts",
+        "fullName": "load speed bench reports baselines",
+        "title": "reports baselines",
+        "status": "skipped"
+      },
+      {
+        "file": "test/integration/sync_bench.int.test.ts",
+        "fullName": "sync bench — CalDAV reports CalDAV baselines",
+        "title": "reports CalDAV baselines",
+        "status": "skipped"
+      },
+      {
+        "file": "test/integration/sync_bench.int.test.ts",
+        "fullName": "sync bench — API 同步序列 reports API sync baselines",
+        "title": "reports API sync baselines",
+        "status": "skipped"
+      }
+    ],
+    "originalSourceEvidence": [
+      {
+        "file": "test/integration/bundle_bench.int.test.ts",
+        "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+        "currentSha256": "e2b871cbe27945bfadf2e899a085d6a7a411fbe24af2b14b041ca9af3c22b016",
+        "baselineSha256": "0b34c55bfcee6aa9edbb8805759e911031033fdf19ad395fa9300ba128bc278f",
+        "unchangedIgnoringLineEndings": true,
+        "unchangedNormalizedSha256": "0b34c55bfcee6aa9edbb8805759e911031033fdf19ad395fa9300ba128bc278f",
+        "gateLines": [
+          {
+            "line": 69,
+            "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+          }
+        ]
+      },
+      {
+        "file": "test/integration/load_speed_bench.int.test.ts",
+        "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+        "currentSha256": "9aa0e0721292e5a2b4602864fe4e2b5fff281fcb9adfa716d1066a5aece31d07",
+        "baselineSha256": "e24497259f573fc47000ce2d4e0ff6358c49c9c4dd95e3bbf2cfd3e2229bd291",
+        "unchangedIgnoringLineEndings": true,
+        "unchangedNormalizedSha256": "e24497259f573fc47000ce2d4e0ff6358c49c9c4dd95e3bbf2cfd3e2229bd291",
+        "gateLines": [
+          {
+            "line": 52,
+            "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+          }
+        ]
+      },
+      {
+        "file": "test/integration/sync_bench.int.test.ts",
+        "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+        "currentSha256": "d4abb50901f45338643edb345003492e927f52f6160efde39826ada3927ae8b3",
+        "baselineSha256": "83eeb06e8af132f6340dd8bce42c2dbd7780e50f2b8f9a93305bca76fef95c56",
+        "unchangedIgnoringLineEndings": true,
+        "unchangedNormalizedSha256": "83eeb06e8af132f6340dd8bce42c2dbd7780e50f2b8f9a93305bca76fef95c56",
+        "gateLines": [
+          {
+            "line": 46,
+            "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+          }
+        ]
+      }
+    ]
+  },
+  "compositeCheckScript": "npm run check:traces && npm run typecheck && npm test && npm run test:int && npm run i18n:check",
+  "archive": {
+    "directory": "docs/tangyou-home-redesign/verification/gates-final",
+    "manifest": "docs/tangyou-home-redesign/verification/gates-final/archive-manifest.json",
+    "evidenceFiles": 18,
+    "filesIncludingThisSummary": 19,
+    "originalLogs": 7,
+    "originalRunMetadataFiles": 3,
+    "compactTestReportSummaries": 4,
+    "skippedTestsEvidenceFiles": 1,
+    "sourceComparisonFiles": 1,
+    "manifestFiles": 1,
+    "archiverScripts": 1,
+    "originalFullReportBytesNotCopied": 2031413
+  },
+  "limitations": [
+    "只归档并校验本轮已执行的最终命令，不增加测试运行或改变跳过条件。",
+    "构建、类型检查、翻译检查及审计没有测试用例分母，相关用例计数为空值。",
+    "本文件不把专项结果再次加入全量，也不把桌面模拟或静态截图记作实体手机测试。",
+    "此归档过程只写本文件与同级 verification（验收证据）目录，没有修改实现、测试或其他报告。"
+  ]
+}

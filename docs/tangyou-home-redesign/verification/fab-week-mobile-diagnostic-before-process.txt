@@ -1,0 +1,6 @@
+[Reading 3 new lines (total: 5 lines)]
+
+{"progress":252,"total":336,"failed":57,"weekTextFailed":57,"errors":0,"scale":130}
+{"progress":336,"total":336,"failed":65,"weekTextFailed":65,"errors":0,"scale":140}
+{"report":"docs/tangyou-home-redesign/verification/fab-week-mobile-diagnostic-before.json","count":336,"expected":336,"failed":65,"weekTextFailed":65,"errorCount":0,"rules":{"fab-week-text-overlap":65}}
+✅ Process completed with exit code 1 (runtime: 109.99s)

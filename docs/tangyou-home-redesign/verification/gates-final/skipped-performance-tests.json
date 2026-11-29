@@ -1,0 +1,88 @@
+{
+  "count": 6,
+  "countedAsPassed": false,
+  "sameSixSkippedAgainInCompositeCheck": true,
+  "reason": "这三份原有性能基准文件仅在 BWC_BENCH（性能基准开关）设为1时启用；本轮保持原有跳过，未将其计为通过。",
+  "tests": [
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench debug: dump browser log + resources for landing and calendar",
+      "title": "debug: dump browser log + resources for landing and calendar",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench interactions: views, event click, drag, loader failure state",
+      "title": "interactions: views, event click, drag, loader failure state",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench measures pages before/after the calendar bundle split",
+      "title": "measures pages before/after the calendar bundle split",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/load_speed_bench.int.test.ts",
+      "fullName": "load speed bench reports baselines",
+      "title": "reports baselines",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/sync_bench.int.test.ts",
+      "fullName": "sync bench — CalDAV reports CalDAV baselines",
+      "title": "reports CalDAV baselines",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/sync_bench.int.test.ts",
+      "fullName": "sync bench — API 同步序列 reports API sync baselines",
+      "title": "reports API sync baselines",
+      "status": "skipped"
+    }
+  ],
+  "originalSourceEvidence": [
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+      "currentSha256": "e2b871cbe27945bfadf2e899a085d6a7a411fbe24af2b14b041ca9af3c22b016",
+      "baselineSha256": "0b34c55bfcee6aa9edbb8805759e911031033fdf19ad395fa9300ba128bc278f",
+      "unchangedIgnoringLineEndings": true,
+      "unchangedNormalizedSha256": "0b34c55bfcee6aa9edbb8805759e911031033fdf19ad395fa9300ba128bc278f",
+      "gateLines": [
+        {
+          "line": 69,
+          "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+        }
+      ]
+    },
+    {
+      "file": "test/integration/load_speed_bench.int.test.ts",
+      "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+      "currentSha256": "9aa0e0721292e5a2b4602864fe4e2b5fff281fcb9adfa716d1066a5aece31d07",
+      "baselineSha256": "e24497259f573fc47000ce2d4e0ff6358c49c9c4dd95e3bbf2cfd3e2229bd291",
+      "unchangedIgnoringLineEndings": true,
+      "unchangedNormalizedSha256": "e24497259f573fc47000ce2d4e0ff6358c49c9c4dd95e3bbf2cfd3e2229bd291",
+      "gateLines": [
+        {
+          "line": 52,
+          "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+        }
+      ]
+    },
+    {
+      "file": "test/integration/sync_bench.int.test.ts",
+      "baselineCommit": "bf68dcc7a19483e94da02ed2012501258a79f009",
+      "currentSha256": "d4abb50901f45338643edb345003492e927f52f6160efde39826ada3927ae8b3",
+      "baselineSha256": "83eeb06e8af132f6340dd8bce42c2dbd7780e50f2b8f9a93305bca76fef95c56",
+      "unchangedIgnoringLineEndings": true,
+      "unchangedNormalizedSha256": "83eeb06e8af132f6340dd8bce42c2dbd7780e50f2b8f9a93305bca76fef95c56",
+      "gateLines": [
+        {
+          "line": 46,
+          "text": "const run = process.env.BWC_BENCH === \"1\" ? describe : describe.skip;"
+        }
+      ]
+    }
+  ]
+}

@@ -1,13 +1,17 @@
-/* Device-local reading size. This script is shared by the app shell and settings. */
+/* Device-local reading size. Shared by the app shell, home popover and settings. */
 (function () {
   "use strict";
 
   var key = "bwc.readingScale";
   var root = document.documentElement;
   var panels = [];
+  var toggles = [];
   var currentScale = 100;
   var storageAvailable = true;
   var resizePending = false;
+  var activePopover = null;
+  var opener = null;
+  var initialized = false;
 
   function normalize(value) {
     var number = Number(value);
@@ -41,6 +45,8 @@
     panel.querySelectorAll("[data-reading-preset]").forEach(function (button) {
       var selected = Number(button.getAttribute("data-reading-preset")) === currentScale;
       button.setAttribute("aria-pressed", selected ? "true" : "false");
+      var check = button.querySelector("[data-reading-check]");
+      if (check) check.hidden = !selected;
     });
   }
 
@@ -50,8 +56,8 @@
     var schedule = window.requestAnimationFrame || function (callback) { return window.setTimeout(callback, 0); };
     schedule.call(window, function () {
       resizePending = false;
-      // Toast UI Calendar already listens to resize; notify it after the
-      // new font metrics have reached layout, including cross-tab changes.
+      // Toast UI Calendar listens to resize after the new font metrics
+      // reach layout, including cross-tab changes.
       window.dispatchEvent(new Event("resize"));
     });
   }
@@ -73,15 +79,67 @@
     }
     panels.forEach(updatePanel);
     if (changed) scheduleResize();
+    var result = { scale: currentScale, persisted: storageAvailable };
+    window.dispatchEvent(new CustomEvent("bwc:reading-change", { detail: result }));
+    return result;
+  }
+
+  function higherDialog() {
+    var dialogs = window.bwc && window.bwc.dialogs;
+    var top = dialogs && typeof dialogs.top === "function" ? dialogs.top() : null;
+    return top && top !== activePopover ? top : null;
+  }
+
+  function closePopover(restoreFocus) {
+    // A shared dialog opened above this popover owns focus until it leaves.
+    // Keep its original return target available and never focus behind it.
+    if (!activePopover || higherDialog()) return;
+    activePopover.hidden = true;
+    activePopover = null;
+    root.setAttribute("data-reading-open", "false");
+    toggles.forEach(function (button) { button.setAttribute("aria-expanded", "false"); });
+    var previous = opener;
+    opener = null;
+    if (restoreFocus !== false && previous && previous.isConnected) {
+      previous.focus({ preventScroll: true });
+    }
+  }
+
+  function togglePopover(button) {
+    if (higherDialog()) return;
+    var panel = document.getElementById(button.getAttribute("data-reading-toggle"));
+    if (!panel || !panel.matches("[data-reading-popover][data-reading-controls]")) return;
+    if (activePopover === panel && opener === button) {
+      closePopover(true);
+      return;
+    }
+    closePopover(false);
+    activePopover = panel;
+    opener = button;
+    panel.hidden = false;
+    root.setAttribute("data-reading-open", "true");
+    toggles.forEach(function (toggle) {
+      toggle.setAttribute("aria-expanded", toggle.getAttribute("data-reading-toggle") === panel.id ? "true" : "false");
+    });
+    var selected = panel.querySelector('[data-reading-preset][aria-pressed="true"]') ||
+      panel.querySelector("[data-reading-preset]");
+    if (selected) selected.focus({ preventScroll: true });
   }
 
   function initialize() {
+    if (initialized) return;
+    initialized = true;
     panels = Array.from(document.querySelectorAll("[data-reading-controls]"));
+    toggles = Array.from(document.querySelectorAll("[data-reading-toggle]"));
     panels.forEach(function (panel) {
       var range = panel.querySelector("[data-reading-range]");
       if (range) range.addEventListener("input", function () { apply(range.value, true); });
       panel.querySelectorAll("[data-reading-preset]").forEach(function (button) {
-        button.addEventListener("click", function () { apply(button.getAttribute("data-reading-preset"), true); });
+        button.addEventListener("click", function () {
+          var result = window.BwcReadingPreferences.setScale(button.getAttribute("data-reading-preset"));
+          // Keep the warning visible when this browser refuses persistence.
+          if (panel === activePopover && result.persisted) closePopover(true);
+        });
       });
       panel.querySelectorAll("[data-reading-step]").forEach(function (button) {
         button.addEventListener("click", function () { apply(currentScale + Number(button.getAttribute("data-reading-step")), true); });
@@ -89,8 +147,31 @@
       var reset = panel.querySelector("[data-reading-reset]");
       if (reset) reset.addEventListener("click", function () { apply(100, true); });
     });
+    toggles.forEach(function (button) {
+      button.addEventListener("click", function () { togglePopover(button); });
+    });
+    document.addEventListener("click", function (event) {
+      if (!activePopover || activePopover.contains(event.target)) return;
+      if (toggles.some(function (button) { return button.contains(event.target); })) return;
+      closePopover(true);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (!activePopover || event.defaultPrevented || event.isComposing || event.key !== "Escape" || higherDialog()) return;
+      event.preventDefault();
+      event.stopPropagation();
+      closePopover(true);
+    }, true);
     apply(readPreference(), false);
   }
+
+  // Home and settings use exactly the same normalization, persistence and
+  // cross-tab synchronization path. No account data is stored here.
+  window.BwcReadingPreferences = {
+    setScale: function (value) { return apply(value, true); },
+    getScale: function () { return currentScale; },
+    isPanelOpen: function () { return activePopover !== null; },
+    closePanel: function () { closePopover(true); }
+  };
 
   window.addEventListener("storage", function (event) {
     if (event.key !== key && event.key !== null) return;

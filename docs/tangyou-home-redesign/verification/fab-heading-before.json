@@ -1,0 +1,70 @@
+{
+  "generatedAt": "2026-11-28T09:07:58.742Z",
+  "case": {
+    "width": 390,
+    "height": 844,
+    "scale": 130,
+    "mode": "light"
+  },
+  "sourceHashes": {
+    "src/public/tangyou.css": "a20b018398bda37d5b5b64c74b57975c507b67d06af71da7b7812b4b85c4d784",
+    "scripts/visual-sweep-core.mjs": "9757fa34c0486c4e06d942a56834ed8b76612b45b18cdebbb021c7cfdd6a53f6"
+  },
+  "top": {
+    "failures": [
+      {
+        "rule": "fab-agenda-text-overlap",
+        "stage": "top",
+        "fab": {
+          "x": 313.203125,
+          "y": 689.203125,
+          "width": 56,
+          "height": 56,
+          "right": 369.203125,
+          "bottom": 745.203125
+        },
+        "elements": [
+          {
+            "selector": "#ty-day-count",
+            "text": "5 项",
+            "rectangles": [
+              {
+                "x": 336.65625,
+                "y": 706.46875,
+                "width": 33.1875,
+                "height": 25,
+                "right": 369.84375,
+                "bottom": 731.46875
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "measured": {
+      "rootWidth": 390,
+      "scrollWidth": 390,
+      "rootFont": 20.8,
+      "scale": 130,
+      "palette": "emerald",
+      "mode": "light",
+      "columnWidths": [
+        50.84375,
+        50.859375,
+        50.859375,
+        50.859375,
+        50.859375,
+        50.859375,
+        50.859375
+      ],
+      "weekBottom": 682.75,
+      "agendaTop": 698.34375,
+      "boardScroll": false,
+      "selectedDate": "2026-11-28"
+    }
+  },
+  "bottom": {
+    "failures": []
+  },
+  "errors": []
+}

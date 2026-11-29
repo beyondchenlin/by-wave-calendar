@@ -1,0 +1,98 @@
+{
+  "checkedAt": "2026-11-28T10:49:43.283Z",
+  "count": 13,
+  "damagedFiles": [],
+  "results": [
+    {
+      "file": "REVIEW-POLISH-2.md",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 8953,
+      "parses": null
+    },
+    {
+      "file": "verification/contrast-check.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 287,
+      "parses": true
+    },
+    {
+      "file": "verification/contrast-check-before-main-scroll.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 222,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll-preservation.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 552,
+      "parses": true
+    },
+    {
+      "file": "verification/fab-week-before.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 1,
+      "parses": true
+    },
+    {
+      "file": "verification/fab-week-mobile-diagnostic-before.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 70,
+      "parses": true
+    },
+    {
+      "file": "verification/fab-week-mobile-diagnostic-before-summary.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 75,
+      "parses": true
+    },
+    {
+      "file": "verification/desktop-visual-review-final.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 5224,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll/before-budget-update.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 30,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll/before-main-scroll.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 30,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll/complete-home-tests.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 30,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll/editing-parse-error-1.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 0,
+      "parses": true
+    },
+    {
+      "file": "verification/main-scroll/editing-parse-error-2.json",
+      "questionRuns": 0,
+      "replacementCharacters": 0,
+      "hanCharacters": 0,
+      "parses": true
+    }
+  ]
+}

@@ -1,22 +1,34 @@
-<header class="ty-header">
+<header class="ty-header ty-home-header">
   <div class="ty-header-inner">
-    <a class="ty-brand" href="/app/home">
+    <a class="ty-brand" href="/app/home" aria-label="<%= t('ty.brand') %>">
       <span class="ty-brand-mark"><%- include('tangyou-icon', {icon:'leaf'}) %></span>
-      <span><strong><%= t('ty.brand') %></strong><small><%= t('ty.tagline') %></small></span>
+      <strong class="ty-brand-name"><%= t('ty.brand') %></strong>
     </a>
     <nav class="ty-desktop-nav" aria-label="<%= t('ty.mainNav') %>">
-      <a href="/app/home"<% if (tySection === 'home') { %> aria-current="page"<% } %>><%= t('ty.home') %></a>
-      <a href="/app"<% if (tySection === 'calendar') { %> aria-current="page"<% } %>><%= t('ty.calendar') %></a>
-      <a href="/app/notifications"<% if (tySection === 'notifications') { %> aria-current="page"<% } %>><%= t('ty.notifications') %></a>
-      <a href="/app/profile"<% if (tySection === 'profile') { %> aria-current="page"<% } %>><%= t('ty.profile') %></a>
+      <% [
+        {id:'home', href:'/app/home', icon:'home', label:'ty.home'},
+        {id:'calendar', href:'/app', icon:'calendar', label:'ty.calendar'},
+        {id:'notifications', href:'/app/notifications', icon:'bell', label:'ty.notifications'},
+        {id:'profile', href:'/app/profile', icon:'person', label:'ty.profile'}
+      ].forEach(function(item) { %>
+      <a href="<%= item.href %>" title="<%= t(item.label) %>" aria-label="<%= t(item.label) %>"<% if (tySection === item.id) { %> aria-current="page"<% } %>>
+        <%- include('tangyou-icon', {icon:item.icon}) %><span class="ty-nav-label"><%= t(item.label) %></span>
+        <% if (item.id === 'notifications') { %><span id="bwc-notif-badge" class="ty-notification-badge" hidden></span><% } %>
+      </a>
+      <% }) %>
     </nav>
     <div class="ty-header-actions">
-      <a class="ty-icon-button" href="/app/search" data-bwc-search aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %></a>
-      <a class="ty-icon-button ty-header-bell" href="/app/notifications" aria-label="<%= t('ty.notifications') %>">
-        <%- include('tangyou-icon', {icon:'bell'}) %>
-        <span id="bwc-notif-badge" class="ty-notification-badge" hidden></span>
-      </a>
-      <a class="ty-font-link" href="/app/profile#reading"><%= t('ty.fontShort') %></a>
+      <a class="ty-icon-button ty-home-search-link" href="/app/search"<% if (typeof tySection !== 'undefined' && tySection !== 'home') { %> data-bwc-search<% } %> aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %></a>
+      <%- include('tangyou-reading-popover') %>
     </div>
+    <% if (tySection === 'home') { %>
+    <section class="ty-shortcuts" aria-label="<%= t('ty.shortcuts') %>">
+      <h2><%= t('ty.shortcuts') %></h2>
+      <p title="<%= t('ty.shortcutDate') %>"><span><kbd>←</kbd> <kbd>→</kbd></span><span class="ty-shortcut-label"><%= t('ty.shortcutDate') %></span></p>
+      <p title="<%= t('ty.shortcutToday') %>"><kbd>T</kbd><span class="ty-shortcut-label"><%= t('ty.shortcutToday') %></span></p>
+      <p title="<%= t('ty.shortcutNew') %>"><kbd>N</kbd><span class="ty-shortcut-label"><%= t('ty.shortcutNew') %></span></p>
+      <p title="<%= t('ty.shortcutSearch') %>"><kbd>/</kbd><span class="ty-shortcut-label"><%= t('ty.shortcutSearch') %></span></p>
+    </section>
+    <% } %>
   </div>
 </header>

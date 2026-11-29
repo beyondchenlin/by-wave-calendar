@@ -1,0 +1,158 @@
+[
+  {
+    "width": 800,
+    "route": "/app/home",
+    "viewport": 800,
+    "document": 800,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 16,
+      "width": 768
+    },
+    "bottomNav": "none"
+  },
+  {
+    "width": 800,
+    "route": "/app",
+    "viewport": 800,
+    "document": 800,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 16,
+      "width": 768
+    },
+    "bottomNav": "none"
+  },
+  {
+    "width": 800,
+    "route": "/app/notifications",
+    "viewport": 800,
+    "document": 800,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 16,
+      "width": 768
+    },
+    "bottomNav": "none"
+  },
+  {
+    "width": 800,
+    "route": "/app/profile",
+    "viewport": 800,
+    "document": 800,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 16,
+      "width": 768
+    },
+    "bottomNav": "none"
+  },
+  {
+    "width": 360,
+    "route": "/app/home",
+    "viewport": 360,
+    "document": 360,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 360,
+    "route": "/app",
+    "viewport": 360,
+    "document": 360,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 360,
+    "route": "/app/notifications",
+    "viewport": 360,
+    "document": 360,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 360,
+    "route": "/app/profile",
+    "viewport": 360,
+    "document": 360,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 430,
+    "route": "/app/home",
+    "viewport": 430,
+    "document": 430,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 430,
+    "route": "/app",
+    "viewport": 430,
+    "document": 430,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 430,
+    "route": "/app/notifications",
+    "viewport": 430,
+    "document": 430,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  },
+  {
+    "width": 430,
+    "route": "/app/profile",
+    "viewport": 430,
+    "document": 430,
+    "overflow": false,
+    "headerPosition": "relative",
+    "navRect": {
+      "x": 0,
+      "width": 0
+    },
+    "bottomNav": "grid"
+  }
+]

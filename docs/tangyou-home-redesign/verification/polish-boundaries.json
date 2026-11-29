@@ -1,0 +1,735 @@
+{
+  "generatedAt": "2026-11-28T08:05:15.667937+00:00",
+  "phaseABaseline": "adbbdaeb940e54b836f549f1cb5743e4cea37ae8d06e32cecb4bbb47183142ff",
+  "scope": "Architecture boundary source comparison only; not a gate or browser result",
+  "checked": 145,
+  "unchanged": 145,
+  "changed": [],
+  "files": [
+    {
+      "path": "src/db/client.ts",
+      "sameAsPhaseA": true,
+      "sha256": "e5d49a7cb95edf9414b71ee08a1252b43e787f8c5f02604a87c668c92af7238b"
+    },
+    {
+      "path": "src/db/schema.ts",
+      "sameAsPhaseA": true,
+      "sha256": "954c26a76a541a3646044fb2ae9928a844fd09075967c770dd7960fb729848a1"
+    },
+    {
+      "path": "src/lib/account_merge.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ed7580071cd2bfadbd469ba426ea69629f1ca851909c29b215bcd17baa25b8ff"
+    },
+    {
+      "path": "src/lib/account_provisioning.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6f937ba1e894c653a87d8f6a4bcbd30feb2c805560f85b54f1ebe0e3cecae6ea"
+    },
+    {
+      "path": "src/lib/android_release.ts",
+      "sameAsPhaseA": true,
+      "sha256": "deb569f0d0ce611a99623f35c65a79b422ea3497f897b7bb79e36189546d1cdc"
+    },
+    {
+      "path": "src/lib/api_csrf.ts",
+      "sameAsPhaseA": true,
+      "sha256": "4bd69f1335f3c871523d4562f6b27dca081af7c20839fb5d43c0926d3a91efba"
+    },
+    {
+      "path": "src/lib/api_response.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ba91a7edc3033fbb509c2a474a29bd35106eeb6700dc19198d3063a9e6294892"
+    },
+    {
+      "path": "src/lib/api_token.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9e3b8d5edcaf193cc1e06584334293120c430bdeb3c8b276c61799c9efd5eb41"
+    },
+    {
+      "path": "src/lib/api_token_rate_limit.ts",
+      "sameAsPhaseA": true,
+      "sha256": "65fb63b9b4232e3f6fcd2ac75ffcfcbbb9b3e3265d5849c2e9eac8ed14e6993c"
+    },
+    {
+      "path": "src/lib/apns.ts",
+      "sameAsPhaseA": true,
+      "sha256": "49d8a5b5e160142728226eb234d97366ce4763e9751ed57e8eb86a04ae7bd5d6"
+    },
+    {
+      "path": "src/lib/app_password.ts",
+      "sameAsPhaseA": true,
+      "sha256": "97617a254e87272718b4ebadab4841c85f1352ab5cb42248bad79191b013c83e"
+    },
+    {
+      "path": "src/lib/apple_signin.ts",
+      "sameAsPhaseA": true,
+      "sha256": "1e71800e4db6f24daabcba8e43fabca10e4713f5335b2d254c418539e69180c4"
+    },
+    {
+      "path": "src/lib/asset_version.ts",
+      "sameAsPhaseA": true,
+      "sha256": "072a74ef8714bf34d4b0169e97fc010728991c4674639061edc46b88fb920596"
+    },
+    {
+      "path": "src/lib/attendees.ts",
+      "sameAsPhaseA": true,
+      "sha256": "dfa6e2895ff02294e66d9e663dea0e3d11f43842fed5f0c9963cadee5d373111"
+    },
+    {
+      "path": "src/lib/audit.ts",
+      "sameAsPhaseA": true,
+      "sha256": "e5838d61ab05e6150b1d01a18fb1b9cad652a8a43932d017c3addb8a2aaaed8c"
+    },
+    {
+      "path": "src/lib/auto_migrate.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9295f1d0e317626f7e62bc0b935e0522983e9b450b4fd69d27d4ebdc8a2d74e7"
+    },
+    {
+      "path": "src/lib/backup.ts",
+      "sameAsPhaseA": true,
+      "sha256": "dc166f909c3d9825e7dbf40764ff7e65b0d4aa2d31d38ccb53e615f3a05a9288"
+    },
+    {
+      "path": "src/lib/bimi.ts",
+      "sameAsPhaseA": true,
+      "sha256": "4957fe1b1c97a502ae5549bd7b98c071b226cd4723e1110a37160918d44c2797"
+    },
+    {
+      "path": "src/lib/booking.ts",
+      "sameAsPhaseA": true,
+      "sha256": "fd7a85bbf9eee764ee62d0d9410cbaf1fa732a268d2a909a8c5b031dcc7b47ab"
+    },
+    {
+      "path": "src/lib/caldav_auth.ts",
+      "sameAsPhaseA": true,
+      "sha256": "476a2b5b8b3105db095664dbd107fc92f1213652415c424f9e78a80d66e89b18"
+    },
+    {
+      "path": "src/lib/caldav_helpers.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6f6e4786ba96a1a67c3aab577342e33138f8def989bfe3857f3926444dafd88a"
+    },
+    {
+      "path": "src/lib/caldav_throttle.ts",
+      "sameAsPhaseA": true,
+      "sha256": "af3d8f1e9de17292ff7405ce02a57b3e9f2128b4ea505f030da91e1f9a5ebd8a"
+    },
+    {
+      "path": "src/lib/calendar_access.ts",
+      "sameAsPhaseA": true,
+      "sha256": "1c1271e423c1acf022efecbba981713e5caa9011cd62f68d5babc8630ba081c7"
+    },
+    {
+      "path": "src/lib/calendar_ctag.ts",
+      "sameAsPhaseA": true,
+      "sha256": "792039edfe496e62f1e566b498e4ad4964962238494bf3537620d65564149bf7"
+    },
+    {
+      "path": "src/lib/calendar_sync/apple_profile.ts",
+      "sameAsPhaseA": true,
+      "sha256": "e9871211ab809fbb53dfc197077afe7e5fa869f41502076d2c533c3f9c68c520"
+    },
+    {
+      "path": "src/lib/calendar_sync/bywave.ts",
+      "sameAsPhaseA": true,
+      "sha256": "e22d37b39ebbfdcabe670a5ee1a508c8e40a2fed4ae7717f060f055f5a74b354"
+    },
+    {
+      "path": "src/lib/calendar_sync/config.ts",
+      "sameAsPhaseA": true,
+      "sha256": "1d52f8e802b0dc0e5e6d2eb062d25a3fa8625b9e0d207434349b48dcbe64348e"
+    },
+    {
+      "path": "src/lib/calendar_sync/controls.ts",
+      "sameAsPhaseA": true,
+      "sha256": "f75a9d27c59a2cf7744817fdd0c5842f54e3fdbb609a4cc542fc561127303f85"
+    },
+    {
+      "path": "src/lib/calendar_sync/engine.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6b890a16496eb58d0911119e4f110a109dc85c8ef22a255456c545647d6bf4d1"
+    },
+    {
+      "path": "src/lib/calendar_sync/microsoft.ts",
+      "sameAsPhaseA": true,
+      "sha256": "eb31b7513d5bd7c9a849fe730d93058cd15de4043acd13fc1f75e4611833b617"
+    },
+    {
+      "path": "src/lib/calendar_sync/model.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6f415f70c296567d3e9249cee39f2e287d78a1e3583ae86ed8cdc70c3765b882"
+    },
+    {
+      "path": "src/lib/calendar_sync/queue.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ca8ebc44a1be33b29f1c24f438ae843f33b7d429f9980d3c2cf6a2fdb19349a8"
+    },
+    {
+      "path": "src/lib/calendar_sync/scheduler.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c90601933339c55c87811314cf16033079bca7f90bd4621462afd5b04279eeb4"
+    },
+    {
+      "path": "src/lib/calendar_sync/secrets.ts",
+      "sameAsPhaseA": true,
+      "sha256": "47f0d905a0935185f11dcecb3ef63712bf6d80e15dd57e68d2eb55a2f10a12eb"
+    },
+    {
+      "path": "src/lib/calendar_sync/service.ts",
+      "sameAsPhaseA": true,
+      "sha256": "bf9e2c9d71ff65aff7704bcafd44a2556029188ce828797243dac90f013b06d1"
+    },
+    {
+      "path": "src/lib/captcha/INTEGRATION.md",
+      "sameAsPhaseA": true,
+      "sha256": "6c9dbab5d514dfd928e82462df6795c4e641bb66bfc58718653c2bce935ba9e1"
+    },
+    {
+      "path": "src/lib/captcha/builtin_pow.ts",
+      "sameAsPhaseA": true,
+      "sha256": "cd99229e1ce05b7f883d0131b5e1b00aad72d948aecf55e88625c9553c1397ed"
+    },
+    {
+      "path": "src/lib/captcha/index.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a07371e190ff338e6b1e1c3557efacc117d1191fbe6490cecd6226d7e7d2f7f2"
+    },
+    {
+      "path": "src/lib/captcha/providers.ts",
+      "sameAsPhaseA": true,
+      "sha256": "17538729c71ae67e218b9c1987050806933374cae9efbcbb357b9c1e91ee4d58"
+    },
+    {
+      "path": "src/lib/captcha/types.ts",
+      "sameAsPhaseA": true,
+      "sha256": "53ea39e28ee0991226c2ec77d38159bb4968d49ee241561ef31f2294ada6ab91"
+    },
+    {
+      "path": "src/lib/crawler_policy.ts",
+      "sameAsPhaseA": true,
+      "sha256": "3ca88c842fe5158fe2d73f189be7cb54fad5b5cccc1b0baf0a0b2745f2994b6c"
+    },
+    {
+      "path": "src/lib/csrf.ts",
+      "sameAsPhaseA": true,
+      "sha256": "2814c4db63848b9510ad06cb37c45e80ac6ae13cad41891cc55bb0c098fdfbd9"
+    },
+    {
+      "path": "src/lib/data_migrations.ts",
+      "sameAsPhaseA": true,
+      "sha256": "63df2a4b2d3d6a15a92871b0adbfba2b9330266ae5cc14e5c840b025ce083c2f"
+    },
+    {
+      "path": "src/lib/desktop_release.ts",
+      "sameAsPhaseA": true,
+      "sha256": "370e8e289629a8fc767a367a8d636848898cb024947405630e180aa9559d2e1f"
+    },
+    {
+      "path": "src/lib/device_tokens.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c36964fe3d6fcd766220cb1ec9267d8fafd3488ae24057c4464c12808fd274fb"
+    },
+    {
+      "path": "src/lib/devices.ts",
+      "sameAsPhaseA": true,
+      "sha256": "e13f21ada8d13272b5e90edf8561d6de3c0452194627a32cd6854a325e775b0a"
+    },
+    {
+      "path": "src/lib/email_templates.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ff56a4a0ab24eee3c73e3de9652dcdc8bcc1ae11c5600c89d22b9dc2b7fe629f"
+    },
+    {
+      "path": "src/lib/email_verification.ts",
+      "sameAsPhaseA": true,
+      "sha256": "28ee0efdc94b1d330a1fc6e25ae08ad9c504fd4c5a349bfef9ed102226609163"
+    },
+    {
+      "path": "src/lib/event_cancel.ts",
+      "sameAsPhaseA": true,
+      "sha256": "0e5ab48f704b4a685e11f6a228c5dade6275241b84c299ce57773c177dd348c8"
+    },
+    {
+      "path": "src/lib/event_change_notify.ts",
+      "sameAsPhaseA": true,
+      "sha256": "45c687c8d302855349252b9f070155ac29ab6445137f960f9405b51d0ea05e66"
+    },
+    {
+      "path": "src/lib/event_sync.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9aca16b90b4204f4feb85d1f4bd2d24336ca86bfc72e664d9bf08ee6b3f6de5b"
+    },
+    {
+      "path": "src/lib/event_zone.ts",
+      "sameAsPhaseA": true,
+      "sha256": "954d83b4daa0369e9e8359aefc5faca02eec494c4fa5f88e0266ea33b869e70e"
+    },
+    {
+      "path": "src/lib/events_query.ts",
+      "sameAsPhaseA": true,
+      "sha256": "eca6cc00dfe3b46f5bcbc3ecc69c78264de0f4e2fd8d1578af0e7832ef028eed"
+    },
+    {
+      "path": "src/lib/exdate_remap.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a47ce889f61f79428eb95c3649e473bba3bdc7c7772f65f20fc7cca1f5328db3"
+    },
+    {
+      "path": "src/lib/external_idp.ts",
+      "sameAsPhaseA": true,
+      "sha256": "28ce13942c91cc9d6b0385f6a172076a1e619bb1fd7e56256b6c882b8afb5237"
+    },
+    {
+      "path": "src/lib/flash.ts",
+      "sameAsPhaseA": true,
+      "sha256": "5f1fe47ba072661717c7affb1d302b2d6ea92741f55017c03e15cc1989a26fcd"
+    },
+    {
+      "path": "src/lib/geo_pack.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c82595c2df34cbf856bd93d6042c33291c3a140a560cc63fce455198ee6d856e"
+    },
+    {
+      "path": "src/lib/geo_pack_attribution.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6a16b35ed19d02a01417ba93c2f266875483d47bcf26d61d9af47504fbc02e6f"
+    },
+    {
+      "path": "src/lib/geo_pack_names.ts",
+      "sameAsPhaseA": true,
+      "sha256": "127283980c4a4f7b6e4efd94cf60e27410a34b19689998e6bbd61294c46dd314"
+    },
+    {
+      "path": "src/lib/geo_pack_page.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c7ace0a645fb18fe11d1443daa1695855a07ca08ad9332ffcc0b00bc6762c0ff"
+    },
+    {
+      "path": "src/lib/geo_packs.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ca01316a9554b0a48abce7bf10f8e42d53be79c8d6f847a38bf85161499d1f04"
+    },
+    {
+      "path": "src/lib/geo_release.ts",
+      "sameAsPhaseA": true,
+      "sha256": "b4d6e6524183189dd711d2e249cd4c104532aba3e4793ca31520412ce8dcecfd"
+    },
+    {
+      "path": "src/lib/geo_suggest.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ff9c189a008059858cdf9825e2496382a7d6bd0d6cd1b7020d58287d4d538634"
+    },
+    {
+      "path": "src/lib/geo_sync.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a1ec569a8669086634efab89cf951014981f2ce08eb8854b9a97a42bea530e56"
+    },
+    {
+      "path": "src/lib/housekeeping.ts",
+      "sameAsPhaseA": true,
+      "sha256": "efb9c46e7133c87a2e2c1a78d08ff8cc11284a577b839a5a58c71fdddc92b60b"
+    },
+    {
+      "path": "src/lib/i18n.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ff83aa2f46e2190b332f6116a28585c38e3068298993db0f8fcfd0b26fb2d950"
+    },
+    {
+      "path": "src/lib/ical.ts",
+      "sameAsPhaseA": true,
+      "sha256": "0c2839cd88e0e4e50bf8bcb81bcec35ee1d331859a20247015e4b10ec98cf477"
+    },
+    {
+      "path": "src/lib/ics_import.ts",
+      "sameAsPhaseA": true,
+      "sha256": "29287420b9e5fc8ae6084f310f6b8c79bf520c2ab42f2a6c3b4a9a9b5ee90cb2"
+    },
+    {
+      "path": "src/lib/ics_limits.ts",
+      "sameAsPhaseA": true,
+      "sha256": "8ee6a8cd8391716e4608b2e1aaece242d030507fce620d2bf2fc9bc5210e9193"
+    },
+    {
+      "path": "src/lib/identities.ts",
+      "sameAsPhaseA": true,
+      "sha256": "126bd807f76072ca8a960999991a145300bec2e3379a836c676df6556d9c7e5a"
+    },
+    {
+      "path": "src/lib/ids.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c03f3e7552ce49bea6500b56e18daa4c5b6724a6cf5e62184f6e4a7ebbe897ed"
+    },
+    {
+      "path": "src/lib/invitations.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c0cb7f5d39718cb09b896a91a4609dde21afaff73696a6d4f96b95e160df789a"
+    },
+    {
+      "path": "src/lib/invite_notify.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9f2bcd1f319cd809c1c3f5be93c336c2bab7c6b1c3f3f691a59aa64a784f1e30"
+    },
+    {
+      "path": "src/lib/ios_announcement.ts",
+      "sameAsPhaseA": true,
+      "sha256": "31d0458cf5b6dd5c42272edcf3b776033765a39f613675d4fc84e26e11edc570"
+    },
+    {
+      "path": "src/lib/login_alert.ts",
+      "sameAsPhaseA": true,
+      "sha256": "4d396f5d67f09c82a2c6dff975a3208b957fcedfe64d7749a38899f32e3d0e71"
+    },
+    {
+      "path": "src/lib/login_history.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c961f4c72b3fb4c40104bbd0f505b05c4cf20623fe4bc3ee1ca7474105ac4be2"
+    },
+    {
+      "path": "src/lib/login_lockout.ts",
+      "sameAsPhaseA": true,
+      "sha256": "1f05798b516c3a6a1e4d054f4d6ffba5ac6c2c1208918547f2a96e8e0968f4d5"
+    },
+    {
+      "path": "src/lib/login_risk.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ba31894d11286b3e452ea38cd2012b3dfa116f0c9717f7edfedc8a220af71298"
+    },
+    {
+      "path": "src/lib/mailer.ts",
+      "sameAsPhaseA": true,
+      "sha256": "0ec87ec0c00e0e592fa2169b71eb7205db78064450adcd87cedb5650962a2e94"
+    },
+    {
+      "path": "src/lib/mfa.ts",
+      "sameAsPhaseA": true,
+      "sha256": "4565c021d5baf293390ace0596afdd16b3d40ebb8c5ff200ba838a389b62ca26"
+    },
+    {
+      "path": "src/lib/nl_parse.ts",
+      "sameAsPhaseA": true,
+      "sha256": "fd004c5a5565d4bd513d36a8291ba133a8dc79ac60f43562f6ba0c9c2365003e"
+    },
+    {
+      "path": "src/lib/nl_vocab.ts",
+      "sameAsPhaseA": true,
+      "sha256": "5837cdcc57c9d1fd9bfdca6035256e6189c5652b99994fd44ce9c46769d5d0a9"
+    },
+    {
+      "path": "src/lib/notifications.ts",
+      "sameAsPhaseA": true,
+      "sha256": "0600f9266b2386b8b99bc15acd7cc33de1d1fe5cff3bcdb2a677b705bf634329"
+    },
+    {
+      "path": "src/lib/oauth_server.ts",
+      "sameAsPhaseA": true,
+      "sha256": "2789e1765bcb40a37f5ed5aec21ee8a592b0b9287259865b4bf55b9c67e42e0a"
+    },
+    {
+      "path": "src/lib/password.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ac340ac40d45c565eb6441cc4e0624ba767e6cd0a13b531541157a2dc3df79f3"
+    },
+    {
+      "path": "src/lib/password_reset.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ff6f68483d59839699b10ec88e4cac8817e21fca17c3256c7a6cec37ff28de1c"
+    },
+    {
+      "path": "src/lib/push.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c809bcb857e7bafd1e048dd5a062c8be70db894f92f68e84a970974742f3ef51"
+    },
+    {
+      "path": "src/lib/rate_limit_store.ts",
+      "sameAsPhaseA": true,
+      "sha256": "3b8453d2656ececb7e896c680e3170ec801ca4d3144affa0f6d353a2aff539fa"
+    },
+    {
+      "path": "src/lib/reminder_triggers.ts",
+      "sameAsPhaseA": true,
+      "sha256": "3ec30bd48d3f62ac83bad51270d2419c74ead6957ec2e9158d9b98f0677f9629"
+    },
+    {
+      "path": "src/lib/reminders.ts",
+      "sameAsPhaseA": true,
+      "sha256": "057885c55b1fdff64395d76d8a3625cf2eb32881445bd00f65fa3abbe990a4ff"
+    },
+    {
+      "path": "src/lib/reply_guard.ts",
+      "sameAsPhaseA": true,
+      "sha256": "2440a58b018b378c8716601216940c438527c87d9108d61d2b0f88536b13cd3f"
+    },
+    {
+      "path": "src/lib/return_to.ts",
+      "sameAsPhaseA": true,
+      "sha256": "146768cfc49c79f9e70c8d377d1573cab541971293889c83bc805d5758eb2efa"
+    },
+    {
+      "path": "src/lib/rollout.ts",
+      "sameAsPhaseA": true,
+      "sha256": "31550a6519d71044020349a4fdaad92e97576f5854bb9a827ff2f2318cea8e0f"
+    },
+    {
+      "path": "src/lib/rrule_expand.ts",
+      "sameAsPhaseA": true,
+      "sha256": "50181491eab5bdc880770178ad9b97c38d4d71af87f17a367d42f65c1086afed"
+    },
+    {
+      "path": "src/lib/scoped_series_edit.ts",
+      "sameAsPhaseA": true,
+      "sha256": "1b5722258382177c0be96546655bfba4a39dd24a436c2e6f905d86e2d8df8aaf"
+    },
+    {
+      "path": "src/lib/script_json.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9697bc79eac82a77ed246f6ff418195f99a73328b645c8b7e5ab57b2aeb7ebb5"
+    },
+    {
+      "path": "src/lib/search_query.ts",
+      "sameAsPhaseA": true,
+      "sha256": "58d5fc7c40d2eed490fc0061f531ba8b259acf42da4d4bfec358eae867d5d17b"
+    },
+    {
+      "path": "src/lib/security_events.ts",
+      "sameAsPhaseA": true,
+      "sha256": "acb2a76a90788509ad0c0f4d82188e13763de2051064e1d09a2e50e0a946582c"
+    },
+    {
+      "path": "src/lib/security_inbox.ts",
+      "sameAsPhaseA": true,
+      "sha256": "cec4c89d35cfedbb393d5087da86339fddaaa1e7c22a5b6b359c71800a48181b"
+    },
+    {
+      "path": "src/lib/self_update.ts",
+      "sameAsPhaseA": true,
+      "sha256": "f06d0670e4076f152c7060760c34c3a200ba2233d556b6eb0c47789ebb8dcaca"
+    },
+    {
+      "path": "src/lib/series_edit.ts",
+      "sameAsPhaseA": true,
+      "sha256": "4305436074c6275b4f909d3b16e9e5b3c42d6ec8bb842e8c8be6d0e2732636b3"
+    },
+    {
+      "path": "src/lib/session.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6870ace20078c222a9bafc5781382b89b04902b5aca80dfc2218db129b833c63"
+    },
+    {
+      "path": "src/lib/shopping_lists.ts",
+      "sameAsPhaseA": true,
+      "sha256": "b1534a6fbea6797f53501f4b781fc2431b0c11860387dd73e03c24d16b8bc0a2"
+    },
+    {
+      "path": "src/lib/signup_invite.ts",
+      "sameAsPhaseA": true,
+      "sha256": "db1c5a0df2996c0bd4dc1fc44d6f3b21cc1dafd9475b0a97778870d90e71cd9c"
+    },
+    {
+      "path": "src/lib/site_settings.ts",
+      "sameAsPhaseA": true,
+      "sha256": "f7a403daeb8445cf9137b2a5a993c9208f6de04ea0bf680c69d21f1c2f6243df"
+    },
+    {
+      "path": "src/lib/sso.ts",
+      "sameAsPhaseA": true,
+      "sha256": "491e05840e7da1c773b46d2e9ecd49f54002dda28b0f93b5922a7c40f96b22f0"
+    },
+    {
+      "path": "src/lib/sso_providers.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6e64589beb7ebfbe2fb5f8f690220e4dcd756e3281999542f28a890313672765"
+    },
+    {
+      "path": "src/lib/ssrf_guard.ts",
+      "sameAsPhaseA": true,
+      "sha256": "2405738e798c5b9293f6c3a51c386c18332761bca8594afd3da02b74ed2a4646"
+    },
+    {
+      "path": "src/lib/sync_push.ts",
+      "sameAsPhaseA": true,
+      "sha256": "5fcccd1f1c590cf52386059f5ca38ca80d88a719a167431de2f5aab2c39082fb"
+    },
+    {
+      "path": "src/lib/time_proposals.ts",
+      "sameAsPhaseA": true,
+      "sha256": "87dcc8ceee4f4cdd51fe1f356e7bdd394c6c97dbec9eaa1ab54a0e32579bbb00"
+    },
+    {
+      "path": "src/lib/timezones.ts",
+      "sameAsPhaseA": true,
+      "sha256": "17d4eb7e69c0f24bff7ea97555d4ae3a86ba621f0ccccb8d18bbd5e2dd064833"
+    },
+    {
+      "path": "src/lib/tls.ts",
+      "sameAsPhaseA": true,
+      "sha256": "29a28b217f61e00dd3ce44d7bfe4cd9c486c7970fe81b4594f3d1360ef395b21"
+    },
+    {
+      "path": "src/lib/token_idle_reminders.ts",
+      "sameAsPhaseA": true,
+      "sha256": "cc2e44575bd9c6cd29204ea1a1a49005a7e8d476411e934eaad90fcaa340fdd7"
+    },
+    {
+      "path": "src/lib/user_state.ts",
+      "sameAsPhaseA": true,
+      "sha256": "588eaac5bdb84bae4e5b016dc6e07f1773f1e70d37708913e7a821a8cd5e4973"
+    },
+    {
+      "path": "src/lib/user_theme.ts",
+      "sameAsPhaseA": true,
+      "sha256": "ed2052c093049ab2e47c2ed7336818a16c761d1fa751b472a418d2a1478415b1"
+    },
+    {
+      "path": "src/lib/webauthn.ts",
+      "sameAsPhaseA": true,
+      "sha256": "919e4179e29d166cdcdd8b3f32c36b0031643f8f8864d31bdf16d9dc003746f2"
+    },
+    {
+      "path": "src/lib/webhooks.ts",
+      "sameAsPhaseA": true,
+      "sha256": "64cdd0edc130baa1123cf4447743dc4923acfc5ff8ad92b16182969e8b160a94"
+    },
+    {
+      "path": "src/lib/zoned_time.ts",
+      "sameAsPhaseA": true,
+      "sha256": "141144d5db58123ee2969f0ee47808ed7e647776e6d21dfc2043c770f6d2ecbf"
+    },
+    {
+      "path": "src/routes/accounts.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a4f7a1d8d7cfcda9e7db2f4a72006eec8be69a097a14d236dfbe443c4e614c82"
+    },
+    {
+      "path": "src/routes/auth.ts",
+      "sameAsPhaseA": true,
+      "sha256": "6d478c535c33e86e30f0238a67680c6e64107bb8337f07af9d01ac81e7cc8c55"
+    },
+    {
+      "path": "src/routes/booking.ts",
+      "sameAsPhaseA": true,
+      "sha256": "232a673db1de9aabc0bf62a437dfde5cbe539e53933513352e8aae33fe83fc06"
+    },
+    {
+      "path": "src/routes/calendar_sync.ts",
+      "sameAsPhaseA": true,
+      "sha256": "360ccff71c1768faf6ead824f90a327838c20271f6137bb8ed4025131ac44bf6"
+    },
+    {
+      "path": "src/routes/calendars.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a384c65cc09be9139ba6dabd50ead1057567dfac55c87e43774467d31b8ffc54"
+    },
+    {
+      "path": "src/routes/devices.ts",
+      "sameAsPhaseA": true,
+      "sha256": "edfc020d90bb643c22a7a30bf956577396b967341f461413d2802157dd36b831"
+    },
+    {
+      "path": "src/routes/events.ts",
+      "sameAsPhaseA": true,
+      "sha256": "8db3e54d9a1cb7448ea859595e6333c757d2e99f309947e658e0ccef594ef810"
+    },
+    {
+      "path": "src/routes/export.ts",
+      "sameAsPhaseA": true,
+      "sha256": "006d745fd21a43dd27835f3ed24248b4ba51eb40527cb1de1436bf03d12f280e"
+    },
+    {
+      "path": "src/routes/geo.ts",
+      "sameAsPhaseA": true,
+      "sha256": "a6d6379eb18c7b28aa0e082662dd04e1192c3faba88f45c1072f44107bce7459"
+    },
+    {
+      "path": "src/routes/geo_sync.ts",
+      "sameAsPhaseA": true,
+      "sha256": "9773860a1f8c7ba587b58dac26297390f0f360f3438b80f5709fdcbfb3e71007"
+    },
+    {
+      "path": "src/routes/ics.ts",
+      "sameAsPhaseA": true,
+      "sha256": "2b9e59f94dd52ee0dd26f4988d4bc7f66f92aefe7141a79fdcf69d2a47c9ea7f"
+    },
+    {
+      "path": "src/routes/import.ts",
+      "sameAsPhaseA": true,
+      "sha256": "29ef01c4e185fc153816cdb58cf3b3f88dce0e8ef6c1c07fd638bce010e88555"
+    },
+    {
+      "path": "src/routes/notifications.ts",
+      "sameAsPhaseA": true,
+      "sha256": "d30e1cfccd7d1b58da79ac58712fe651637c016e322a96f153d6b4ac1761862e"
+    },
+    {
+      "path": "src/routes/push.ts",
+      "sameAsPhaseA": true,
+      "sha256": "7f7d9a80a5ba4fb0463a62c6cc2fcc71f72d8dd23fc8fa1cc397fe2299b3c691"
+    },
+    {
+      "path": "src/routes/search.ts",
+      "sameAsPhaseA": true,
+      "sha256": "8cdc9e930afcb91be3396a8705f923f4e1b8d6c396e676a4f4b42eb770ad2084"
+    },
+    {
+      "path": "src/routes/shopping_lists.ts",
+      "sameAsPhaseA": true,
+      "sha256": "8eba6d4773900fdb6cc75f3e67314047b58d46f5482a145f7203bbc894f03a91"
+    },
+    {
+      "path": "src/routes/subscriptions.ts",
+      "sameAsPhaseA": true,
+      "sha256": "f2958a9a7718784d0a2672e2121dfc83ed8b053dcf37b8804b08bb509ec84399"
+    },
+    {
+      "path": "src/server.ts",
+      "sameAsPhaseA": true,
+      "sha256": "c8158c1fed0587a0c5e77279a503672e13e6c94a34fe65fd8950a5989905fb51"
+    },
+    {
+      "path": "src/web/index.ts",
+      "sameAsPhaseA": true,
+      "sha256": "af2903d3e117fc71088f5534d8f96499d25ae47e4cf06c4bccc701919674f117"
+    },
+    {
+      "path": "src/web/admin.ts",
+      "sameAsPhaseA": true,
+      "sha256": "39c10f8b839c798440cedf494bd4c5fb8ea144e550c0e7c211738e0d4e05ed74"
+    },
+    {
+      "path": "src/web/tangyou.ts",
+      "sameAsPhaseA": true,
+      "sha256": "cbf5a9ab76732c40e2d3f4dd9e816e0cad11df62688774486e6926e099b141dd"
+    },
+    {
+      "path": "src/views/layout.ejs",
+      "sameAsPhaseA": true,
+      "sha256": "7b8e89f7f6154e795a673110cb96b823cd77b24e2d7fff2c6dc992b7cf3dbdb1"
+    },
+    {
+      "path": "src/styles/input.css",
+      "sameAsPhaseA": true,
+      "sha256": "86a0e1b0b178b64af4470014fcccd30a7fcbbe58ca1206e1f2080136f711336d"
+    },
+    {
+      "path": "src/public/reading-preferences.js",
+      "sameAsPhaseA": true,
+      "sha256": "fe78aa59b6b1590a79f98f2bf9651cecd350b8aa0f128f3f6e90f237c406d905"
+    },
+    {
+      "path": "src/public/tangyou-dates.js",
+      "sameAsPhaseA": true,
+      "sha256": "46420ad2d573a77edc889e743c6179f8873d6c81acf742eb5c7b511a753c18f1"
+    },
+    {
+      "path": "src/public/calendar-app.js",
+      "sameAsPhaseA": true,
+      "sha256": "36b320963e2f3bad8a44f2ea50fef53996b8d038e1ce6535779380e18df009df"
+    },
+    {
+      "path": "src/public/event-store.js",
+      "sameAsPhaseA": true,
+      "sha256": "4d4f31e73e16dbc4c0bcc00bee571a6fc9d45fe549dc806dbce9bb7ac9604b4c"
+    }
+  ]
+}

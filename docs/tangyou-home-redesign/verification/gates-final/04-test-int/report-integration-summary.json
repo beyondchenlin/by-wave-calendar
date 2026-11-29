@@ -1,0 +1,67 @@
+{
+  "sourceReport": "D:\\demo1\\by-wave-calendar\\.local\\verification\\home-redesign\\gates-final\\04-test-int\\reports\\vitest-integration-6cf0420c-bbd3-4aac-bd86-26edd2d39455.json",
+  "sourceReportSha256": "154adc7bd3b97a764b18827f4c516a81d012f2be9dd77a178360bab0b20ad133",
+  "sourceReportBytes": 366774,
+  "success": true,
+  "counts": {
+    "total": 1023,
+    "passed": 1017,
+    "failed": 0,
+    "skipped": 6,
+    "todo": 0
+  },
+  "fileCounts": {
+    "total": 108,
+    "passed": 105,
+    "failed": 0,
+    "skipped": 3
+  },
+  "reporterSuiteCounts": {
+    "numTotalTestSuites": 346,
+    "numPassedTestSuites": 346,
+    "numFailedTestSuites": 0,
+    "numPendingTestSuites": 0
+  },
+  "reporterSuiteCountNote": "报告中的套件计数包含嵌套描述组，不等于实际测试文件数；文件数由测试文件明细逐个计算。",
+  "caseIdentityAndStatusSha256": "49fbec626892470af70c4cd5ae08676b2b1424db5aba859c1a3d50bb76d28769",
+  "duplicateDisplayNamesDisambiguatedByOccurrence": 0,
+  "skippedTests": [
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench debug: dump browser log + resources for landing and calendar",
+      "title": "debug: dump browser log + resources for landing and calendar",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench interactions: views, event click, drag, loader failure state",
+      "title": "interactions: views, event click, drag, loader failure state",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/bundle_bench.int.test.ts",
+      "fullName": "calendar bundle bench measures pages before/after the calendar bundle split",
+      "title": "measures pages before/after the calendar bundle split",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/load_speed_bench.int.test.ts",
+      "fullName": "load speed bench reports baselines",
+      "title": "reports baselines",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/sync_bench.int.test.ts",
+      "fullName": "sync bench — CalDAV reports CalDAV baselines",
+      "title": "reports CalDAV baselines",
+      "status": "skipped"
+    },
+    {
+      "file": "test/integration/sync_bench.int.test.ts",
+      "fullName": "sync bench — API 同步序列 reports API sync baselines",
+      "title": "reports API sync baselines",
+      "status": "skipped"
+    }
+  ],
+  "failedTests": []
+}

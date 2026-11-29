@@ -1,0 +1,11 @@
+{
+  "abortedProcess": 55544,
+  "status": "interrupted",
+  "unitCommandExit": 1,
+  "unitTestsStarted": false,
+  "reason": "Source changed while creating test snapshot",
+  "staleReportDate": "2026-11-28T10:24:00+08:00",
+  "parsedOldTestCountsInvalid": true,
+  "sourceProtectionUnchanged": true,
+  "replacementEvidenceDirectory": "gates-617adcb2-7c91f4"
+}

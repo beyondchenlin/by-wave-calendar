@@ -1,0 +1,7398 @@
+{
+  "assetVersion": "bb200992f5648031",
+  "issues": [],
+  "cases": [
+    {
+      "name": "mobile-360-140-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1010.53125,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 889.265625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1539,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 322.609375,
+          "width": 78.390625,
+          "x": 244.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1280.578125,
+          "height": 165.609375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 1114.96875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 740.984375,
+          "height": 527.265625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1010.53125,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 889.265625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 96.765625
+        },
+        "calendarLink": {
+          "bottom": 1341.890625,
+          "height": 48,
+          "right": 329,
+          "width": 101.921875,
+          "x": 227.078125,
+          "y": 1293.890625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 294
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-140-dark-top.jpg"
+    },
+    {
+      "name": "mobile-360-140-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.53125,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 194.265625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1539,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 322.609375,
+          "width": 78.390625,
+          "x": 244.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.578125,
+          "height": 165.609375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 419.96875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 45.984375,
+          "height": 527.265625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -481.28125
+        },
+        "scale": "140",
+        "scrollWidth": 345,
+        "scrollY": 695,
+        "selected": {
+          "bottom": 315.53125,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 194.265625
+        },
+        "sidebar": {
+          "bottom": -615.75,
+          "height": 79.25,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -695
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 96.765625
+        },
+        "calendarLink": {
+          "bottom": 646.890625,
+          "height": 48,
+          "right": 329,
+          "width": 101.921875,
+          "x": 227.078125,
+          "y": 598.890625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 294
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-140-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-140-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 934.40625,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 813.140625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1463,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 352.609375,
+          "width": 78.390625,
+          "x": 274.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1204.453125,
+          "height": 165.609375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 1038.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 664.859375,
+          "height": 451.140625,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 934.40625,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 813.140625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 1265.765625,
+          "height": 48,
+          "right": 359,
+          "width": 101.921875,
+          "x": 257.078125,
+          "y": 1217.765625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 324
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-140-dark-top.jpg"
+    },
+    {
+      "name": "mobile-390-140-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.40625,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 194.140625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1463,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 352.609375,
+          "width": 78.390625,
+          "x": 274.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.453125,
+          "height": 165.609375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 419.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 45.859375,
+          "height": 451.140625,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -405.28125
+        },
+        "scale": "140",
+        "scrollWidth": 375,
+        "scrollY": 619,
+        "selected": {
+          "bottom": 315.40625,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 194.140625
+        },
+        "sidebar": {
+          "bottom": -539.75,
+          "height": 79.25,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -619
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 646.765625,
+          "height": 48,
+          "right": 359,
+          "width": 101.921875,
+          "x": 257.078125,
+          "y": 598.765625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 324
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-140-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-140-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 901.921875,
+          "height": 121.265625,
+          "right": 389.703125,
+          "width": 476.3125,
+          "x": -86.609375,
+          "y": 780.65625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1430,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 392.609375,
+          "width": 78.390625,
+          "x": 314.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1171.96875,
+          "height": 165.609375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 1006.359375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 632.375,
+          "height": 418.65625,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 901.921875,
+          "height": 121.265625,
+          "right": 321.515625,
+          "width": 67.1875,
+          "x": 254.328125,
+          "y": 780.65625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 1233.28125,
+          "height": 48,
+          "right": 399,
+          "width": 101.921875,
+          "x": 297.078125,
+          "y": 1185.28125
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 112,
+          "scrollWidth": 476,
+          "width": 364
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-140-dark-top.jpg"
+    },
+    {
+      "name": "mobile-430-140-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.921875,
+          "height": 121.265625,
+          "right": 389.703125,
+          "width": 476.3125,
+          "x": -86.609375,
+          "y": 194.65625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1430,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 392.609375,
+          "width": 78.390625,
+          "x": 314.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.96875,
+          "height": 165.609375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 420.359375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 46.375,
+          "height": 418.65625,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": -372.28125
+        },
+        "scale": "140",
+        "scrollWidth": 415,
+        "scrollY": 586,
+        "selected": {
+          "bottom": 315.921875,
+          "height": 121.265625,
+          "right": 321.515625,
+          "width": 67.1875,
+          "x": 254.328125,
+          "y": 194.65625
+        },
+        "sidebar": {
+          "bottom": -506.75,
+          "height": 79.25,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -586
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 647.28125,
+          "height": 48,
+          "right": 399,
+          "width": 101.921875,
+          "x": 297.078125,
+          "y": 599.28125
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 112,
+          "scrollWidth": 476,
+          "width": 364
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-140-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-140-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 722.296875,
+          "height": 121.265625,
+          "right": 763.609375,
+          "width": 742.21875,
+          "x": 21.390625,
+          "y": 601.03125
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1179,
+        "fab": {
+          "bottom": 896.609375,
+          "height": 78.390625,
+          "right": 762.609375,
+          "width": 78.390625,
+          "x": 684.21875,
+          "y": 818.21875
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 920.125,
+          "height": 103.390625,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 816.734375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 80.46875,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 919.53125
+        },
+        "next": {
+          "bottom": 499.296875,
+          "height": 309.578125,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 189.71875
+        },
+        "scale": "140",
+        "scrollWidth": 785,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 722.296875,
+          "height": 121.265625,
+          "right": 657.421875,
+          "width": 105.171875,
+          "x": 552.25,
+          "y": 601.03125
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 981.4375,
+          "height": 48,
+          "right": 773,
+          "width": 101.921875,
+          "x": 671.078125,
+          "y": 933.4375
+        },
+        "dateWidths": [
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 742,
+          "width": 742
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-140-dark-top.jpg"
+    },
+    {
+      "name": "mobile-800-140-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 543.296875,
+          "height": 121.265625,
+          "right": 763.609375,
+          "width": 742.21875,
+          "x": 21.390625,
+          "y": 422.03125
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1179,
+        "fab": {
+          "bottom": 896.609375,
+          "height": 78.390625,
+          "right": 762.609375,
+          "width": 78.390625,
+          "x": 684.21875,
+          "y": 818.21875
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 741.125,
+          "height": 103.390625,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 637.734375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 80.46875,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 919.53125
+        },
+        "next": {
+          "bottom": 320.296875,
+          "height": 309.578125,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 10.71875
+        },
+        "scale": "140",
+        "scrollWidth": 785,
+        "scrollY": 179,
+        "selected": {
+          "bottom": 543.296875,
+          "height": 121.265625,
+          "right": 657.421875,
+          "width": 105.171875,
+          "x": 552.25,
+          "y": 422.03125
+        },
+        "sidebar": {
+          "bottom": -99.75,
+          "height": 79.25,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": -179
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 802.4375,
+          "height": 48,
+          "right": 773,
+          "width": 101.921875,
+          "x": 671.078125,
+          "y": 754.4375
+        },
+        "dateWidths": [
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 742,
+          "width": 742
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-140-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-360-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 875.8125,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 763.09375
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1376,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 324.203125,
+          "width": 72.796875,
+          "x": 251.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1127.8125,
+          "height": 153.875,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 973.9375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 621.6875,
+          "height": 419.140625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 875.8125,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 763.09375
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 89.84375
+        },
+        "calendarLink": {
+          "bottom": 1188.1875,
+          "height": 48,
+          "right": 329,
+          "width": 94.828125,
+          "x": 234.171875,
+          "y": 1140.1875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 295
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-130-dark-top.jpg"
+    },
+    {
+      "name": "mobile-360-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 343.8125,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 231.09375
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1376,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 324.203125,
+          "width": 72.796875,
+          "x": 251.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 595.8125,
+          "height": 153.875,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 441.9375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 89.6875,
+          "height": 419.140625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -329.453125
+        },
+        "scale": "130",
+        "scrollWidth": 345,
+        "scrollY": 532,
+        "selected": {
+          "bottom": 343.8125,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 231.09375
+        },
+        "sidebar": {
+          "bottom": -456,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -532
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 89.84375
+        },
+        "calendarLink": {
+          "bottom": 656.1875,
+          "height": 48,
+          "right": 329,
+          "width": 94.828125,
+          "x": 234.171875,
+          "y": 608.1875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 295
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-130-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 732.953125
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1346,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 354.203125,
+          "width": 72.796875,
+          "x": 281.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1097.671875,
+          "height": 153.875,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 943.796875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 591.546875,
+          "height": 389,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 732.953125
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 1158.046875,
+          "height": 48,
+          "right": 359,
+          "width": 94.828125,
+          "x": 264.171875,
+          "y": 1110.046875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 325
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-130-dark-top.jpg"
+    },
+    {
+      "name": "mobile-390-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 343.671875,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 230.953125
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1346,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 354.203125,
+          "width": 72.796875,
+          "x": 281.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 595.671875,
+          "height": 153.875,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 441.796875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 89.546875,
+          "height": 389,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -299.453125
+        },
+        "scale": "130",
+        "scrollWidth": 375,
+        "scrollY": 502,
+        "selected": {
+          "bottom": 343.671875,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 230.953125
+        },
+        "sidebar": {
+          "bottom": -426,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -502
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 656.046875,
+          "height": 48,
+          "right": 359,
+          "width": 94.828125,
+          "x": 264.171875,
+          "y": 608.046875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 325
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-130-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 389.53125,
+          "width": 442.734375,
+          "x": -53.203125,
+          "y": 732.953125
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1314,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 394.203125,
+          "width": 72.796875,
+          "x": 321.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1066.484375,
+          "height": 122.6875,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 943.796875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 591.546875,
+          "height": 389,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 326.140625,
+          "width": 62.390625,
+          "x": 263.75,
+          "y": 732.953125
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 1126.859375,
+          "height": 48,
+          "right": 399,
+          "width": 94.828125,
+          "x": 304.171875,
+          "y": 1078.859375
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 78,
+          "scrollWidth": 443,
+          "width": 365
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-130-dark-top.jpg"
+    },
+    {
+      "name": "mobile-430-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 375.671875,
+          "height": 112.71875,
+          "right": 389.53125,
+          "width": 442.734375,
+          "x": -53.203125,
+          "y": 262.953125
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1314,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 394.203125,
+          "width": 72.796875,
+          "x": 321.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 596.484375,
+          "height": 122.6875,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 473.796875
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 121.546875,
+          "height": 389,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": -267.453125
+        },
+        "scale": "130",
+        "scrollWidth": 415,
+        "scrollY": 470,
+        "selected": {
+          "bottom": 375.671875,
+          "height": 112.71875,
+          "right": 326.140625,
+          "width": 62.390625,
+          "x": 263.75,
+          "y": 262.953125
+        },
+        "sidebar": {
+          "bottom": -394,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -470
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 656.859375,
+          "height": 48,
+          "right": 399,
+          "width": 94.828125,
+          "x": 304.171875,
+          "y": 608.859375
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 78,
+          "scrollWidth": 443,
+          "width": 365
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-130-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 676.890625,
+          "height": 112.71875,
+          "right": 764.203125,
+          "width": 743.40625,
+          "x": 20.796875,
+          "y": 564.171875
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1110,
+        "fab": {
+          "bottom": 900.203125,
+          "height": 72.796875,
+          "right": 764.203125,
+          "width": 72.796875,
+          "x": 691.40625,
+          "y": 827.40625
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 861.125,
+          "height": 96.109375,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 765.015625
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 78.65625,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 921.34375
+        },
+        "next": {
+          "bottom": 466.265625,
+          "height": 287.71875,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 178.546875
+        },
+        "scale": "130",
+        "scrollWidth": 785,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 676.890625,
+          "height": 112.71875,
+          "right": 657.859375,
+          "width": 105.34375,
+          "x": 552.515625,
+          "y": 564.171875
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 921.5,
+          "height": 48,
+          "right": 773,
+          "width": 94.828125,
+          "x": 678.171875,
+          "y": 873.5
+        },
+        "dateWidths": [
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 743,
+          "width": 743
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-130-dark-top.jpg"
+    },
+    {
+      "name": "mobile-800-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 566.890625,
+          "height": 112.71875,
+          "right": 764.203125,
+          "width": 743.40625,
+          "x": 20.796875,
+          "y": 454.171875
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1110,
+        "fab": {
+          "bottom": 900.203125,
+          "height": 72.796875,
+          "right": 764.203125,
+          "width": 72.796875,
+          "x": 691.40625,
+          "y": 827.40625
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 751.125,
+          "height": 96.109375,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 655.015625
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 78.65625,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 921.34375
+        },
+        "next": {
+          "bottom": 356.265625,
+          "height": 287.71875,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 68.546875
+        },
+        "scale": "130",
+        "scrollWidth": 785,
+        "scrollY": 110,
+        "selected": {
+          "bottom": 566.890625,
+          "height": 112.71875,
+          "right": 657.859375,
+          "width": 105.34375,
+          "x": 552.515625,
+          "y": 454.171875
+        },
+        "sidebar": {
+          "bottom": -34,
+          "height": 76,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": -110
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 811.5,
+          "height": 48,
+          "right": 773,
+          "width": 94.828125,
+          "x": 678.171875,
+          "y": 763.5
+        },
+        "dateWidths": [
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 743,
+          "width": 743
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-130-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1024-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 973.671875,
+          "width": 839.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 966.390625,
+          "width": 825,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 976.796875,
+          "width": 401.125,
+          "x": 575.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 523.75,
+          "height": 389,
+          "right": 543.484375,
+          "width": 423.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1009,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 852.6875,
+          "width": 113.703125,
+          "x": 738.984375,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 966.390625,
+          "width": 94.828125,
+          "x": 871.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          113.703125,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 840,
+          "width": 840
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-130-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1024-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 973.671875,
+          "width": 839.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 966.390625,
+          "width": 825,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 976.796875,
+          "width": 401.125,
+          "x": 575.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": 44.75,
+          "height": 389,
+          "right": 543.484375,
+          "width": 423.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1009,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 852.6875,
+          "width": 113.703125,
+          "x": 738.984375,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 966.390625,
+          "width": 94.828125,
+          "x": 871.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          113.703125,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 840,
+          "width": 840
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-130-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1280-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1229.671875,
+          "width": 1095.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 1222.390625,
+          "width": 1081,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 1232.796875,
+          "width": 529.125,
+          "x": 703.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 462.1875,
+          "height": 327.4375,
+          "right": 671.484375,
+          "width": 551.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1265,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1072.125,
+          "width": 150.28125,
+          "x": 921.84375,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 1222.390625,
+          "width": 94.828125,
+          "x": 1127.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1096,
+          "width": 1096
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-130-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1280-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1229.671875,
+          "width": 1095.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 1222.390625,
+          "width": 1081,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 1232.796875,
+          "width": 529.125,
+          "x": 703.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": -16.8125,
+          "height": 327.4375,
+          "right": 671.484375,
+          "width": 551.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1265,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1072.125,
+          "width": 150.28125,
+          "x": 921.84375,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 1222.390625,
+          "width": 94.828125,
+          "x": 1127.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1096,
+          "width": 1096
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-130-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1440-130-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1389.671875,
+          "width": 1255.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 1382.390625,
+          "width": 1241,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 1392.796875,
+          "width": 609.125,
+          "x": 783.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 462.1875,
+          "height": 327.4375,
+          "right": 751.484375,
+          "width": 631.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1425,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1209.265625,
+          "width": 173.140625,
+          "x": 1036.125,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 1382.390625,
+          "width": 94.828125,
+          "x": 1287.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          173.125,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1256,
+          "width": 1256
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-130-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1440-130-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1389.671875,
+          "width": 1255.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 1382.390625,
+          "width": 1241,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 1392.796875,
+          "width": 609.125,
+          "x": 783.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": -16.8125,
+          "height": 327.4375,
+          "right": 751.484375,
+          "width": 631.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1425,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1209.265625,
+          "width": 173.140625,
+          "x": 1036.125,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 1382.390625,
+          "width": 94.828125,
+          "x": 1287.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          173.125,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1256,
+          "width": 1256
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-130-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1024-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 968.21875,
+          "height": 192,
+          "right": 981.609375,
+          "width": 878.21875,
+          "x": 103.390625,
+          "y": 776.21875
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1238,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1147.234375,
+          "height": 74.4375,
+          "right": 976,
+          "width": 867,
+          "x": 109,
+          "y": 1072.796875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 457.390625,
+          "height": 290.109375,
+          "right": 984,
+          "width": 424.5,
+          "x": 559.5,
+          "y": 167.28125
+        },
+        "nav": null,
+        "next": {
+          "bottom": 356.734375,
+          "height": 252.84375,
+          "right": 534.5,
+          "width": 442.5,
+          "x": 92,
+          "y": 103.890625
+        },
+        "scale": "100",
+        "scrollWidth": 1009,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 968.21875,
+          "height": 192,
+          "right": 855.34375,
+          "width": 120.671875,
+          "x": 734.671875,
+          "y": 776.21875
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 76,
+          "width": 76,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1204.75,
+          "height": 48,
+          "right": 976,
+          "width": 73.40625,
+          "x": 902.59375,
+          "y": 1156.75
+        },
+        "dateWidths": [
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 878,
+          "width": 878
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-100-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1024-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 730.21875,
+          "height": 192,
+          "right": 981.609375,
+          "width": 878.21875,
+          "x": 103.390625,
+          "y": 538.21875
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1238,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 909.234375,
+          "height": 74.4375,
+          "right": 976,
+          "width": 867,
+          "x": 109,
+          "y": 834.796875
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 219.390625,
+          "height": 290.109375,
+          "right": 984,
+          "width": 424.5,
+          "x": 559.5,
+          "y": -70.71875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 118.734375,
+          "height": 252.84375,
+          "right": 534.5,
+          "width": 442.5,
+          "x": 92,
+          "y": -134.109375
+        },
+        "scale": "100",
+        "scrollWidth": 1009,
+        "scrollY": 238,
+        "selected": {
+          "bottom": 730.21875,
+          "height": 192,
+          "right": 855.34375,
+          "width": 120.671875,
+          "x": 734.671875,
+          "y": 538.21875
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 76,
+          "width": 76,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 966.75,
+          "height": 48,
+          "right": 976,
+          "width": 73.40625,
+          "x": 902.59375,
+          "y": 918.75
+        },
+        "dateWidths": [
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 878,
+          "width": 878
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-100-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1280-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1229.609375,
+          "width": 648.625,
+          "x": 580.984375,
+          "y": 183.078125
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 554.09375,
+          "height": 74.4375,
+          "right": 1224,
+          "width": 637.40625,
+          "x": 586.59375,
+          "y": 479.65625
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 778.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 488.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 408.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 108.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1265,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1136.140625,
+          "width": 87.859375,
+          "x": 1048.28125,
+          "y": 183.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 611.609375,
+          "height": 48,
+          "right": 1224,
+          "width": 73.40625,
+          "x": 1150.59375,
+          "y": 563.609375
+        },
+        "dateWidths": [
+          87.859375,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 649,
+          "width": 649
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-100-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1280-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1229.609375,
+          "width": 648.625,
+          "x": 580.984375,
+          "y": 146.078125
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 517.09375,
+          "height": 74.4375,
+          "right": 1224,
+          "width": 637.40625,
+          "x": 586.59375,
+          "y": 442.65625
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 741.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 451.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 371.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 71.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1265,
+        "scrollY": 37,
+        "selected": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1136.140625,
+          "width": 87.859375,
+          "x": 1048.28125,
+          "y": 146.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 574.609375,
+          "height": 48,
+          "right": 1224,
+          "width": 73.40625,
+          "x": 1150.59375,
+          "y": 526.609375
+        },
+        "dateWidths": [
+          87.859375,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 649,
+          "width": 649
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-100-dark-bottom.jpg"
+    },
+    {
+      "name": "desktop-1440-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1389.609375,
+          "width": 808.625,
+          "x": 580.984375,
+          "y": 183.078125
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 554.09375,
+          "height": 74.4375,
+          "right": 1384,
+          "width": 797.40625,
+          "x": 586.59375,
+          "y": 479.65625
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 778.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 488.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 408.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 108.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1425,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1273.28125,
+          "width": 110.71875,
+          "x": 1162.5625,
+          "y": 183.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 611.609375,
+          "height": 48,
+          "right": 1384,
+          "width": 73.40625,
+          "x": 1310.59375,
+          "y": 563.609375
+        },
+        "dateWidths": [
+          110.71875,
+          110.71875,
+          110.71875,
+          110.734375,
+          110.71875,
+          110.71875,
+          110.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 809,
+          "width": 809
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-100-dark-top.jpg"
+    },
+    {
+      "name": "desktop-1440-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1389.609375,
+          "width": 808.625,
+          "x": 580.984375,
+          "y": 146.078125
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 517.09375,
+          "height": 74.4375,
+          "right": 1384,
+          "width": 797.40625,
+          "x": 586.59375,
+          "y": 442.65625
+        },
+        "mode": "dark",
+        "month": {
+          "bottom": 741.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 451.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 371.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 71.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1425,
+        "scrollY": 37,
+        "selected": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1273.28125,
+          "width": 110.71875,
+          "x": 1162.5625,
+          "y": 146.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 574.609375,
+          "height": 48,
+          "right": 1384,
+          "width": 73.40625,
+          "x": 1310.59375,
+          "y": 526.609375
+        },
+        "dateWidths": [
+          110.71875,
+          110.71875,
+          110.71875,
+          110.734375,
+          110.71875,
+          110.71875,
+          110.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 809,
+          "width": 809
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-100-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-360-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 690.6875,
+          "height": 87.171875,
+          "right": 328,
+          "width": 311,
+          "x": 17,
+          "y": 603.515625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1076,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 329,
+          "width": 56,
+          "x": 273,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 854.6875,
+          "height": 94.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 759.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 482.734375,
+          "height": 303.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 690.6875,
+          "height": 87.171875,
+          "right": 283.5625,
+          "width": 44.421875,
+          "x": 239.140625,
+          "y": 603.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 912.203125,
+          "height": 48,
+          "right": 329,
+          "width": 73.40625,
+          "x": 255.59375,
+          "y": 864.203125
+        },
+        "dateWidths": [
+          44.421875,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 311,
+          "width": 311
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-100-dark-top.jpg"
+    },
+    {
+      "name": "mobile-360-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 458.6875,
+          "height": 87.171875,
+          "right": 328,
+          "width": 311,
+          "x": 17,
+          "y": 371.515625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1076,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 329,
+          "width": 56,
+          "x": 273,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.6875,
+          "height": 94.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 527.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 250.734375,
+          "height": 303.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -53.109375
+        },
+        "scale": "100",
+        "scrollWidth": 345,
+        "scrollY": 232,
+        "selected": {
+          "bottom": 458.6875,
+          "height": 87.171875,
+          "right": 283.5625,
+          "width": 44.421875,
+          "x": 239.140625,
+          "y": 371.515625
+        },
+        "sidebar": {
+          "bottom": -156,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -232
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 680.203125,
+          "height": 48,
+          "right": 329,
+          "width": 73.40625,
+          "x": 255.59375,
+          "y": 632.203125
+        },
+        "dateWidths": [
+          44.421875,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 311,
+          "width": 311
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-100-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 358,
+          "width": 341,
+          "x": 17,
+          "y": 551.515625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1028,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 359,
+          "width": 56,
+          "x": 303,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 806.28125,
+          "height": 98.4375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 707.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 461.125,
+          "height": 282.234375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 309.28125,
+          "width": 48.71875,
+          "x": 260.5625,
+          "y": 551.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 863.796875,
+          "height": 48,
+          "right": 359,
+          "width": 73.40625,
+          "x": 285.59375,
+          "y": 815.796875
+        },
+        "dateWidths": [
+          48.703125,
+          48.71875,
+          48.71875,
+          48.703125,
+          48.71875,
+          48.71875,
+          48.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 341,
+          "width": 341
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-100-dark-top.jpg"
+    },
+    {
+      "name": "mobile-390-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 454.6875,
+          "height": 87.171875,
+          "right": 358,
+          "width": 341,
+          "x": 17,
+          "y": 367.515625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1028,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 359,
+          "width": 56,
+          "x": 303,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.28125,
+          "height": 98.4375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 523.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 277.125,
+          "height": 282.234375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -5.109375
+        },
+        "scale": "100",
+        "scrollWidth": 375,
+        "scrollY": 184,
+        "selected": {
+          "bottom": 454.6875,
+          "height": 87.171875,
+          "right": 309.28125,
+          "width": 48.71875,
+          "x": 260.5625,
+          "y": 367.515625
+        },
+        "sidebar": {
+          "bottom": -108,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -184
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 679.796875,
+          "height": 48,
+          "right": 359,
+          "width": 73.40625,
+          "x": 285.59375,
+          "y": 631.796875
+        },
+        "dateWidths": [
+          48.703125,
+          48.71875,
+          48.71875,
+          48.703125,
+          48.71875,
+          48.71875,
+          48.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 341,
+          "width": 341
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-100-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 398,
+          "width": 381,
+          "x": 17,
+          "y": 551.515625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1004,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 399,
+          "width": 56,
+          "x": 343,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 782.28125,
+          "height": 74.4375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 707.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 461.125,
+          "height": 282.234375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 343.5625,
+          "width": 54.421875,
+          "x": 289.140625,
+          "y": 551.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 839.796875,
+          "height": 48,
+          "right": 399,
+          "width": 73.40625,
+          "x": 325.59375,
+          "y": 791.796875
+        },
+        "dateWidths": [
+          54.421875,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 381,
+          "width": 381
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-100-dark-top.jpg"
+    },
+    {
+      "name": "mobile-430-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 478.6875,
+          "height": 87.171875,
+          "right": 398,
+          "width": 381,
+          "x": 17,
+          "y": 391.515625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1004,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 399,
+          "width": 56,
+          "x": 343,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.28125,
+          "height": 74.4375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 547.84375
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 301.125,
+          "height": 282.234375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 18.890625
+        },
+        "scale": "100",
+        "scrollWidth": 415,
+        "scrollY": 160,
+        "selected": {
+          "bottom": 478.6875,
+          "height": 87.171875,
+          "right": 343.5625,
+          "width": 54.421875,
+          "x": 289.140625,
+          "y": 391.515625
+        },
+        "sidebar": {
+          "bottom": -84,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -160
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 679.796875,
+          "height": 48,
+          "right": 399,
+          "width": 73.40625,
+          "x": 325.59375,
+          "y": 631.796875
+        },
+        "dateWidths": [
+          54.421875,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 381,
+          "width": 381
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-100-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-100-dark",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 783,
+          "width": 766,
+          "x": 17,
+          "y": 463.5625
+        },
+        "bodyScrollWidth": 800,
+        "clientWidth": 800,
+        "documentHeight": 1000,
+        "fab": {
+          "bottom": 908,
+          "height": 56,
+          "right": 784,
+          "width": 56,
+          "x": 728,
+          "y": 852
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 694.328125,
+          "height": 74.4375,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 619.890625
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 924
+        },
+        "next": {
+          "bottom": 377.171875,
+          "height": 222.28125,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 154.890625
+        },
+        "scale": "100",
+        "scrollWidth": 800,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 673.5625,
+          "width": 109.421875,
+          "x": 564.140625,
+          "y": 463.5625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 751.84375,
+          "height": 48,
+          "right": 784,
+          "width": 73.40625,
+          "x": 710.59375,
+          "y": 703.84375
+        },
+        "dateWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 766,
+          "width": 766
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-100-dark-top.jpg"
+    },
+    {
+      "name": "mobile-800-100-dark",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 783,
+          "width": 766,
+          "x": 17,
+          "y": 463.5625
+        },
+        "bodyScrollWidth": 800,
+        "clientWidth": 800,
+        "documentHeight": 1000,
+        "fab": {
+          "bottom": 908,
+          "height": 56,
+          "right": 784,
+          "width": 56,
+          "x": 728,
+          "y": 852
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 694.328125,
+          "height": 74.4375,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 619.890625
+        },
+        "mode": "dark",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 924
+        },
+        "next": {
+          "bottom": 377.171875,
+          "height": 222.28125,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 154.890625
+        },
+        "scale": "100",
+        "scrollWidth": 800,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 673.5625,
+          "width": 109.421875,
+          "x": 564.140625,
+          "y": 463.5625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 751.84375,
+          "height": 48,
+          "right": 784,
+          "width": 73.40625,
+          "x": 710.59375,
+          "y": 703.84375
+        },
+        "dateWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 766,
+          "width": 766
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-100-dark-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 783,
+          "width": 766,
+          "x": 17,
+          "y": 463.5625
+        },
+        "bodyScrollWidth": 800,
+        "clientWidth": 800,
+        "documentHeight": 1000,
+        "fab": {
+          "bottom": 908,
+          "height": 56,
+          "right": 784,
+          "width": 56,
+          "x": 728,
+          "y": 852
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 694.328125,
+          "height": 74.4375,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 619.890625
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 924
+        },
+        "next": {
+          "bottom": 377.171875,
+          "height": 222.28125,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 154.890625
+        },
+        "scale": "100",
+        "scrollWidth": 800,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 673.5625,
+          "width": 109.421875,
+          "x": 564.140625,
+          "y": 463.5625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 751.84375,
+          "height": 48,
+          "right": 784,
+          "width": 73.40625,
+          "x": 710.59375,
+          "y": 703.84375
+        },
+        "dateWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 766,
+          "width": 766
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-100-light-top.jpg"
+    },
+    {
+      "name": "mobile-800-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 783,
+          "width": 766,
+          "x": 17,
+          "y": 463.5625
+        },
+        "bodyScrollWidth": 800,
+        "clientWidth": 800,
+        "documentHeight": 1000,
+        "fab": {
+          "bottom": 908,
+          "height": 56,
+          "right": 784,
+          "width": 56,
+          "x": 728,
+          "y": 852
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 694.328125,
+          "height": 74.4375,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 619.890625
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 924
+        },
+        "next": {
+          "bottom": 377.171875,
+          "height": 222.28125,
+          "right": 784,
+          "width": 768,
+          "x": 16,
+          "y": 154.890625
+        },
+        "scale": "100",
+        "scrollWidth": 800,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 550.734375,
+          "height": 87.171875,
+          "right": 673.5625,
+          "width": 109.421875,
+          "x": 564.140625,
+          "y": 463.5625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 800,
+          "width": 800,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 751.84375,
+          "height": 48,
+          "right": 784,
+          "width": 73.40625,
+          "x": 710.59375,
+          "y": 703.84375
+        },
+        "dateWidths": [
+          109.421875,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375,
+          109.421875,
+          109.4375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 766,
+          "width": 766
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-100-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-360-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 690.6875,
+          "height": 87.171875,
+          "right": 328,
+          "width": 311,
+          "x": 17,
+          "y": 603.515625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1076,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 329,
+          "width": 56,
+          "x": 273,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 854.6875,
+          "height": 94.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 759.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 482.734375,
+          "height": 303.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 690.6875,
+          "height": 87.171875,
+          "right": 283.5625,
+          "width": 44.421875,
+          "x": 239.140625,
+          "y": 603.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 912.203125,
+          "height": 48,
+          "right": 329,
+          "width": 73.40625,
+          "x": 255.59375,
+          "y": 864.203125
+        },
+        "dateWidths": [
+          44.421875,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 311,
+          "width": 311
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-100-light-top.jpg"
+    },
+    {
+      "name": "mobile-360-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 458.6875,
+          "height": 87.171875,
+          "right": 328,
+          "width": 311,
+          "x": 17,
+          "y": 371.515625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1076,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 329,
+          "width": 56,
+          "x": 273,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.6875,
+          "height": 94.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 527.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 250.734375,
+          "height": 303.84375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -53.109375
+        },
+        "scale": "100",
+        "scrollWidth": 345,
+        "scrollY": 232,
+        "selected": {
+          "bottom": 458.6875,
+          "height": 87.171875,
+          "right": 283.5625,
+          "width": 44.421875,
+          "x": 239.140625,
+          "y": 371.515625
+        },
+        "sidebar": {
+          "bottom": -156,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -232
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 680.203125,
+          "height": 48,
+          "right": 329,
+          "width": 73.40625,
+          "x": 255.59375,
+          "y": 632.203125
+        },
+        "dateWidths": [
+          44.421875,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.4375,
+          44.421875,
+          44.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 311,
+          "width": 311
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-100-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 358,
+          "width": 341,
+          "x": 17,
+          "y": 551.515625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1028,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 359,
+          "width": 56,
+          "x": 303,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 806.28125,
+          "height": 98.4375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 707.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 461.125,
+          "height": 282.234375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 309.28125,
+          "width": 48.71875,
+          "x": 260.5625,
+          "y": 551.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 863.796875,
+          "height": 48,
+          "right": 359,
+          "width": 73.40625,
+          "x": 285.59375,
+          "y": 815.796875
+        },
+        "dateWidths": [
+          48.703125,
+          48.71875,
+          48.71875,
+          48.703125,
+          48.71875,
+          48.71875,
+          48.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 341,
+          "width": 341
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-100-light-top.jpg"
+    },
+    {
+      "name": "mobile-390-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 454.6875,
+          "height": 87.171875,
+          "right": 358,
+          "width": 341,
+          "x": 17,
+          "y": 367.515625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1028,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 359,
+          "width": 56,
+          "x": 303,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.28125,
+          "height": 98.4375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 523.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 277.125,
+          "height": 282.234375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -5.109375
+        },
+        "scale": "100",
+        "scrollWidth": 375,
+        "scrollY": 184,
+        "selected": {
+          "bottom": 454.6875,
+          "height": 87.171875,
+          "right": 309.28125,
+          "width": 48.71875,
+          "x": 260.5625,
+          "y": 367.515625
+        },
+        "sidebar": {
+          "bottom": -108,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -184
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 679.796875,
+          "height": 48,
+          "right": 359,
+          "width": 73.40625,
+          "x": 285.59375,
+          "y": 631.796875
+        },
+        "dateWidths": [
+          48.703125,
+          48.71875,
+          48.71875,
+          48.703125,
+          48.71875,
+          48.71875,
+          48.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 341,
+          "width": 341
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-100-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 398,
+          "width": 381,
+          "x": 17,
+          "y": 551.515625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1004,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 399,
+          "width": 56,
+          "x": 343,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 782.28125,
+          "height": 74.4375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 707.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 461.125,
+          "height": 282.234375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 178.890625
+        },
+        "scale": "100",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 638.6875,
+          "height": 87.171875,
+          "right": 343.5625,
+          "width": 54.421875,
+          "x": 289.140625,
+          "y": 551.515625
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 839.796875,
+          "height": 48,
+          "right": 399,
+          "width": 73.40625,
+          "x": 325.59375,
+          "y": 791.796875
+        },
+        "dateWidths": [
+          54.421875,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 381,
+          "width": 381
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-100-light-top.jpg"
+    },
+    {
+      "name": "mobile-430-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 478.6875,
+          "height": 87.171875,
+          "right": 398,
+          "width": 381,
+          "x": 17,
+          "y": 391.515625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1004,
+        "fab": {
+          "bottom": 752,
+          "height": 56,
+          "right": 399,
+          "width": 56,
+          "x": 343,
+          "y": 696
+        },
+        "height": 844,
+        "last": {
+          "bottom": 622.28125,
+          "height": 74.4375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 547.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 768
+        },
+        "next": {
+          "bottom": 301.125,
+          "height": 282.234375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 18.890625
+        },
+        "scale": "100",
+        "scrollWidth": 415,
+        "scrollY": 160,
+        "selected": {
+          "bottom": 478.6875,
+          "height": 87.171875,
+          "right": 343.5625,
+          "width": 54.421875,
+          "x": 289.140625,
+          "y": 391.515625
+        },
+        "sidebar": {
+          "bottom": -84,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -160
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 109.125
+        },
+        "calendarLink": {
+          "bottom": 679.796875,
+          "height": 48,
+          "right": 399,
+          "width": 73.40625,
+          "x": 325.59375,
+          "y": 631.796875
+        },
+        "dateWidths": [
+          54.421875,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.4375,
+          54.421875,
+          54.421875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 381,
+          "width": 381
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-100-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1024-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 968.21875,
+          "height": 192,
+          "right": 981.609375,
+          "width": 878.21875,
+          "x": 103.390625,
+          "y": 776.21875
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1238,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1147.234375,
+          "height": 74.4375,
+          "right": 976,
+          "width": 867,
+          "x": 109,
+          "y": 1072.796875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 457.390625,
+          "height": 290.109375,
+          "right": 984,
+          "width": 424.5,
+          "x": 559.5,
+          "y": 167.28125
+        },
+        "nav": null,
+        "next": {
+          "bottom": 356.734375,
+          "height": 252.84375,
+          "right": 534.5,
+          "width": 442.5,
+          "x": 92,
+          "y": 103.890625
+        },
+        "scale": "100",
+        "scrollWidth": 1009,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 968.21875,
+          "height": 192,
+          "right": 855.34375,
+          "width": 120.671875,
+          "x": 734.671875,
+          "y": 776.21875
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 76,
+          "width": 76,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1204.75,
+          "height": 48,
+          "right": 976,
+          "width": 73.40625,
+          "x": 902.59375,
+          "y": 1156.75
+        },
+        "dateWidths": [
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 878,
+          "width": 878
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-100-light-top.jpg"
+    },
+    {
+      "name": "desktop-1024-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 730.21875,
+          "height": 192,
+          "right": 981.609375,
+          "width": 878.21875,
+          "x": 103.390625,
+          "y": 538.21875
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1238,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 909.234375,
+          "height": 74.4375,
+          "right": 976,
+          "width": 867,
+          "x": 109,
+          "y": 834.796875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 219.390625,
+          "height": 290.109375,
+          "right": 984,
+          "width": 424.5,
+          "x": 559.5,
+          "y": -70.71875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 118.734375,
+          "height": 252.84375,
+          "right": 534.5,
+          "width": 442.5,
+          "x": 92,
+          "y": -134.109375
+        },
+        "scale": "100",
+        "scrollWidth": 1009,
+        "scrollY": 238,
+        "selected": {
+          "bottom": 730.21875,
+          "height": 192,
+          "right": 855.34375,
+          "width": 120.671875,
+          "x": 734.671875,
+          "y": 538.21875
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 76,
+          "width": 76,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 966.75,
+          "height": 48,
+          "right": 976,
+          "width": 73.40625,
+          "x": 902.59375,
+          "y": 918.75
+        },
+        "dateWidths": [
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625,
+          120.671875,
+          120.65625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 878,
+          "width": 878
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-100-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1280-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1229.609375,
+          "width": 648.625,
+          "x": 580.984375,
+          "y": 183.078125
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 554.09375,
+          "height": 74.4375,
+          "right": 1224,
+          "width": 637.40625,
+          "x": 586.59375,
+          "y": 479.65625
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 778.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 488.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 408.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 108.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1265,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1136.140625,
+          "width": 87.859375,
+          "x": 1048.28125,
+          "y": 183.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 611.609375,
+          "height": 48,
+          "right": 1224,
+          "width": 73.40625,
+          "x": 1150.59375,
+          "y": 563.609375
+        },
+        "dateWidths": [
+          87.859375,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 649,
+          "width": 649
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-100-light-top.jpg"
+    },
+    {
+      "name": "desktop-1280-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1229.609375,
+          "width": 648.625,
+          "x": 580.984375,
+          "y": 146.078125
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 517.09375,
+          "height": 74.4375,
+          "right": 1224,
+          "width": 637.40625,
+          "x": 586.59375,
+          "y": 442.65625
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 741.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 451.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 371.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 71.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1265,
+        "scrollY": 37,
+        "selected": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1136.140625,
+          "width": 87.859375,
+          "x": 1048.28125,
+          "y": 146.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 574.609375,
+          "height": 48,
+          "right": 1224,
+          "width": 73.40625,
+          "x": 1150.59375,
+          "y": 526.609375
+        },
+        "dateWidths": [
+          87.859375,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875,
+          87.859375,
+          87.875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 649,
+          "width": 649
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-100-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1440-100-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1389.609375,
+          "width": 808.625,
+          "x": 580.984375,
+          "y": 183.078125
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 554.09375,
+          "height": 74.4375,
+          "right": 1384,
+          "width": 797.40625,
+          "x": 586.59375,
+          "y": 479.65625
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 778.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 488.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 408.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 108.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1425,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 375.078125,
+          "height": 192,
+          "right": 1273.28125,
+          "width": 110.71875,
+          "x": 1162.5625,
+          "y": 183.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 611.609375,
+          "height": 48,
+          "right": 1384,
+          "width": 73.40625,
+          "x": 1310.59375,
+          "y": 563.609375
+        },
+        "dateWidths": [
+          110.71875,
+          110.71875,
+          110.71875,
+          110.734375,
+          110.71875,
+          110.71875,
+          110.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 809,
+          "width": 809
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-100-light-top.jpg"
+    },
+    {
+      "name": "desktop-1440-100-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1389.609375,
+          "width": 808.625,
+          "x": 580.984375,
+          "y": 146.078125
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1037,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 517.09375,
+          "height": 74.4375,
+          "right": 1384,
+          "width": 797.40625,
+          "x": 586.59375,
+          "y": 442.65625
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 741.40625,
+          "height": 290.109375,
+          "right": 543,
+          "width": 310,
+          "x": 233,
+          "y": 451.296875
+        },
+        "nav": null,
+        "next": {
+          "bottom": 371.90625,
+          "height": 300.21875,
+          "right": 552,
+          "width": 328,
+          "x": 224,
+          "y": 71.6875
+        },
+        "scale": "100",
+        "scrollWidth": 1425,
+        "scrollY": 37,
+        "selected": {
+          "bottom": 338.078125,
+          "height": 192,
+          "right": 1273.28125,
+          "width": 110.71875,
+          "x": 1162.5625,
+          "y": 146.078125
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 200,
+          "width": 200,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 165.40625
+        },
+        "calendarLink": {
+          "bottom": 574.609375,
+          "height": 48,
+          "right": 1384,
+          "width": 73.40625,
+          "x": 1310.59375,
+          "y": 526.609375
+        },
+        "dateWidths": [
+          110.71875,
+          110.71875,
+          110.71875,
+          110.734375,
+          110.71875,
+          110.71875,
+          110.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 809,
+          "width": 809
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-100-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1440-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1389.671875,
+          "width": 1255.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 1382.390625,
+          "width": 1241,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 1392.796875,
+          "width": 609.125,
+          "x": 783.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 462.1875,
+          "height": 327.4375,
+          "right": 751.484375,
+          "width": 631.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1425,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1209.265625,
+          "width": 173.140625,
+          "x": 1036.125,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 1382.390625,
+          "width": 94.828125,
+          "x": 1287.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          173.125,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1256,
+          "width": 1256
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-130-light-top.jpg"
+    },
+    {
+      "name": "desktop-1440-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1389.671875,
+          "width": 1255.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1425,
+        "clientWidth": 1425,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 1382.390625,
+          "width": 1241,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 1392.796875,
+          "width": 609.125,
+          "x": 783.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": -16.8125,
+          "height": 327.4375,
+          "right": 751.484375,
+          "width": 631.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1425,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1209.265625,
+          "width": 173.140625,
+          "x": 1036.125,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1440,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 1382.390625,
+          "width": 94.828125,
+          "x": 1287.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          173.125,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625,
+          173.140625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1256,
+          "width": 1256
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1440-130-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1280-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1229.671875,
+          "width": 1095.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 1222.390625,
+          "width": 1081,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 1232.796875,
+          "width": 529.125,
+          "x": 703.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 462.1875,
+          "height": 327.4375,
+          "right": 671.484375,
+          "width": 551.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1265,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 1072.125,
+          "width": 150.28125,
+          "x": 921.84375,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 1222.390625,
+          "width": 94.828125,
+          "x": 1127.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1096,
+          "width": 1096
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-130-light-top.jpg"
+    },
+    {
+      "name": "desktop-1280-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1229.671875,
+          "width": 1095.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1265,
+        "clientWidth": 1265,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 1222.390625,
+          "width": 1081,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 1232.796875,
+          "width": 529.125,
+          "x": 703.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": -16.8125,
+          "height": 327.4375,
+          "right": 671.484375,
+          "width": 551.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1265,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 1072.125,
+          "width": 150.28125,
+          "x": 921.84375,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1280,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 1222.390625,
+          "width": 94.828125,
+          "x": 1127.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125,
+          150.28125
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 1096,
+          "width": 1096
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1280-130-light-bottom.jpg"
+    },
+    {
+      "name": "desktop-1024-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 973.671875,
+          "width": 839.5625,
+          "x": 134.109375,
+          "y": 904.59375
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 1375.78125,
+          "height": 96.109375,
+          "right": 966.390625,
+          "width": 825,
+          "x": 141.390625,
+          "y": 1279.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 505.75,
+          "height": 302.09375,
+          "right": 976.796875,
+          "width": 401.125,
+          "x": 575.671875,
+          "y": 203.65625
+        },
+        "nav": null,
+        "next": {
+          "bottom": 523.75,
+          "height": 389,
+          "right": 543.484375,
+          "width": 423.890625,
+          "x": 119.59375,
+          "y": 134.75
+        },
+        "scale": "130",
+        "scrollWidth": 1009,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1154.1875,
+          "height": 249.59375,
+          "right": 852.6875,
+          "width": 113.703125,
+          "x": 738.984375,
+          "y": 904.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 1436.15625,
+          "height": 48,
+          "right": 966.390625,
+          "width": 94.828125,
+          "x": 871.5625,
+          "y": 1388.15625
+        },
+        "dateWidths": [
+          113.703125,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 840,
+          "width": 840
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-130-light-top.jpg"
+    },
+    {
+      "name": "desktop-1024-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 973.671875,
+          "width": 839.5625,
+          "x": 134.109375,
+          "y": 425.59375
+        },
+        "bodyScrollWidth": 1009,
+        "clientWidth": 1009,
+        "documentHeight": 1479,
+        "fab": null,
+        "height": 1000,
+        "last": {
+          "bottom": 896.78125,
+          "height": 96.109375,
+          "right": 966.390625,
+          "width": 825,
+          "x": 141.390625,
+          "y": 800.671875
+        },
+        "mode": "light",
+        "month": {
+          "bottom": 26.75,
+          "height": 302.09375,
+          "right": 976.796875,
+          "width": 401.125,
+          "x": 575.671875,
+          "y": -275.34375
+        },
+        "nav": null,
+        "next": {
+          "bottom": 44.75,
+          "height": 389,
+          "right": 543.484375,
+          "width": 423.890625,
+          "x": 119.59375,
+          "y": -344.25
+        },
+        "scale": "130",
+        "scrollWidth": 1009,
+        "scrollY": 479,
+        "selected": {
+          "bottom": 675.1875,
+          "height": 249.59375,
+          "right": 852.6875,
+          "width": 113.703125,
+          "x": 738.984375,
+          "y": 425.59375
+        },
+        "sidebar": {
+          "bottom": 1000,
+          "height": 1000,
+          "right": 98.796875,
+          "width": 98.796875,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 1024,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 44
+        },
+        "calendarLink": {
+          "bottom": 957.15625,
+          "height": 48,
+          "right": 966.390625,
+          "width": 94.828125,
+          "x": 871.5625,
+          "y": 909.15625
+        },
+        "dateWidths": [
+          113.703125,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875,
+          113.703125,
+          113.71875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "visible",
+          "scrollLeft": 0,
+          "scrollWidth": 840,
+          "width": 840
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "desktop-1024-130-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-360-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 875.8125,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 763.09375
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1376,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 324.203125,
+          "width": 72.796875,
+          "x": 251.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1127.8125,
+          "height": 153.875,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 973.9375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 621.6875,
+          "height": 419.140625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 875.8125,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 763.09375
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 89.84375
+        },
+        "calendarLink": {
+          "bottom": 1188.1875,
+          "height": 48,
+          "right": 329,
+          "width": 94.828125,
+          "x": 234.171875,
+          "y": 1140.1875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 295
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-130-light-top.jpg"
+    },
+    {
+      "name": "mobile-360-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 343.8125,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 231.09375
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1376,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 324.203125,
+          "width": 72.796875,
+          "x": 251.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 595.8125,
+          "height": 153.875,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 441.9375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 89.6875,
+          "height": 419.140625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -329.453125
+        },
+        "scale": "130",
+        "scrollWidth": 345,
+        "scrollY": 532,
+        "selected": {
+          "bottom": 343.8125,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 231.09375
+        },
+        "sidebar": {
+          "bottom": -456,
+          "height": 76,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -532
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 89.84375
+        },
+        "calendarLink": {
+          "bottom": 656.1875,
+          "height": 48,
+          "right": 329,
+          "width": 94.828125,
+          "x": 234.171875,
+          "y": 608.1875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 295
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-130-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 732.953125
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1346,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 354.203125,
+          "width": 72.796875,
+          "x": 281.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1097.671875,
+          "height": 153.875,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 943.796875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 591.546875,
+          "height": 389,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 732.953125
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 1158.046875,
+          "height": 48,
+          "right": 359,
+          "width": 94.828125,
+          "x": 264.171875,
+          "y": 1110.046875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 325
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-130-light-top.jpg"
+    },
+    {
+      "name": "mobile-390-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 343.671875,
+          "height": 112.71875,
+          "right": 383.53125,
+          "width": 442.734375,
+          "x": -59.203125,
+          "y": 230.953125
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1346,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 354.203125,
+          "width": 72.796875,
+          "x": 281.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 595.671875,
+          "height": 153.875,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 441.796875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 89.546875,
+          "height": 389,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -299.453125
+        },
+        "scale": "130",
+        "scrollWidth": 375,
+        "scrollY": 502,
+        "selected": {
+          "bottom": 343.671875,
+          "height": 112.71875,
+          "right": 320.140625,
+          "width": 62.390625,
+          "x": 257.75,
+          "y": 230.953125
+        },
+        "sidebar": {
+          "bottom": -426,
+          "height": 76,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -502
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 656.046875,
+          "height": 48,
+          "right": 359,
+          "width": 94.828125,
+          "x": 264.171875,
+          "y": 608.046875
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 84,
+          "scrollWidth": 443,
+          "width": 325
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-130-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 389.53125,
+          "width": 442.734375,
+          "x": -53.203125,
+          "y": 732.953125
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1314,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 394.203125,
+          "width": 72.796875,
+          "x": 321.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1066.484375,
+          "height": 122.6875,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 943.796875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 591.546875,
+          "height": 389,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 202.546875
+        },
+        "scale": "130",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 845.671875,
+          "height": 112.71875,
+          "right": 326.140625,
+          "width": 62.390625,
+          "x": 263.75,
+          "y": 732.953125
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 1126.859375,
+          "height": 48,
+          "right": 399,
+          "width": 94.828125,
+          "x": 304.171875,
+          "y": 1078.859375
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 78,
+          "scrollWidth": 443,
+          "width": 365
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-130-light-top.jpg"
+    },
+    {
+      "name": "mobile-430-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 375.671875,
+          "height": 112.71875,
+          "right": 389.53125,
+          "width": 442.734375,
+          "x": -53.203125,
+          "y": 262.953125
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1314,
+        "fab": {
+          "bottom": 745.203125,
+          "height": 72.796875,
+          "right": 394.203125,
+          "width": 72.796875,
+          "x": 321.40625,
+          "y": 672.40625
+        },
+        "height": 844,
+        "last": {
+          "bottom": 596.484375,
+          "height": 122.6875,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 473.796875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 77.65625,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 766.34375
+        },
+        "next": {
+          "bottom": 121.546875,
+          "height": 389,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": -267.453125
+        },
+        "scale": "130",
+        "scrollWidth": 415,
+        "scrollY": 470,
+        "selected": {
+          "bottom": 375.671875,
+          "height": 112.71875,
+          "right": 326.140625,
+          "width": 62.390625,
+          "x": 263.75,
+          "y": 262.953125
+        },
+        "sidebar": {
+          "bottom": -394,
+          "height": 76,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -470
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 656.859375,
+          "height": 48,
+          "right": 399,
+          "width": 94.828125,
+          "x": 304.171875,
+          "y": 608.859375
+        },
+        "dateWidths": [
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625,
+          62.390625
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 78,
+          "scrollWidth": 443,
+          "width": 365
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-130-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-130-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 676.890625,
+          "height": 112.71875,
+          "right": 764.203125,
+          "width": 743.40625,
+          "x": 20.796875,
+          "y": 564.171875
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1110,
+        "fab": {
+          "bottom": 900.203125,
+          "height": 72.796875,
+          "right": 764.203125,
+          "width": 72.796875,
+          "x": 691.40625,
+          "y": 827.40625
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 861.125,
+          "height": 96.109375,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 765.015625
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 78.65625,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 921.34375
+        },
+        "next": {
+          "bottom": 466.265625,
+          "height": 287.71875,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 178.546875
+        },
+        "scale": "130",
+        "scrollWidth": 785,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 676.890625,
+          "height": 112.71875,
+          "right": 657.859375,
+          "width": 105.34375,
+          "x": 552.515625,
+          "y": 564.171875
+        },
+        "sidebar": {
+          "bottom": 76,
+          "height": 76,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 921.5,
+          "height": 48,
+          "right": 773,
+          "width": 94.828125,
+          "x": 678.171875,
+          "y": 873.5
+        },
+        "dateWidths": [
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 743,
+          "width": 743
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-130-light-top.jpg"
+    },
+    {
+      "name": "mobile-800-130-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 566.890625,
+          "height": 112.71875,
+          "right": 764.203125,
+          "width": 743.40625,
+          "x": 20.796875,
+          "y": 454.171875
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1110,
+        "fab": {
+          "bottom": 900.203125,
+          "height": 72.796875,
+          "right": 764.203125,
+          "width": 72.796875,
+          "x": 691.40625,
+          "y": 827.40625
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 751.125,
+          "height": 96.109375,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 655.015625
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 78.65625,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 921.34375
+        },
+        "next": {
+          "bottom": 356.265625,
+          "height": 287.71875,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 68.546875
+        },
+        "scale": "130",
+        "scrollWidth": 785,
+        "scrollY": 110,
+        "selected": {
+          "bottom": 566.890625,
+          "height": 112.71875,
+          "right": 657.859375,
+          "width": 105.34375,
+          "x": 552.515625,
+          "y": 454.171875
+        },
+        "sidebar": {
+          "bottom": -34,
+          "height": 76,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": -110
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 141.828125
+        },
+        "calendarLink": {
+          "bottom": 811.5,
+          "height": 48,
+          "right": 773,
+          "width": 94.828125,
+          "x": 678.171875,
+          "y": 763.5
+        },
+        "dateWidths": [
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375,
+          105.34375
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 743,
+          "width": 743
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-130-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-360-140-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 1010.53125,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 889.265625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1539,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 322.609375,
+          "width": 78.390625,
+          "x": 244.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1280.578125,
+          "height": 165.609375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 1114.96875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 740.984375,
+          "height": 527.265625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 345,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 1010.53125,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 889.265625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 96.765625
+        },
+        "calendarLink": {
+          "bottom": 1341.890625,
+          "height": 48,
+          "right": 329,
+          "width": 101.921875,
+          "x": 227.078125,
+          "y": 1293.890625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 294
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-140-light-top.jpg"
+    },
+    {
+      "name": "mobile-360-140-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.53125,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 194.265625
+        },
+        "bodyScrollWidth": 345,
+        "clientWidth": 345,
+        "documentHeight": 1539,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 322.609375,
+          "width": 78.390625,
+          "x": 244.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.578125,
+          "height": 165.609375,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": 419.96875
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 45.984375,
+          "height": 527.265625,
+          "right": 329,
+          "width": 313,
+          "x": 16,
+          "y": -481.28125
+        },
+        "scale": "140",
+        "scrollWidth": 345,
+        "scrollY": 695,
+        "selected": {
+          "bottom": 315.53125,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 194.265625
+        },
+        "sidebar": {
+          "bottom": -615.75,
+          "height": 79.25,
+          "right": 345,
+          "width": 345,
+          "x": 0,
+          "y": -695
+        },
+        "smallTargets": [],
+        "width": 360,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44,
+          "width": 96.765625
+        },
+        "calendarLink": {
+          "bottom": 646.890625,
+          "height": 48,
+          "right": 329,
+          "width": 101.921875,
+          "x": 227.078125,
+          "y": 598.890625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 294
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-360-140-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-390-140-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 934.40625,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 813.140625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1463,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 352.609375,
+          "width": 78.390625,
+          "x": 274.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1204.453125,
+          "height": 165.609375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 1038.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 664.859375,
+          "height": 451.140625,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 375,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 934.40625,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 813.140625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 1265.765625,
+          "height": 48,
+          "right": 359,
+          "width": 101.921875,
+          "x": 257.078125,
+          "y": 1217.765625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 324
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-140-light-top.jpg"
+    },
+    {
+      "name": "mobile-390-140-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.40625,
+          "height": 121.265625,
+          "right": 387.703125,
+          "width": 476.3125,
+          "x": -88.609375,
+          "y": 194.140625
+        },
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "documentHeight": 1463,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 352.609375,
+          "width": 78.390625,
+          "x": 274.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.453125,
+          "height": 165.609375,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": 419.84375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 45.859375,
+          "height": 451.140625,
+          "right": 359,
+          "width": 343,
+          "x": 16,
+          "y": -405.28125
+        },
+        "scale": "140",
+        "scrollWidth": 375,
+        "scrollY": 619,
+        "selected": {
+          "bottom": 315.40625,
+          "height": 121.265625,
+          "right": 319.515625,
+          "width": 67.1875,
+          "x": 252.328125,
+          "y": 194.140625
+        },
+        "sidebar": {
+          "bottom": -539.75,
+          "height": 79.25,
+          "right": 375,
+          "width": 375,
+          "x": 0,
+          "y": -619
+        },
+        "smallTargets": [],
+        "width": 390,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 646.765625,
+          "height": 48,
+          "right": 359,
+          "width": 101.921875,
+          "x": 257.078125,
+          "y": 598.765625
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 114,
+          "scrollWidth": 476,
+          "width": 324
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-390-140-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-430-140-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 901.921875,
+          "height": 121.265625,
+          "right": 389.703125,
+          "width": 476.3125,
+          "x": -86.609375,
+          "y": 780.65625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1430,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 392.609375,
+          "width": 78.390625,
+          "x": 314.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 1171.96875,
+          "height": 165.609375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 1006.359375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 632.375,
+          "height": 418.65625,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 213.71875
+        },
+        "scale": "140",
+        "scrollWidth": 415,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 901.921875,
+          "height": 121.265625,
+          "right": 321.515625,
+          "width": 67.1875,
+          "x": 254.328125,
+          "y": 780.65625
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 1233.28125,
+          "height": 48,
+          "right": 399,
+          "width": 101.921875,
+          "x": 297.078125,
+          "y": 1185.28125
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 112,
+          "scrollWidth": 476,
+          "width": 364
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-140-light-top.jpg"
+    },
+    {
+      "name": "mobile-430-140-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 315.921875,
+          "height": 121.265625,
+          "right": 389.703125,
+          "width": 476.3125,
+          "x": -86.609375,
+          "y": 194.65625
+        },
+        "bodyScrollWidth": 415,
+        "clientWidth": 415,
+        "documentHeight": 1430,
+        "fab": {
+          "bottom": 741.609375,
+          "height": 78.390625,
+          "right": 392.609375,
+          "width": 78.390625,
+          "x": 314.21875,
+          "y": 663.21875
+        },
+        "height": 844,
+        "last": {
+          "bottom": 585.96875,
+          "height": 165.609375,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": 420.359375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 844,
+          "height": 79.46875,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": 764.53125
+        },
+        "next": {
+          "bottom": 46.375,
+          "height": 418.65625,
+          "right": 399,
+          "width": 383,
+          "x": 16,
+          "y": -372.28125
+        },
+        "scale": "140",
+        "scrollWidth": 415,
+        "scrollY": 586,
+        "selected": {
+          "bottom": 315.921875,
+          "height": 121.265625,
+          "right": 321.515625,
+          "width": 67.1875,
+          "x": 254.328125,
+          "y": 194.65625
+        },
+        "sidebar": {
+          "bottom": -506.75,
+          "height": 79.25,
+          "right": 415,
+          "width": 415,
+          "x": 0,
+          "y": -586
+        },
+        "smallTargets": [],
+        "width": 430,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 647.28125,
+          "height": 48,
+          "right": 399,
+          "width": 101.921875,
+          "x": 297.078125,
+          "y": 599.28125
+        },
+        "dateWidths": [
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875,
+          67.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 112,
+          "scrollWidth": 476,
+          "width": 364
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-430-140-light-bottom.jpg"
+    },
+    {
+      "name": "mobile-800-140-light",
+      "position": "top",
+      "measurement": {
+        "board": {
+          "bottom": 722.296875,
+          "height": 121.265625,
+          "right": 763.609375,
+          "width": 742.21875,
+          "x": 21.390625,
+          "y": 601.03125
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1179,
+        "fab": {
+          "bottom": 896.609375,
+          "height": 78.390625,
+          "right": 762.609375,
+          "width": 78.390625,
+          "x": 684.21875,
+          "y": 818.21875
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 920.125,
+          "height": 103.390625,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 816.734375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 80.46875,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 919.53125
+        },
+        "next": {
+          "bottom": 499.296875,
+          "height": 309.578125,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 189.71875
+        },
+        "scale": "140",
+        "scrollWidth": 785,
+        "scrollY": 0,
+        "selected": {
+          "bottom": 722.296875,
+          "height": 121.265625,
+          "right": 657.421875,
+          "width": 105.171875,
+          "x": 552.25,
+          "y": 601.03125
+        },
+        "sidebar": {
+          "bottom": 79.25,
+          "height": 79.25,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 0
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 981.4375,
+          "height": 48,
+          "right": 773,
+          "width": 101.921875,
+          "x": 671.078125,
+          "y": 933.4375
+        },
+        "dateWidths": [
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 742,
+          "width": 742
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-140-light-top.jpg"
+    },
+    {
+      "name": "mobile-800-140-light",
+      "position": "bottom",
+      "measurement": {
+        "board": {
+          "bottom": 543.296875,
+          "height": 121.265625,
+          "right": 763.609375,
+          "width": 742.21875,
+          "x": 21.390625,
+          "y": 422.03125
+        },
+        "bodyScrollWidth": 785,
+        "clientWidth": 785,
+        "documentHeight": 1179,
+        "fab": {
+          "bottom": 896.609375,
+          "height": 78.390625,
+          "right": 762.609375,
+          "width": 78.390625,
+          "x": 684.21875,
+          "y": 818.21875
+        },
+        "height": 1000,
+        "last": {
+          "bottom": 741.125,
+          "height": 103.390625,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 637.734375
+        },
+        "mode": "light",
+        "month": null,
+        "nav": {
+          "bottom": 1000,
+          "height": 80.46875,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": 919.53125
+        },
+        "next": {
+          "bottom": 320.296875,
+          "height": 309.578125,
+          "right": 773,
+          "width": 761,
+          "x": 12,
+          "y": 10.71875
+        },
+        "scale": "140",
+        "scrollWidth": 785,
+        "scrollY": 179,
+        "selected": {
+          "bottom": 543.296875,
+          "height": 121.265625,
+          "right": 657.421875,
+          "width": 105.171875,
+          "x": 552.25,
+          "y": 422.03125
+        },
+        "sidebar": {
+          "bottom": -99.75,
+          "height": 79.25,
+          "right": 785,
+          "width": 785,
+          "x": 0,
+          "y": -179
+        },
+        "smallTargets": [],
+        "width": 800,
+        "asset": "http://127.0.0.1:3000/static/tangyou-home.js?v=bb200992f5648031",
+        "brand": {
+          "height": 44.796875,
+          "width": 152.75
+        },
+        "calendarLink": {
+          "bottom": 802.4375,
+          "height": 48,
+          "right": 773,
+          "width": 101.921875,
+          "x": 671.078125,
+          "y": 754.4375
+        },
+        "dateWidths": [
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.171875,
+          105.1875
+        ],
+        "strip": {
+          "className": "ty-week-scroll",
+          "overflow": "auto",
+          "scrollLeft": 0,
+          "scrollWidth": 742,
+          "width": 742
+        }
+      },
+      "visualChecked": true,
+      "source": "connected-browser",
+      "filename": "mobile-800-140-light-bottom.jpg"
+    }
+  ]
+}

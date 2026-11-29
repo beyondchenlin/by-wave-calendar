@@ -1,0 +1,13 @@
+{
+  "verifiedAt": "2026-11-28T08:12:47.252Z",
+  "source": "Existing date model applied to actual fixture correction evidence",
+  "eventId": "07004038-6342-4dac-bd59-87c796dcbad1",
+  "counts": {
+    "2026-11-24": 0,
+    "2026-11-25": 1,
+    "2026-11-26": 0
+  },
+  "assertions": 3,
+  "passed": 3,
+  "failed": 0
+}

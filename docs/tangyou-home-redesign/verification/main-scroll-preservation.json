@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-11-28T10:45:56.460Z",
+  "status": "首页滚动保留及静态操作区预算专项通过；新布局全尺寸与截图仍待验证",
+  "sourceHashes": {
+    "src/public/tangyou-home.js": "3a70a455c69f3ec8e132a05fe2f2b73d3d98b81c21a0f5a31bb129e075f3f724",
+    "test/tangyou_home.test.ts": "4af4f1da2e82e8ded28d81a18d6322fb8432f70062feafa5174532d016be21bc"
+  },
+  "productionChange": "仅在 preserveView（视图保留函数）的原滚动节点列表加入 page.closest(\"main\")（查找主内容祖先节点），保留文档与日期条滚动，保留 preventScroll（阻止焦点自动滚动）的焦点恢复；请求、日期、权限和同步逻辑未改。",
+  "testMethod": "两项测试真实运行首页模板和脚本。测试环境没有布局能力，明确模拟子节点重建时主滚动容器被浏览器钳回零的副作用；旧脚本因未恢复 420/560 像素位置而失败，修后恢复并保持焦点及中文光标。不是只读取从未变化的滚动属性，也不是浏览器几何证明。",
+  "coverage": [
+    "尺寸重排时保存主区域滚动及中文输入框光标，不重发周或下一项读取，输入法期间定时刷新仍跳过。",
+    "从在线恢复到请求在途、再到新数据返回，主区域和文档滚动均保持，日期焦点保持。",
+    "原固定 56 像素按钮及 24 像素图标、阅读字号和安全区预算保留；结构断言改为独立操作区，导航 80 加安全区、加号上下各至少 8、预留总量至少 152 加安全区，主内容底部 16 留白并裁剪。"
+  ],
+  "budgetChangeReason": "旧测试验证滚动正文底部堆叠悬浮覆盖的留白公式。新布局让正文滚动区与操作区物理分离，该公式已被更强的裁剪、弹性尺寸和独立预留预算取代；未降低尺寸要求或删除行为断言。",
+  "final": {
+    "command": "npx.cmd --no-install vitest run test/tangyou_home.test.ts --reporter=json --outputFile=.local/main-scroll-tests-complete.json",
+    "pid": 48628,
+    "exitCode": 0,
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "runtimeSeconds": 13.5
+  },
+  "runs": [
+    {
+      "report": "verification/main-scroll/before-main-scroll.json",
+      "pid": 17944,
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 2,
+      "notRun": 115,
+      "suiteMessages": [],
+      "note": "只选择两项新增测试，验证旧脚本不保存主滚动区；115 项由名称筛选排除，不是性能用例跳过。"
+    },
+    {
+      "report": "verification/main-scroll/before-budget-update.json",
+      "pid": 56540,
+      "exitCode": 1,
+      "passed": 116,
+      "failed": 1,
+      "notRun": 0,
+      "suiteMessages": [],
+      "note": "两项滚动测试通过；旧留白结构断言与新独立操作区不匹配。"
+    },
+    {
+      "report": "verification/main-scroll/editing-parse-error-1.json",
+      "pid": 2604,
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 0,
+      "suiteMessages": [
+        "Transform failed with 1 error:\n\n[PARSE_ERROR] Unexpected token\n      ╭─[ test/tangyou_home.test.ts:1225:6 ]\n      │\n 1225 │   }););\n      │      ┬  \n      │      ╰── \n──────╯\n"
+      ],
+      "note": "测试块替换期间存在多余结束符；解析失败，未执行测试。"
+    },
+    {
+      "report": "verification/main-scroll/editing-parse-error-2.json",
+      "pid": 59068,
+      "exitCode": 1,
+      "passed": 0,
+      "failed": 0,
+      "notRun": 0,
+      "suiteMessages": [
+        "Transform failed with 1 error:\n\n[PARSE_ERROR] Expected `}` but found `EOF`\n      ╭─[ test/tangyou_home.test.ts:1557:4 ]\n      │\n 1065 │ describe(\"home responsive declarations and explicit width budgets\", () => {\n      │                                                                           ┬  \n      │                                                                           ╰── Opened here\n      │ \n 1557 │ });\n      │    │ \n      │    ╰─ `}` expected\n──────╯\n"
+      ],
+      "note": "修正测试块结束符时遗漏外层闭合；解析失败，未执行测试。"
+    },
+    {
+      "report": "verification/main-scroll/complete-home-tests.json",
+      "pid": 48628,
+      "exitCode": 0,
+      "passed": 117,
+      "failed": 0,
+      "notRun": 0,
+      "suiteMessages": [],
+      "note": "已从原测试文件重新定位精确块边界，完整首页专项通过。"
+    }
+  ]
+}
