@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Tangyou Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "planId",
+    "planName",
+    "version",
+    "owner",
+    "period",
+    "timezone",
+    "profile",
+    "events",
+    "safetyNotice"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "planId": {
+      "type": "string",
+      "minLength": 8
+    },
+    "planName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "owner": {
+      "type": "object",
+      "required": [
+        "displayName"
+      ],
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "accountRef": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "startDate",
+        "endDate",
+        "kind"
+      ],
+      "properties": {
+        "startDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "endDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "kind": {
+          "enum": [
+            "week",
+            "month",
+            "quarter",
+            "half-year",
+            "year",
+            "three-year",
+            "five-year",
+            "custom"
+          ]
+        }
+      }
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "uid",
+          "title",
+          "start",
+          "end",
+          "source",
+          "confirmation"
+        ],
+        "properties": {
+          "uid": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 255
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "start": {
+            "type": "string",
+            "minLength": 10
+          },
+          "end": {
+            "type": "string",
+            "minLength": 10
+          },
+          "allDay": {
+            "type": "boolean"
+          },
+          "rrule": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source": {
+            "enum": [
+              "user",
+              "clinician",
+              "assistant_suggestion"
+            ]
+          },
+          "confirmation": {
+            "enum": [
+              "confirmed",
+              "pending"
+            ]
+          },
+          "reviewRequired": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "safetyNotice": {
+      "type": "string"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.000)?Z$"
+    }
+  }
+}
