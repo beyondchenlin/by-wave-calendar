@@ -852,42 +852,98 @@
   backdrop.addEventListener("click", hideOnMobile);
 
   // ---------- Toast UI Calendar setup ----------
-  // Event text colour follows the calendar colour's luminance: white text
-  // on a pale yellow/blue calendar colour is unreadable in BOTH modes, so
-  // bright colours get black text instead. (WCAG relative luminance. The
-  // switch point is the exact crossover where black and white give the
-  // same ratio — 4.58:1 — so every calendar colour, preset or custom,
-  // ends up with whichever of the two passes AA; a softer near-black
-  // like #1e293b leaves mid-luminance colours such as #3b82f6 and
-  // #6366f1 stranded below 4.5:1 with either choice.)
-  function readableTextOn(hex) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
-    if (!m) return "#ffffff";
-    const n = parseInt(m[1], 16);
-    const lin = (v) => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    };
-    const lum = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-    return lum > 0.179 ? "#000000" : "#ffffff";
+  // Soft pastel event blocks (light mode mixes each calendar hue with pure
+  // white for airy low-saturation cards with crisp charcoal ink; dark mode
+  // mixes with the dark slate surface for soft glowing tints). Past events
+  // recede further with a lighter wash and muted text so upcoming items stand out.
+  function parseHexRgb(hex) {
+    const raw = String(hex || "").trim().replace(/^#/, "");
+    const full = raw.length === 3
+      ? raw.split("").map((ch) => ch + ch).join("")
+      : raw.length >= 6 ? raw.slice(0, 6) : "";
+    if (!/^[0-9a-f]{6}$/i.test(full)) return null;
+    const n = parseInt(full, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
-  // Same colour at reduced strength — used for past events (see the
-  // past-event styling in renderEventsToCalendar).
-  function hexWithAlpha(hex, alpha) {
-    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
-    if (!m) return hex;
-    const n = parseInt(m[1], 16);
-    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+  function mixRgb(fg, bg, weight) {
+    const r = Math.round(fg[0] * weight + bg[0] * (1 - weight));
+    const g = Math.round(fg[1] * weight + bg[1] * (1 - weight));
+    const b = Math.round(fg[2] * weight + bg[2] * (1 - weight));
+    return `rgb(${r}, ${g}, ${b})`;
+  }
+  function isDarkMode() {
+    return document.documentElement.getAttribute("data-mode") === "dark";
+  }
+  function pastelEventStyle(hex, isPast) {
+    const rgb = parseHexRgb(hex) || [71, 114, 250];
+    if (isDarkMode()) {
+      const base = [30, 41, 59];
+      return isPast
+        ? {
+            backgroundColor: mixRgb(rgb, base, 0.18),
+            borderColor: mixRgb(rgb, base, 0.24),
+            dragBackgroundColor: mixRgb(rgb, base, 0.28),
+            color: "#94a3b8",
+          }
+        : {
+            backgroundColor: mixRgb(rgb, base, 0.38),
+            borderColor: mixRgb(rgb, base, 0.50),
+            dragBackgroundColor: mixRgb(rgb, base, 0.52),
+            color: "#f1f5f9",
+          };
+    }
+    const base = [255, 255, 255];
+    return isPast
+      ? {
+          backgroundColor: mixRgb(rgb, base, 0.13),
+          borderColor: mixRgb(rgb, base, 0.16),
+          dragBackgroundColor: mixRgb(rgb, base, 0.22),
+          color: "#9ba1ae",
+        }
+      : {
+          backgroundColor: mixRgb(rgb, base, 0.28),
+          borderColor: mixRgb(rgb, base, 0.34),
+          dragBackgroundColor: mixRgb(rgb, base, 0.42),
+          color: "#262a33",
+        };
+  }
+  const PASTEL_TONES = [
+    { light: "#c8d8ff", lightPast: "#eef2ff", dark: "#283759", darkPast: "#1f283d", dot: "#5b86f7" }, // 柔蓝
+    { light: "#c4f1ec", lightPast: "#edfaf8", dark: "#1f3e3d", darkPast: "#1a2b2e", dot: "#2ec4b6" }, // 薄荷青
+    { light: "#d3f0c7", lightPast: "#f0f9ec", dark: "#263e2a", darkPast: "#1d2c24", dot: "#65c466" }, // 嫩芽绿
+    { light: "#bfe8ff", lightPast: "#ecf7fe", dark: "#1e3a52", darkPast: "#1a293a", dot: "#38bdf8" }, // 晴天蓝
+    { light: "#fcd0db", lightPast: "#fdf0f3", dark: "#47293a", darkPast: "#2f222c", dot: "#f4729b" }, // 樱花粉
+    { light: "#e8dcfc", lightPast: "#f6f1fe", dark: "#362b54", darkPast: "#26223b", dot: "#9d7af7" }, // 淡熏紫
+  ];
+  const CATEGORY_TONE_IDX = { work: 0, meeting: 0, travel: 3, family: 2, health: 4, personal: 5 };
+  const distinctCalColors = new Set(ctx.calendars.map((c) => String(c.color || "").trim().toLowerCase()).filter(Boolean));
+  const useAutoPastelTones = distinctCalColors.size <= 1;
+  function eventToneIndex(e) {
+    const cat = e && (e.category || (e.extra && e.extra.category));
+    if (cat && Object.prototype.hasOwnProperty.call(CATEGORY_TONE_IDX, cat)) return CATEGORY_TONE_IDX[cat];
+    const key = String((e && (e.summary || e.title || e.id)) || "");
+    let h = 17;
+    for (let i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+    return h % PASTEL_TONES.length;
+  }
+  function tonePastelStyle(toneIdx, isPast) {
+    const tone = PASTEL_TONES[toneIdx % PASTEL_TONES.length];
+    if (isDarkMode()) {
+      const bg = isPast ? tone.darkPast : tone.dark;
+      return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.dark, color: isPast ? "#94a3b8" : "#f1f5f9" };
+    }
+    const bg = isPast ? tone.lightPast : tone.light;
+    return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.light, color: isPast ? "#9ba1ae" : "#262a33" };
   }
   const calColorById = new Map(ctx.calendars.map((c) => [c.id, c.color]));
-  const tuiCalendars = ctx.calendars.map((c) => ({
-    id: c.id,
-    name: c.name,
-    backgroundColor: c.color,
-    borderColor: c.color,
-    dragBackgroundColor: c.color,
-    color: readableTextOn(c.color),
-  }));
+  function buildTuiCalendars() {
+    return ctx.calendars.map((c) => ({
+      id: c.id,
+      name: c.name,
+      ...pastelEventStyle(c.color, false),
+    }));
+  }
+  const tuiCalendars = buildTuiCalendars();
 
   // On phones the 7-column week view is unreadable — labels truncate to
   // 2 chars, drag-to-create misfires constantly. Default to "day" on
@@ -932,8 +988,11 @@
   }
 
   const savedView = readSavedView();
+  // Declared before tui.Calendar so template.time can safely read currentView
+  // without a TDZ hazard, and reused as defaultView to keep tab state synced.
+  let currentView = savedView || (isMobileViewport ? "day" : "week");
   const cal = new tui.Calendar("#calendar", {
-    defaultView: savedView || (isMobileViewport ? "day" : "week"),
+    defaultView: currentView,
     useFormPopup: false,
     useDetailPopup: false,
     useCreationPopup: false,
@@ -964,11 +1023,49 @@
     // clients use (#E5484D). app.css additionally pins the colour and
     // lifts the indicator above the event layer.
     theme: {
+      common: {
+        backgroundColor: "transparent",
+        border: "1px solid #f0f1f5",
+        gridSelection: {
+          backgroundColor: "rgba(71, 114, 250, 0.08)",
+          border: "1px solid rgba(71, 114, 250, 0.45)",
+        },
+        dayName: { color: "#8c919b" },
+        holiday: { color: "#8c919b" },
+        saturday: { color: "#8c919b" },
+        today: { color: "#ffffff", backgroundColor: "#4772fa" },
+      },
       week: {
-        nowIndicatorPast: { border: "1px solid #e5484d" },
-        nowIndicatorToday: { border: "1px solid #e5484d" },
-        nowIndicatorFuture: { border: "1px solid #e5484d" },
-        nowIndicatorBullet: { backgroundColor: "#e5484d" },
+        dayName: {
+          borderTop: "none",
+          borderBottom: "1px solid #eceef2",
+          borderLeft: "none",
+          backgroundColor: "transparent",
+        },
+        today: { color: "#4772fa", backgroundColor: "transparent" },
+        pastDay: { color: "#9ca3af" },
+        panelResizer: { border: "1px solid #eceef2" },
+        dayGrid: { borderRight: "1px solid #f2f3f7", backgroundColor: "transparent" },
+        dayGridLeft: { borderRight: "1px solid #f2f3f7", backgroundColor: "transparent" },
+        timeGrid: { borderRight: "1px solid #f2f3f7" },
+        timeGridLeft: { borderRight: "1px solid #f2f3f7", backgroundColor: "transparent" },
+        timeGridHourLine: { borderBottom: "1px solid #f2f3f7" },
+        timeGridHalfHourLine: { borderBottom: "1px solid transparent" },
+        nowIndicatorLabel: { color: "#f05252" },
+        nowIndicatorPast: { border: "1px solid #f05252" },
+        nowIndicatorToday: { border: "1px solid #f05252" },
+        nowIndicatorFuture: { border: "1px solid #f05252" },
+        nowIndicatorBullet: { backgroundColor: "#f05252" },
+        weekend: { backgroundColor: "transparent" },
+      },
+      month: {
+        dayName: { borderLeft: "none", backgroundColor: "transparent" },
+        moreView: {
+          border: "1px solid rgb(var(--c-slate-200))",
+          borderRadius: "12px",
+          boxShadow: "0 10px 30px rgba(15, 23, 42, 0.12)",
+        },
+        weekend: { backgroundColor: "transparent" },
       },
     },
     template: {
@@ -976,32 +1073,45 @@
       timegridDisplayPrimaryTime(model) {
         return String(model.time.getHours()).padStart(2, "0") + ":" + String(model.time.getMinutes()).padStart(2, "0");
       },
-      monthDayName(model) { return `<span class="text-xs text-slate-500">${model.label}</span>`; },
-      // Week header. Toast UI's default puts the weekday name and the date
-      // number side by side, which needs more width than a column has on a
-      // phone: at 375px each column is ~43px and "9 周日" overflowed it by
-      // 14px, so Sunday was visibly cut off at the screen edge. Stack them
-      // below sm (the shape Google/Apple Calendar use on phones) and keep the
-      // familiar side-by-side layout from sm up.
-      // No colours here on purpose: Toast UI puts a per-day `color` inline
-      // style on the wrapper span (grey for past days, brand for today,
-      // red for Sunday), and hardcoding our own would flatten all of that —
-      // an earlier attempt painted every day the same brand colour and lost
-      // the "today" cue entirely. We only set size and stacking, and let its
-      // colour cascade in; opacity keeps the weekday label subordinate to the
-      // date without pinning a colour.
+      monthDayName(model) { return `<span class="text-xs font-medium text-slate-400">${model.label}</span>`; },
       weekDayName(model) {
-        return `<span class="flex h-full flex-col sm:flex-row items-center justify-center gap-0 sm:gap-1.5 leading-tight overflow-hidden">
-          <span class="text-[10px] sm:text-xs opacity-75">${model.dayName}</span>
-          <span class="text-sm sm:text-base font-medium">${model.date}</span>
+        const now = new Date();
+        const inst = model.dateInstance;
+        const isToday = Boolean(
+          inst &&
+          typeof inst.getFullYear === "function" &&
+          inst.getFullYear() === now.getFullYear() &&
+          inst.getMonth() === now.getMonth() &&
+          inst.getDate() === now.getDate()
+        );
+        return `<span class="bwc-week-day-cell${isToday ? " is-today" : ""}">
+          <span class="bwc-week-day-name">${escapeHtml(model.dayName)}</span>
+          <span class="bwc-week-day-num">${escapeHtml(String(model.date))}</span>
         </span>`;
+      },
+      time(event) {
+        const start = event.start && event.start.toDate ? event.start.toDate() : new Date(event.start);
+        const end = event.end && event.end.toDate ? event.end.toDate() : new Date(event.end);
+        const pad = (n) => String(n).padStart(2, "0");
+        const valid = !isNaN(start.getTime()) && !isNaN(end.getTime());
+        const startStr = valid ? `${pad(start.getHours())}:${pad(start.getMinutes())}` : "";
+        const timeRange = valid ? `${startStr}–${pad(end.getHours())}:${pad(end.getMinutes())}` : "";
+        const title = escapeHtml(event.title || "");
+        if (currentView === "month") {
+          const dotColor = (event.raw && event.raw.dotColor) || calColorById.get(event.calendarId) || "#4772fa";
+          const safeColor = /^#[0-9a-f]{3,8}$/i.test(String(dotColor).trim()) ? String(dotColor).trim() : "#4772fa";
+          const isPast = Boolean(event.raw && event.raw.isPast);
+          return `<span class="bwc-month-ev${isPast ? " is-past" : ""}"><span class="bwc-month-ev-dot" style="background:${safeColor}"></span>${startStr ? `<span class="bwc-month-ev-time">${startStr}</span>` : ""}<span class="bwc-month-ev-title">${title}</span></span>`;
+        }
+        const durationMin = valid ? (end.getTime() - start.getTime()) / 60000 : 60;
+        if (durationMin <= 35) {
+          return `<div class="bwc-ev-card bwc-ev-compact"><span class="bwc-ev-title">${title}</span>${timeRange ? `<span class="bwc-ev-time-inline">${timeRange}</span>` : ""}</div>`;
+        }
+        return `<div class="bwc-ev-card"><div class="bwc-ev-title">${title}</div>${timeRange ? `<div class="bwc-ev-time">${timeRange}</div>` : ""}</div>`;
       },
     },
   });
 
-  // Keep this in sync with the defaultView passed to tui.Calendar above —
-  // otherwise the view-switcher buttons start out highlighting the wrong tab.
-  let currentView = savedView || (isMobileViewport ? "day" : "week");
   // 恢复上次停留的日期(12 小时内)。要在第一次 refresh() 之前设好,
   // 否则会先闪一下今天再跳过去。
   const entryParams = new URLSearchParams(window.location.search);
@@ -1111,10 +1221,21 @@
   }
   let hasEverLoadedEvents = false;
 
+  let lastRenderedRawEvents = [];
+  if (typeof MutationObserver !== "undefined") {
+    new MutationObserver(() => {
+      try {
+        cal.setCalendars(buildTuiCalendars());
+        if (lastRenderedRawEvents.length) renderEventsToCalendar(lastRenderedRawEvents);
+      } catch (_e) {}
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
+  }
+
   // Mount the supplied event list into Toast UI Calendar. Pure render —
   // no fetching. Called twice from loadEvents() when stale-while-
   // revalidate is in play (first with cached data, then with fresh).
   function renderEventsToCalendar(rawEvents) {
+    lastRenderedRawEvents = rawEvents;
     cal.clear();
     const now = Date.now();
     const events = rawEvents.map((e) => {
@@ -1123,28 +1244,15 @@
       // the user's local timezone boundary.
       const start = e.allDay ? e.startsAt.slice(0, 10) : e.startsAt;
       const end = e.allDay ? e.endsAt.slice(0, 10) : e.endsAt;
-      // Past-event styling: events whose end is already in the past are
-      // dimmed so the user's eye is drawn to upcoming + in-progress. We
-      // don't move them out of the grid (still browsable in history).
-      // The dimming keeps the event's own calendar colour at 55%
-      // strength — the same treatment the native clients give past
-      // blocks — instead of swapping the block to a neutral slate,
-      // which erased which calendar a past event belonged to and made
-      // the web grid read as a different family from the apps. Text
-      // stays the readable black/white for the full-strength colour;
-      // at 55% over the grid the contrast only improves in light mode
-      // and past blocks are de-emphasised by design in dark mode.
       const endMs = +new Date(e.endsAt);
       const isPast = endMs < now;
       const baseColor = calColorById.get(e.calendarId);
-      const style = isPast && baseColor
-        ? {
-            backgroundColor: hexWithAlpha(baseColor, 0.55),
-            borderColor: hexWithAlpha(baseColor, 0.55),
-            dragBackgroundColor: hexWithAlpha(baseColor, 0.55),
-            color: readableTextOn(baseColor),
-          }
-        : {};
+      const hasCategory = Boolean(e.category || (e.extra && e.extra.category));
+      const toneIdx = (useAutoPastelTones || hasCategory) ? eventToneIndex(e) : -1;
+      const style = toneIdx >= 0
+        ? tonePastelStyle(toneIdx, isPast)
+        : (baseColor ? pastelEventStyle(baseColor, isPast) : {});
+      const dotColor = toneIdx >= 0 ? PASTEL_TONES[toneIdx].dot : baseColor;
       return {
         id: e.id,
         calendarId: e.calendarId,
@@ -1159,7 +1267,7 @@
         // and clickEvent can detect "this is a recurring instance" and
         // prompt 仅此次/此后/系列 instead of silently editing the
         // whole series.
-        raw: { rrule: e.rrule || null, isOccurrence: !!e.isOccurrence },
+        raw: { rrule: e.rrule || null, isOccurrence: !!e.isOccurrence, isPast, dotColor },
         ...style,
       };
     });
@@ -1533,11 +1641,11 @@
         const isToday = isSameYMD(d, today);
         const isSelected = isSameYMD(d, mainSelected);
         cell.className = [
-          "aspect-square inline-flex items-center justify-center rounded",
-          "hover:bg-brand-50 hover:text-brand-700 transition-colors",
+          "aspect-square inline-flex items-center justify-center rounded-full",
+          "hover:bg-brand-50 hover:text-brand-600 transition-colors",
           outside ? "text-slate-300" : "text-slate-700",
-          isToday && !isSelected ? "ring-1 ring-brand-300" : "",
-          isSelected ? "bg-brand-600 text-white hover:bg-brand-700 hover:text-white font-semibold" : "",
+          isToday && !isSelected ? "ring-1 ring-brand-400 text-brand-600 font-medium" : "",
+          isSelected ? "bg-brand-500 text-white hover:bg-brand-600 hover:text-white font-semibold" : "",
         ].filter(Boolean).join(" ");
         cell.textContent = String(d.getDate());
         monthGrid.appendChild(cell);
@@ -3200,9 +3308,9 @@
 
   // ---------- Calendar create / import (Synology-style add menu) ----------
   const COLOR_PALETTE = [
-    "#ef4444", "#f97316", "#f59e0b", "#eab308", "#84cc16",
+    "#f43f5e", "#fb7185", "#f97316", "#f59e0b", "#84cc16",
     "#22c55e", "#10b981", "#14b8a6", "#06b6d4", "#0ea5e9",
-    "#3b82f6", "#6366f1", "#8b5cf6", "#a855f7", "#d946ef",
+    "#38bdf8", "#4772fa", "#6366f1", "#8b5cf6", "#a855f7",
     "#ec4899", "#64748b",
   ];
 

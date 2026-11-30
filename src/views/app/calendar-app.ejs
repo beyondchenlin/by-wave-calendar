@@ -12,20 +12,20 @@
     notch), and the strips that padding reveals must match the surface. %>
 <div id="calendar-app" class="flex-1 min-h-0 flex flex-col bg-white">
   <!-- Top toolbar -->
-  <header class="ty-calendar-toolbar flex flex-wrap items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2 sm:py-3 border-b border-slate-200 bg-white sticky top-14 z-30">
-    <button type="button" id="btn-toggle-sidebar" class="p-2 rounded-md hover:bg-slate-100" aria-label="<%= t("app.toolbar.sidebar") %>">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  <header class="ty-calendar-toolbar flex flex-wrap items-center gap-2 sm:gap-2.5 px-3 sm:px-5 py-2.5 border-b border-slate-100 bg-white sticky top-14 z-30">
+    <button type="button" id="btn-toggle-sidebar" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors" aria-label="<%= t("app.toolbar.sidebar") %>">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <button type="button" id="btn-today" class="rounded-lg border border-slate-200 bg-white px-3 py-2 sm:py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-50 min-h-[36px]"><%= t("app.toolbar.today") %></button>
-    <div class="inline-flex items-center ty-calendar-stepper">
+    <button type="button" id="btn-today" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-[13px] font-medium text-slate-700 hover:bg-slate-50 transition-colors min-h-[34px]"><%= t("app.toolbar.today") %></button>
+    <div class="inline-flex items-center ty-calendar-stepper rounded-lg border border-slate-200 bg-white divide-x divide-slate-200">
       <!-- Touch targets: 36×36 minimum (was 28×28). Apple HIG / Material both
            recommend 44px for ideal touch; 36px is the sane minimum that
            still fits two arrows + the date label on a 360px-wide screen. -->
-      <button type="button" id="btn-prev" class="p-2 rounded-md hover:bg-slate-100 min-w-[36px] min-h-[36px] flex items-center justify-center" aria-label="<%= t("app.toolbar.prev") %>">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      <button type="button" id="btn-prev" class="p-1.5 rounded-l-lg text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors min-w-[34px] min-h-[34px] flex items-center justify-center" aria-label="<%= t("app.toolbar.prev") %>">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
-      <button type="button" id="btn-next" class="p-2 rounded-md hover:bg-slate-100 min-w-[36px] min-h-[36px] flex items-center justify-center" aria-label="<%= t("app.toolbar.next") %>">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      <button type="button" id="btn-next" class="p-1.5 rounded-r-lg text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors min-w-[34px] min-h-[34px] flex items-center justify-center" aria-label="<%= t("app.toolbar.next") %>">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
       </button>
     </div>
     <%# On phones this drops onto its own full-width row (order-last + w-full).
@@ -33,11 +33,11 @@
         rendered as "20…" — and the label is the one thing on this toolbar you
         actually need to read. From sm up it goes back to filling the gap
         between the arrows and the view switcher. %>
-    <h2 id="period-label" class="order-last w-full sm:order-none sm:w-auto text-sm sm:text-lg font-semibold text-slate-900 sm:flex-1 min-w-0 truncate">…</h2>
-    <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 ty-calendar-views">
-      <button type="button" data-view="month" class="view-btn px-3 sm:px-3 py-2 sm:py-1.5 text-sm rounded-md text-slate-600 min-w-[36px]"><%= t("app.toolbar.viewMonth") %></button>
-      <button type="button" data-view="week"  class="view-btn px-3 sm:px-3 py-2 sm:py-1.5 text-sm rounded-md text-slate-600 min-w-[36px]"><%= t("app.toolbar.viewWeek") %></button>
-      <button type="button" data-view="day"   class="view-btn px-3 sm:px-3 py-2 sm:py-1.5 text-sm rounded-md text-slate-600 min-w-[36px]"><%= t("app.toolbar.viewDay") %></button>
+    <h2 id="period-label" class="order-last w-full sm:order-none sm:w-auto text-sm sm:text-[18px] font-semibold tracking-[-0.02em] text-slate-900 sm:flex-1 min-w-0 truncate">…</h2>
+    <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50/80 p-0.5 ty-calendar-views">
+      <button type="button" data-view="month" class="view-btn px-3 py-1.5 text-[13px] rounded-md text-slate-600 hover:text-slate-900 transition-colors min-w-[36px]"><%= t("app.toolbar.viewMonth") %></button>
+      <button type="button" data-view="week"  class="view-btn px-3 py-1.5 text-[13px] rounded-md text-slate-600 hover:text-slate-900 transition-colors min-w-[36px]"><%= t("app.toolbar.viewWeek") %></button>
+      <button type="button" data-view="day"   class="view-btn px-3 py-1.5 text-[13px] rounded-md text-slate-600 hover:text-slate-900 transition-colors min-w-[36px]"><%= t("app.toolbar.viewDay") %></button>
     </div>
     <!-- Sync status chip (offline indicator + pending outbox count).
          Hidden by default; calendar-app.js shows it when state changes.
@@ -48,7 +48,7 @@
     </button>
     <!-- Desktop "new event" button; on mobile the FAB below takes over
          since this lives in a cramped wrapping toolbar. -->
-    <button type="button" id="btn-new-event" class="hidden sm:inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-medium text-white hover:bg-brand-700">
+    <button type="button" id="btn-new-event" class="hidden sm:inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-[13px] font-medium text-white hover:bg-brand-700 transition-colors min-h-[34px]">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
       <span><%= t("app.toolbar.newEvent") %></span>
     </button>
@@ -59,7 +59,7 @@
        click handler is shared with #btn-new-event (calendar-app.js
        binds the same handler to both ids). -->
   <button type="button" id="btn-new-event-fab"
-          class="sm:hidden fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full bg-brand-600 text-white shadow-lg flex items-center justify-center hover:bg-brand-700 active:scale-95 transition-transform"
+          class="sm:hidden fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/25 flex items-center justify-center hover:bg-brand-600 active:scale-95 transition-transform"
           aria-label="<%= t("app.toolbar.newEvent") %>">
     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
   </button>
@@ -93,7 +93,7 @@
          When opened on mobile: becomes a fixed drawer via the .sidebar-open class added by JS.
          When collapsed on desktop: hidden via .sidebar-collapsed (also added by JS). -->
     <aside id="cal-sidebar"
-           class="hidden duo:flex duo:w-60 md:w-64 lg:w-72 flex-shrink-0 border-r border-slate-200 bg-white flex-col">
+           class="hidden duo:flex duo:w-60 md:w-64 lg:w-64 flex-shrink-0 border-r border-slate-100 bg-white flex-col">
       <div class="duo:hidden flex items-center justify-between p-3 border-b border-slate-100">
         <span class="text-sm font-semibold text-slate-700"><%= t("nav.calendar") %></span>
         <button type="button" id="btn-close-sidebar" class="p-1.5 rounded-md hover:bg-slate-100" aria-label="<%= t("app.common.close") %>">
@@ -183,21 +183,21 @@
           输入时在下方实时预览解析结果，回车打开新建表单并回填；
           解析完整（有时间有标题）时预览行另有「直接保存」——不弹窗
           直接建事件，保存后 toast 可打开/撤销；有冲突时自动改开表单。 %>
-      <div class="ty-calendar-quickadd mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50 to-brand-50 px-3 py-1.5">
-        <span class="inline-flex text-brand-700"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
+      <div class="ty-calendar-quickadd mx-3 sm:mx-5 mt-2 mb-1 flex items-center gap-2 rounded-xl border border-slate-200/80 bg-slate-50 px-3 py-1.5">
+        <span class="inline-flex text-brand-500"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
         <input type="text" id="quick-add-input" placeholder="<%= tyQuickAddLabel %>"
                aria-label="<%= tyQuickAddLabel %>"
-               class="flex-1 min-w-0 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
-        <kbd class="hidden sm:inline-block text-xs text-slate-400 bg-white/60 rounded px-1.5 py-0.5">Enter</kbd>
+               class="flex-1 min-w-0 bg-transparent text-[13px] text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
+        <kbd class="hidden sm:inline-block text-[11px] text-slate-400 bg-white border border-slate-200/70 rounded px-1.5 py-0.5">Enter</kbd>
       </div>
-      <div id="quick-add-hint" class="hidden mx-3 sm:mx-5 mt-1 text-xs text-brand-700"></div>
+      <div id="quick-add-hint" class="hidden mx-3 sm:mx-5 mt-1 text-xs text-brand-600"></div>
       <%# "Next event" banner. Hidden when no upcoming event in next 24h
           OR the next event is the one currently in progress. JS toggles
           the .hidden class + fills in #next-event-text. %>
-      <div id="next-event-banner" class="hidden mx-3 sm:mx-5 mt-2 flex items-center gap-2 rounded-lg border border-brand-100 bg-gradient-to-r from-brand-50/70 to-brand-50/70 px-3 py-1.5 text-sm">
-        <span class="text-base">🔔</span>
+      <div id="next-event-banner" class="hidden mx-3 sm:mx-5 mt-1.5 mb-1 flex items-center gap-2 rounded-xl border border-brand-100 bg-brand-50/70 px-3 py-1.5 text-[13px]">
+        <span class="text-sm">🔔</span>
         <span id="next-event-text" class="flex-1 min-w-0 text-slate-700 truncate"></span>
-        <button type="button" id="next-event-jump" class="text-xs text-brand-700 hover:text-brand-800 font-medium flex-shrink-0"><%= t("app.banner.jump") %></button>
+        <button type="button" id="next-event-jump" class="text-xs text-brand-600 hover:text-brand-700 font-medium flex-shrink-0"><%= t("app.banner.jump") %></button>
       </div>
       <%# First-run onboarding nudge. calendar-app.js shows this only
           when the API returns zero events on the very first load, and

@@ -7,15 +7,15 @@
 :root,
 [data-theme="indigo"] {
   --brand-50:  238 242 255;
-  --brand-100: 224 231 255;
-  --brand-200: 199 210 254;
-  --brand-300: 165 180 252;
-  --brand-400: 129 140 248;
-  --brand-500:  99 102 241;
-  --brand-600:  79  70 229;
-  --brand-700:  67  56 202;
-  --brand-800:  55  48 163;
-  --brand-900:  49  46 129;
+  --brand-100: 221 230 255;
+  --brand-200: 194 211 255;
+  --brand-300: 151 179 255;
+  --brand-400: 109 144 252;
+  --brand-500:  71 114 250;
+  --brand-600:  59 102 245;
+  --brand-700:  45  84 218;
+  --brand-800:  36  67 179;
+  --brand-900:  29  54 143;
 }
 [data-theme="emerald"] {
   --brand-50:  236 253 245;
@@ -100,17 +100,17 @@
 :root {
   --c-white: 255 255 255;
   --c-black: 0 0 0;
-  --c-slate-50: 248 250 252;
-  --c-slate-100: 241 245 249;
-  --c-slate-200: 226 232 240;
-  --c-slate-300: 203 213 225;
-  --c-slate-400: 148 163 184;
-  --c-slate-500: 100 116 139;
-  --c-slate-600: 71 85 105;
-  --c-slate-700: 51 65 85;
-  --c-slate-800: 30 41 59;
-  --c-slate-900: 15 23 42;
-  --c-slate-950: 2 6 23;
+  --c-slate-50: 247 248 250;
+  --c-slate-100: 242 243 246;
+  --c-slate-200: 232 234 240;
+  --c-slate-300: 212 216 225;
+  --c-slate-400: 156 163 175;
+  --c-slate-500: 112 118 132;
+  --c-slate-600: 78 85 99;
+  --c-slate-700: 55 61 74;
+  --c-slate-800: 38 42 51;
+  --c-slate-900: 31 35 41;
+  --c-slate-950: 17 20 26;
   --c-red-50: 254 242 242;
   --c-red-100: 254 226 226;
   --c-red-200: 254 202 202;
@@ -715,27 +715,236 @@ body.min-h-screen {
   }
 }
 
-/* Toast UI Calendar tweaks to match our theme */
+/* Toast UI Calendar tweaks to match our minimalist pastel theme.
+   Note: toastui-calendar.min.css loads AFTER styles.css in layout.ejs, so
+   rules that override vendor declarations use `#calendar` specificity (or
+   `!important` where Toast UI writes inline styles). */
 .toastui-calendar-week-view,
 .toastui-calendar-month {
   font-family: inherit;
 }
-.toastui-calendar-template-weekDayname,
-.toastui-calendar-template-monthDayname {
-  color: rgb(100 116 139); /* slate-500 */
+#calendar .toastui-calendar-layout {
+  background-color: rgb(var(--c-white));
+}
+#calendar .toastui-calendar-template-weekDayname,
+#calendar .toastui-calendar-template-monthDayname,
+#calendar .toastui-calendar-template-weekDayName,
+#calendar .toastui-calendar-template-monthDayName {
+  color: rgb(var(--c-slate-400));
   font-weight: 500;
 }
 
-/* Event blocks: one corner radius across every client — 4px, the
-   radius the native week chips, all-day pills and month bars all use.
-   The vendor stylesheet squares the all-day / month bars off
-   (border-radius: 0) and the time block's content layer carries the
-   event's inline colours but no radius of its own. Pin both here.
-   Radius only: Toast UI owns each block's position and size, and the
-   per-event colours stay inline, so a re-render (poll, view switch)
-   lands on exactly the same shape. */
-.toastui-calendar-event-time-content { border-radius: 4px; }
-.toastui-calendar-weekday-event { border-radius: 4px; }
+/* Crisp low-contrast grid hairlines & airy time column (light mode) */
+#calendar .toastui-calendar-day-names,
+#calendar .toastui-calendar-panel-resizer,
+#calendar .toastui-calendar-month-week-item {
+  border-color: rgb(var(--c-slate-200) / 0.85) !important;
+}
+#calendar .toastui-calendar-daygrid-cell,
+#calendar .toastui-calendar-weekday-grid-line,
+#calendar .toastui-calendar-timegrid-hour-rows,
+#calendar .toastui-calendar-timegrid-gridline,
+#calendar .toastui-calendar-panel-grid {
+  border-color: rgb(var(--c-slate-200) / 0.55) !important;
+}
+#calendar .toastui-calendar-gridline-half {
+  border-color: transparent !important;
+}
+#calendar .toastui-calendar-timegrid-time-column .toastui-calendar-timegrid-time {
+  color: rgb(var(--c-slate-400)) !important;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+#calendar .toastui-calendar-timegrid-time-column {
+  padding-right: 6px;
+}
+
+/* Week header sizing & Today pill in week + month views */
+#calendar .toastui-calendar-day-names.toastui-calendar-week {
+  height: 54px !important;
+}
+#calendar .toastui-calendar-day-name-item.toastui-calendar-week {
+  height: 54px !important;
+  line-height: 1.2 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 4px;
+}
+.bwc-week-day-cell {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.2;
+}
+.bwc-week-day-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgb(var(--c-slate-400));
+  letter-spacing: 0.01em;
+}
+.bwc-week-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(var(--c-slate-700));
+  font-variant-numeric: tabular-nums;
+}
+.bwc-week-day-cell.is-today .bwc-week-day-name {
+  color: rgb(var(--brand-500));
+  font-weight: 600;
+}
+.bwc-week-day-cell.is-today .bwc-week-day-num {
+  background-color: rgb(var(--brand-500));
+  color: #ffffff;
+  font-weight: 600;
+}
+#calendar .toastui-calendar-grid-cell-date .toastui-calendar-weekday-grid-date.toastui-calendar-weekday-grid-date-decorator {
+  background-color: rgb(var(--brand-500)) !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+  font-weight: 600;
+}
+
+/* Soft pastel event blocks: Toast UI sets inline borderRadius/borderLeft on
+   .toastui-calendar-event-time (outer) and .toastui-calendar-weekday-event.
+   Override both cleanly for crisp 6px pastel cards with 2-line hierarchy. */
+#calendar .toastui-calendar-event-time {
+  border-radius: 6px !important;
+  border-left: 0 !important;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.55);
+  overflow: hidden;
+  transition: filter 120ms ease;
+}
+#calendar .toastui-calendar-event-time:hover {
+  filter: brightness(0.97);
+}
+#calendar .toastui-calendar-event-time .toastui-calendar-event-time-content {
+  border-radius: 0;
+  padding: 4px 7px !important;
+  height: 100%;
+  box-sizing: border-box;
+}
+#calendar .toastui-calendar-panel-event-wrapper .toastui-calendar-weekday-event {
+  border-radius: 5px !important;
+  border-left: 0 !important;
+  padding-inline: 6px !important;
+}
+#calendar .toastui-calendar-weekday-event-title {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  padding-left: 0;
+}
+
+/* Month view single-day timed events: crisp true-color dot + inline time + title */
+#calendar .toastui-calendar-month-daygrid .toastui-calendar-weekday-event-dot {
+  display: none !important;
+}
+.bwc-month-ev {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  vertical-align: top;
+  line-height: 18px;
+}
+.bwc-month-ev.is-past {
+  opacity: 0.55;
+}
+.bwc-month-ev-dot {
+  flex: 0 0 auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+.bwc-month-ev-time {
+  flex: 0 0 auto;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  color: rgb(var(--c-slate-400));
+  font-variant-numeric: tabular-nums;
+}
+.bwc-month-ev-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Week / Day view 2-line pastel card content */
+.bwc-ev-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.3;
+}
+.bwc-ev-card.bwc-ev-compact {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 5px;
+  line-height: 1.2;
+}
+.bwc-ev-title {
+  font-size: 0.78125rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+.bwc-ev-compact .bwc-ev-title {
+  -webkit-line-clamp: 1;
+  flex: 1 1 auto;
+}
+.bwc-ev-time,
+.bwc-ev-time-inline {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  opacity: 0.62;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bwc-ev-time-inline {
+  flex: 0 0 auto;
+}
+[data-mode="dark"] #calendar .toastui-calendar-event-time {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+[data-mode="dark"] #calendar .toastui-calendar-event-time:hover {
+  filter: brightness(1.08);
+}
+[data-mode="dark"] .bwc-week-day-name {
+  color: rgb(var(--c-slate-400));
+}
+[data-mode="dark"] .bwc-week-day-num {
+  color: rgb(var(--c-slate-700));
+}
+[data-mode="dark"] .bwc-week-day-cell.is-today .bwc-week-day-name {
+  color: rgb(var(--brand-400));
+}
+[data-mode="dark"] .bwc-week-day-cell.is-today .bwc-week-day-num {
+  background-color: rgb(var(--brand-500));
+  color: #ffffff;
+}
 
 /* ---------- Working hours overlay (REMOVED v1.3.8) ----------
    We used to paint a faint grey wash on the time grid for 0:00-9:00
@@ -823,18 +1032,17 @@ body.min-h-screen {
    labels). The library writes most of those inline, hence !important.
    Event blocks keep the calendar's own colour — their text colour is
    chosen per-colour in calendar-app.js. */
-[data-mode="dark"] .toastui-calendar-layout { background-color: rgb(var(--c-white)) !important; }
-[data-mode="dark"] .toastui-calendar-day-names,
-[data-mode="dark"] .toastui-calendar-panel-title,
-[data-mode="dark"] .toastui-calendar-panel-grid,
-[data-mode="dark"] .toastui-calendar-panel-resizer,
-[data-mode="dark"] .toastui-calendar-timegrid-hour-rows,
-[data-mode="dark"] .toastui-calendar-daygrid-cell,
-[data-mode="dark"] .toastui-calendar-weekday-grid-line,
-[data-mode="dark"] .toastui-calendar-gridline-half,
-[data-mode="dark"] .toastui-calendar-timegrid-gridline,
-[data-mode="dark"] .toastui-calendar-month-week-item { border-color: rgb(var(--c-slate-200)) !important; }
-[data-mode="dark"] .toastui-calendar-timegrid-time { color: rgb(var(--c-slate-500)) !important; }
+[data-mode="dark"] #calendar .toastui-calendar-layout { background-color: rgb(var(--c-white)) !important; }
+[data-mode="dark"] #calendar .toastui-calendar-day-names,
+[data-mode="dark"] #calendar .toastui-calendar-panel-title,
+[data-mode="dark"] #calendar .toastui-calendar-panel-grid,
+[data-mode="dark"] #calendar .toastui-calendar-panel-resizer,
+[data-mode="dark"] #calendar .toastui-calendar-timegrid-hour-rows,
+[data-mode="dark"] #calendar .toastui-calendar-daygrid-cell,
+[data-mode="dark"] #calendar .toastui-calendar-weekday-grid-line,
+[data-mode="dark"] #calendar .toastui-calendar-timegrid-gridline,
+[data-mode="dark"] #calendar .toastui-calendar-month-week-item { border-color: rgb(var(--c-slate-200)) !important; }
+[data-mode="dark"] #calendar .toastui-calendar-timegrid-time-column .toastui-calendar-timegrid-time { color: rgb(var(--c-slate-500)) !important; }
 /* Day-name template wrapper carries TUI's own per-day colours (past #bbb,
    future #333, today inherits) — restate it, then let the holiday rules
    below re-tint Saturday/Sunday. */
@@ -866,7 +1074,7 @@ body.min-h-screen {
 [data-mode="dark"] .toastui-calendar-day-name-item.toastui-calendar-holiday-sun { color: rgb(var(--c-red-400)) !important; }
 [data-mode="dark"] .toastui-calendar-grid-selection { background-color: rgb(var(--brand-500) / 0.25); border-color: rgb(var(--brand-400)); color: rgb(var(--c-slate-800)); }
 [data-mode="dark"] .toastui-calendar-more-events,
-[data-mode="dark"] .toastui-calendar-floating-layer { background-color: rgb(var(--c-white)); color: rgb(var(--c-slate-700)); border-color: rgb(var(--c-slate-200)); box-shadow: 0 10px 30px rgb(0 0 0 / 0.5); }
+[data-mode="dark"] .toastui-calendar-floating-layer { background-color: rgb(var(--c-white)) !important; color: rgb(var(--c-slate-700)) !important; border-color: rgb(var(--c-slate-200)) !important; box-shadow: 0 10px 30px rgb(0 0 0 / 0.5) !important; }
 
 /* ---------- Print stylesheet ----------
    When the user picks "Print" (Ctrl/Cmd-P) we want a clean, paper-friendly

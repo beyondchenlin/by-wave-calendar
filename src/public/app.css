@@ -29,10 +29,10 @@
 .toastui-calendar-timegrid .toastui-calendar-timegrid-now-indicator-left,
 .toastui-calendar-timegrid .toastui-calendar-timegrid-now-indicator-today,
 .toastui-calendar-timegrid .toastui-calendar-timegrid-now-indicator-right {
-  border-top: 1px solid #e5484d !important;
+  border-top: 1px solid #f05252 !important;
 }
 .toastui-calendar-timegrid .toastui-calendar-timegrid-now-indicator-marker {
-  background-color: #e5484d !important;
+  background-color: #f05252 !important;
 }
 
 /* Toast animation — enter rises a few px while fading in; the leave

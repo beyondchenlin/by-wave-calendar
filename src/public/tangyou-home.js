@@ -155,12 +155,29 @@
     }
     $("ty-today").hidden = dates.dateKey(selected) === dates.dateKey(today);
   }
+  var CATEGORY_TONE = { work: "0", meeting: "0", travel: "3", family: "2", health: "4", personal: "5" };
+  function useAutoPastelTones() {
+    var colors = new Set();
+    calendars.forEach(function (c) {
+      if (c && typeof c.color === "string" && c.color.trim()) colors.add(c.color.trim().toLowerCase());
+    });
+    return colors.size <= 1;
+  }
+  function eventTone(event) {
+    var cat = event && (event.category || (event.extra && event.extra.category));
+    if (cat && CATEGORY_TONE[cat]) return CATEGORY_TONE[cat];
+    var key = String((event && (event.summary || event.id)) || "");
+    var h = 17;
+    for (var i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+    return String(h % 6);
+  }
   function renderWeek() {
     var end = dates.addDays(start, 6);
     var periodFormat = new Intl.DateTimeFormat(locale, {month:"numeric",day:"numeric"});
     $("ty-week-period").textContent = periodFormat.format(start) + " – " + periodFormat.format(end);
     var fragment = document.createDocumentFragment();
     var emptyWeek = loaded && dates.eventsForWeek(events, start).length === 0;
+    var autoTones = useAutoPastelTones();
     var previewLimit = parseInt(window.getComputedStyle(page).getPropertyValue("--ty-board-limit"), 10);
     if (!Number.isFinite(previewLimit)) previewLimit = 4;
     previewLimit = Math.min(4, Math.max(1, previewLimit));
@@ -189,6 +206,9 @@
       dayEvents.slice(0, previewLimit).forEach(function (event) {
         var state = eventState(event);
         var chip = element("span", "ty-board-event" + (state === "ended" ? " is-ended" : ""));
+        var calendar = calendars.find(function (c) {return c.id === event.calendarId;});
+        if (calendar && /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(calendar.color || "")) chip.style.setProperty("--ty-event-color", calendar.color);
+        if (autoTones || (event.category || (event.extra && event.extra.category))) chip.dataset.tone = eventTone(event);
         chip.append(element("span", "ty-board-event-time", eventTime(event, day)));
         var title = element("span", "ty-board-event-title", event.summary || t("untitled"));
         title.title = event.summary || t("untitled");
@@ -259,6 +279,7 @@
       return;
     }
     status("", "");
+    var autoTones = useAutoPastelTones();
     var fragment = document.createDocumentFragment();
     dayEvents.forEach(function (event) {
       var state = eventState(event);
@@ -273,6 +294,7 @@
       var calendar = calendars.find(function (c) {return c.id === event.calendarId;});
       if (calendar && (calendars.length > 1 || !ownedIds.has(calendar.id))) copy.append(element("span", "ty-event-meta", calendar.name));
       if (calendar && /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(calendar.color || "")) link.style.setProperty("--ty-event-color", calendar.color);
+      if (autoTones || (event.category || (event.extra && event.extra.category))) link.dataset.tone = eventTone(event);
       if (event.location) copy.append(element("span", "ty-event-meta", event.location));
       if (state === "ongoing") copy.append(element("span", "ty-event-state", t("inProgress")));
       if (!ownedIds.has(event.calendarId)) copy.append(element("span", "ty-event-meta ty-readonly", t("readOnlyCalendar")));

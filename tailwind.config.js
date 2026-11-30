@@ -29,9 +29,9 @@ module.exports = {
     extend: {
       fontFamily: {
         sans: [
-          "-apple-system", "BlinkMacSystemFont", "Segoe UI",
-          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
-          "Helvetica Neue", "Helvetica", "Arial", "sans-serif",
+          "-apple-system", "BlinkMacSystemFont", "SF Pro Text", "Inter",
+          "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI",
+          "Microsoft YaHei", "Segoe UI", "Helvetica Neue", "Arial", "sans-serif",
         ],
       },
       colors: {

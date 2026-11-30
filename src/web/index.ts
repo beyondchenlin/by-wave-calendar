@@ -275,16 +275,8 @@ async function ownsCalendar(calendarId: string, userId: string) {
 
 export async function webRoutes(app: FastifyInstance) {
   // -------- Public pages --------
-  app.get("/", async (req, reply) => {
-    const user = await loadUserFromRequest(req);
-    if (user) return reply.redirect("/app");
-    return reply.view("landing", {
-      title: tr(req, "page.home"),
-      metaDescription: tr(req, "meta.description.home"),
-      user: null,
-      csrfToken: csrfTokenFor(req),
-      flash: readFlash(req, reply),
-    });
+  app.get("/", async (_req, reply) => {
+    return reply.redirect("/app/home");
   });
 
   app.get("/about", async (req, reply) => {
@@ -502,7 +494,7 @@ export async function webRoutes(app: FastifyInstance) {
       // already-signed-in users still work.
       const q = (req.query ?? {}) as { return_to?: unknown };
       const r = sanitizeReturnTo(q.return_to);
-      return reply.redirect(r ?? "/app");
+      return reply.redirect(r ?? "/app/home");
     }
     // If /login was opened with an explicit `?return_to=...` (e.g. a
     // shared link to a private page that requires auth, or the QR-pair
@@ -631,8 +623,8 @@ export async function webRoutes(app: FastifyInstance) {
     void notifyLoginSuccess(req, user, "password").catch((err) => req.log.warn({ err }, "login_alert_failed"));
     void recordLoginEvent(req, user.id, "password").catch((err) => req.log.warn({ err }, "login_event_failed"));
     // 返回到失效前的页面 —— bwc_return_to 是登录前由 loadAuthedUser
-    // 写入的。如果没有就回到 /app。
-    return reply.redirect(consumeReturnTo(req, reply) ?? "/app");
+    // 写入的。如果没有就回到糖友首页 /app/home。
+    return reply.redirect(consumeReturnTo(req, reply) ?? "/app/home");
   });
 
   // -------- Login challenge (new-device email code) --------
@@ -683,7 +675,7 @@ export async function webRoutes(app: FastifyInstance) {
     if (user.mfaEnabled) return reply.redirect("/login/mfa");
     void notifyLoginSuccess(req, user, "password").catch((err) => req.log.warn({ err }, "login_alert_failed"));
     void recordLoginEvent(req, user.id, "password").catch((err) => req.log.warn({ err }, "login_event_failed"));
-    return reply.redirect(consumeReturnTo(req, reply) ?? "/app");
+    return reply.redirect(consumeReturnTo(req, reply) ?? "/app/home");
   });
 
   // -------- Forgot / reset password --------
@@ -819,7 +811,7 @@ export async function webRoutes(app: FastifyInstance) {
       inviteToken = token!;
     }
     const user = await loadUserFromRequest(req);
-    if (user) return reply.redirect("/app");
+    if (user) return reply.redirect("/app/home");
     const inviteForValidation = inviteToken ? await validateInvite(inviteToken) : null;
     return reply.view("auth/register", {
       title: tr(req, "register.title"),

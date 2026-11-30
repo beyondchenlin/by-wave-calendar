@@ -18,7 +18,7 @@
         light surface; the script corrects it before first paint (and,
         unlike a media-attribute pair of metas, also follows a manual
         light/dark preference). %>
-    <meta name="theme-color" content="#f8fafc" />
+    <meta name="theme-color" content="#f5f6f8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <%# 本机阅读字号偏好：在首屏样式加载前应用，避免页面先小字闪烁。仅影响当前浏览器，不上传健康或账户数据。 %>
     <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
@@ -53,7 +53,7 @@
           // values match the app surfaces (slate-50 / the dark splash's
           // deep end) so the status-bar area blends into the page.
           var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute("content", dark ? "#0b1120" : "#f8fafc");
+          if (tc) tc.setAttribute("content", dark ? "#0b1120" : "#f5f6f8");
         }
         apply();
         if (mq.addEventListener) mq.addEventListener("change", apply);
@@ -202,7 +202,7 @@
         position: fixed; inset: 0; z-index: 9999;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
         gap: 1.25rem;
-        background: linear-gradient(160deg, #f8fafc 0%, #eef2ff 60%, #ede9fe 100%);
+        background: linear-gradient(160deg, #f5f6f8 0%, #eef2ff 60%, #e8eeff 100%);
         transition: opacity 220ms ease, visibility 0s linear 220ms;
         opacity: 1; visibility: visible;
       }
@@ -213,11 +213,11 @@
         animation: bwc-pulse 1.6s ease-in-out infinite;
       }
       .bwc-boot-splash__logo img { width: 64px; height: 64px; object-fit: contain; border-radius: 16px; }
-      .bwc-boot-splash__name { font-size: 14px; font-weight: 500; color: #475569; letter-spacing: 0.5px; }
+      .bwc-boot-splash__name { font-size: 14px; font-weight: 500; color: #4e5563; letter-spacing: 0.4px; }
       .bwc-boot-splash__spinner {
         width: 22px; height: 22px; border-radius: 50%;
-        border: 2.5px solid rgba(79, 70, 229, 0.18);
-        border-top-color: #4f46e5;
+        border: 2.5px solid rgba(71, 114, 250, 0.18);
+        border-top-color: #4772fa;
         animation: bwc-spin 0.7s linear infinite;
       }
       .bwc-boot-splash__msg { font-size: 12px; color: #64748b; margin-top: -0.25rem; min-height: 1em; }
