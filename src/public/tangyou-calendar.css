@@ -268,24 +268,31 @@
     max-height: calc(100dvh - var(--bwc-sat, 0px) - var(--bwc-sab, 0px) - 1rem) !important;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-radius: 1.25rem;
+    border-radius: 1.5rem 1.5rem 0 0;
     background: var(--ty-paper, rgb(var(--c-white)));
+  }
+  html[data-tangyou="true"] #modal-event > .bwc-event-modal-card {
+    overflow: hidden;
   }
   html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), textarea) {
     min-width: 0;
     max-width: 100%;
-    min-height: 48px;
+    min-height: 44px;
     font-size: 1rem;
     line-height: 1.4;
   }
-  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] button { min-width: 48px; }
+  html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] button { min-width: 44px; }
+  html[data-tangyou="true"] #modal-event #duration-chips button { min-height: 36px; min-width: 0; font-size: .8125rem; padding-inline: .65rem; }
+  html[data-tangyou="true"] #modal-event #btn-enter-edit { min-height: 36px; min-width: 0; font-size: .875rem; }
+  html[data-tangyou="true"] #modal-event #event-modal-header button.modal-close,
+  html[data-tangyou="true"] #modal-event #btn-view-delete { min-height: 38px; min-width: 38px; }
   html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(.text-xs, .text-sm) {
     font-size: .875rem;
     line-height: 1.5;
   }
   html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input, textarea).text-sm,
   html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] :is(button, select, input, textarea).text-xs {
-    font-size: 1rem;
+    font-size: .9375rem;
   }
   html[data-tangyou="true"] #calendar-app ~ [id^="modal-"] > div > div:first-child {
     flex-wrap: wrap;
@@ -296,20 +303,10 @@
     overflow-wrap: anywhere;
   }
   html[data-tangyou="true"] #nl-input { min-width: 0; }
-  html[data-tangyou="true"] #form-event > .flex.flex-wrap > div {
-    display: grid;
-    grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
-    width: 100%;
-    align-items: center;
-  }
-  html[data-tangyou="true"] #form-event > .flex.flex-wrap > label {
-    min-height: 48px;
-    font-size: 1rem;
-  }
-  html[data-tangyou="true"] #form-event :is(select, input[type="datetime-local"], input[type="date"]) { width: 100%; }
-  html[data-tangyou="true"] #form-event label.block { font-size: 1rem; }
+  html[data-tangyou="true"] #form-event :is(input[type="datetime-local"], input[type="date"]) { width: 100%; }
+  html[data-tangyou="true"] #form-event select[name="category"] { width: 100%; }
+  html[data-tangyou="true"] #form-event label.block { font-size: .875rem; }
   html[data-tangyou="true"] #duration-chips { flex-wrap: wrap; }
-  html[data-tangyou="true"] #duration-chips > span { width: 100%; }
   html[data-tangyou="true"] #attendee-summary { flex-wrap: wrap; }
   html[data-tangyou="true"] #shopping-lists-actions { align-items: stretch; }
   html[data-tangyou="true"] #shopping-lists-select { flex-basis: 100%; }

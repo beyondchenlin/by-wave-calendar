@@ -90,6 +90,124 @@
 
   <a id="ty-new-fab" class="ty-new-fab" href="<%= tyCreateHref %>" data-ty-new aria-label="<%= t(canCreatePlan ? 'ty.addSchedule' : 'ty.createCalendar') %>" title="<%= t(canCreatePlan ? 'ty.addSchedule' : 'ty.createCalendar') %>"><%- include('../partials/tangyou-icon', {icon:'plus'}) %></a>
 </div>
+
+<div id="ty-event-modal" class="ty-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ty-ev-modal-title" hidden>
+  <div class="ty-modal-card">
+    <div class="ty-modal-handle" aria-hidden="true"><span></span></div>
+    <div class="ty-modal-header">
+      <h2 id="ty-ev-modal-title"><%= t('app.js.modal.eventDetails') %></h2>
+      <div class="ty-modal-header-actions">
+        <button type="button" id="ty-ev-edit-btn" class="ty-modal-pill-btn" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+          <span><%= t('app.event.editButton') %></span>
+        </button>
+        <button type="button" id="ty-ev-del-btn" class="ty-modal-icon-btn is-danger" aria-label="<%= t('common.delete') %>" title="<%= t('common.delete') %>" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6"/></svg>
+        </button>
+        <button type="button" id="ty-ev-close-btn" class="ty-modal-icon-btn" aria-label="<%= t('app.common.close') %>" title="<%= t('app.common.close') %>">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ty-modal-body">
+      <div id="ty-ev-view" class="ty-ev-view" hidden>
+        <div id="ty-ev-hero" class="ty-ev-hero">
+          <div id="ty-ev-summary" class="ty-ev-summary"></div>
+          <div id="ty-ev-time" class="ty-ev-time"></div>
+          <div id="ty-ev-badges" class="ty-ev-badges" hidden></div>
+        </div>
+        <div class="ty-ev-meta-list">
+          <div id="ty-ev-cal-row" class="ty-ev-meta-row" hidden>
+            <span id="ty-ev-cal-dot" class="ty-ev-cal-dot"></span>
+            <span id="ty-ev-cal-name"></span>
+          </div>
+          <div id="ty-ev-loc-row" class="ty-ev-meta-row" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="ty-ev-loc-text"></span>
+          </div>
+          <div id="ty-ev-notes-row" class="ty-ev-notes" hidden></div>
+        </div>
+        <div class="ty-ev-view-footer">
+          <a id="ty-ev-open-cal" class="ty-ev-cal-link" href="/app">
+            <span><%= t('ty.fullCalendar') %></span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <form id="ty-ev-form" class="ty-ev-form" hidden>
+        <input type="hidden" name="id" />
+        <input type="text" name="summary" required maxlength="500" class="ty-ev-title-input" placeholder="<%= t('app.event.titlePlaceholder') %>" />
+
+        <div class="ty-ev-group">
+          <div class="ty-ev-time-head">
+            <div class="ty-ev-switch-wrap">
+              <input type="hidden" name="allDay" value="0" />
+              <button type="button" id="ty-ev-allday-btn" class="ty-switch" role="switch" aria-checked="false" aria-label="<%= t('app.event.allDay') %>"><span></span></button>
+              <span class="ty-ev-switch-label"><%= t('app.event.allDay') %></span>
+            </div>
+            <div class="ty-ev-chips" id="ty-ev-chips">
+              <button type="button" data-ty-dur="30"><%= t('app.event.duration30m') %></button>
+              <button type="button" data-ty-dur="60"><%= t('app.event.duration1h') %></button>
+              <button type="button" data-ty-dur="120"><%= t('app.event.duration2h') %></button>
+            </div>
+          </div>
+          <div id="ty-ev-time-grid" class="ty-ev-grid2">
+            <label><span><%= t('app.event.starts') %></span><input type="datetime-local" name="startsAt" step="300" required /></label>
+            <label><span><%= t('app.event.ends') %></span><input type="datetime-local" name="endsAt" step="300" required /></label>
+          </div>
+          <div id="ty-ev-date-grid" class="ty-ev-grid2" hidden>
+            <label><span><%= t('app.event.startDate') %></span><input type="date" name="startsAtDate" /></label>
+            <label><span><%= t('app.event.endDate') %></span><input type="date" name="endsAtDate" /></label>
+          </div>
+        </div>
+
+        <div class="ty-ev-group ty-ev-rows">
+          <label class="ty-ev-row"><span><%= t('nav.calendar') %></span><select name="calendarId" required></select></label>
+          <label class="ty-ev-row">
+            <span><%= t('app.event.repeat') %></span>
+            <select name="rrule">
+              <option value=""><%= t('app.event.repeatNone') %></option>
+              <option value="FREQ=DAILY"><%= t('app.event.repeatDaily') %></option>
+              <option value="FREQ=WEEKLY"><%= t('app.event.repeatWeekly') %></option>
+              <option value="FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"><%= t('app.event.repeatWeekdays') %></option>
+              <option value="FREQ=MONTHLY"><%= t('app.event.repeatMonthly') %></option>
+              <option value="FREQ=YEARLY"><%= t('app.event.repeatYearly') %></option>
+            </select>
+          </label>
+        </div>
+
+        <div id="ty-ev-scope-wrap" class="ty-ev-group" hidden>
+          <div class="ty-ev-scope-label"><%= t('app.event.repeat') %></div>
+          <div class="ty-ev-scope-seg">
+            <label><input type="radio" name="scope" value="instance" checked /><span><%= t('app.js.recurring.onlyThis') %></span></label>
+            <label><input type="radio" name="scope" value="future" /><span><%= t('app.js.recurring.thisAndFuture') %></span></label>
+            <label><input type="radio" name="scope" value="series" /><span><%= t('app.js.recurring.all') %></span></label>
+          </div>
+        </div>
+
+        <details id="ty-ev-more" class="ty-ev-more">
+          <summary><span><%= t('app.event.location') %> · <%= t('app.event.notes') %></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <div class="ty-ev-more-body">
+            <label class="ty-ev-field"><span><%= t('app.event.location') %></span><input type="text" name="location" maxlength="500" placeholder="<%= t('app.event.optional') %>" /></label>
+            <label class="ty-ev-field"><span><%= t('app.event.notes') %></span><textarea name="description" maxlength="5000" rows="2" placeholder="<%= t('app.event.notesPlaceholder') %>"></textarea></label>
+          </div>
+        </details>
+
+        <p id="ty-ev-error" class="ty-ev-error" role="alert" hidden></p>
+
+        <div class="ty-modal-footer">
+          <button type="button" id="ty-ev-form-del" class="ty-modal-del-link" hidden><%= t('common.delete') %></button>
+          <div class="ty-modal-footer-right">
+            <button type="button" id="ty-ev-cancel-btn" class="ty-button"><%= t('common.cancel') %></button>
+            <button type="submit" id="ty-ev-save-btn" class="ty-button ty-primary"><%= t('common.save') %></button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
 <script type="application/json" id="ty-home-strings" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(homeStrings) : JSON.stringify(homeStrings).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
 <script type="application/json" id="ty-owned-calendar-ids" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []) : JSON.stringify(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
 <script src="<%= typeof jsBasePath !== 'undefined' ? jsBasePath : '/static' %>/tangyou-dates.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>

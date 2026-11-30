@@ -39,6 +39,8 @@
   var nextFrom = null;
   var nextTo = null;
   var nextDay = null;
+  var currentNextEvent = null;
+  var dayEventMap = new Map();
   var monthEvents = [];
   var monthLoaded = false;
   var monthController = null;
@@ -167,8 +169,8 @@
     var cat = event && (event.category || (event.extra && event.extra.category));
     if (cat && CATEGORY_TONE[cat]) return CATEGORY_TONE[cat];
     var key = String((event && (event.summary || event.id)) || "");
-    var h = 17;
-    for (var i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+    var h = 3;
+    for (var i = 0; i < key.length; i++) h = (Math.imul(h, 33) + key.charCodeAt(i)) >>> 0;
     return String(h % 6);
   }
   function renderWeek() {
@@ -280,13 +282,16 @@
     }
     status("", "");
     var autoTones = useAutoPastelTones();
+    dayEventMap.clear();
     var fragment = document.createDocumentFragment();
     dayEvents.forEach(function (event) {
       var state = eventState(event);
       var item = element("li", "ty-event" + (state === "ended" ? " is-ended" : state === "ongoing" ? " is-ongoing" : ""));
       var link = element("a", "ty-event-link");
+      var evKey = JSON.stringify([event.calendarId, event.id, event.startsAt]);
+      dayEventMap.set(evKey, event);
       link.href = eventUrl(event, selected);
-      link.dataset.eventKey = JSON.stringify([event.calendarId, event.id, event.startsAt]);
+      link.dataset.eventKey = evKey;
       link.title = t(ownedIds.has(event.calendarId) ? "viewEdit" : "viewOnly");
       link.append(element("span", "ty-event-time", eventTime(event, selected)));
       var copy = element("span", "ty-event-copy");
@@ -365,6 +370,7 @@
       return dates.eventWindow(a).start - dates.eventWindow(b).start;
     });
     var event = candidates[0];
+    currentNextEvent = event || null;
     var card = $("ty-next-card");
     card.classList.toggle("is-empty", !event);
     $("ty-next-content").hidden = !event;
@@ -571,6 +577,401 @@
   $("ty-retry").addEventListener("click", function () {void loadWeek();});
   $("ty-next-retry").addEventListener("click", function () {void loadNext();});
   $("ty-next-day").addEventListener("click", function () {if (nextDay) choose(nextDay, true);});
+
+  // ---------- Inline Event Detail / Create / Edit Modal on Home ----------
+  (function setupHomeEventModal() {
+    var modal = $("ty-event-modal");
+    var form = $("ty-ev-form");
+    var view = $("ty-ev-view");
+    if (!modal || !form || !view) return;
+
+    var modalTitle = $("ty-ev-modal-title");
+    var editBtn = $("ty-ev-edit-btn");
+    var delBtn = $("ty-ev-del-btn");
+    var closeBtn = $("ty-ev-close-btn");
+    var cancelBtn = $("ty-ev-cancel-btn");
+    var formDelBtn = $("ty-ev-form-del");
+    var saveBtn = $("ty-ev-save-btn");
+    var errorEl = $("ty-ev-error");
+    var scopeWrap = $("ty-ev-scope-wrap");
+    var moreDetails = $("ty-ev-more");
+    var timeGrid = $("ty-ev-time-grid");
+    var dateGrid = $("ty-ev-date-grid");
+    var allDayBtn = $("ty-ev-allday-btn");
+    var chips = $("ty-ev-chips");
+    var activeEvent = null;
+    var activeDay = null;
+    var activeCalList = [];
+    var customRruleOpt = null;
+    var busySubmit = false;
+    var lastTrigger = null;
+
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    function toLocalDt(d) {
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    }
+    function toLocalDate(d) {
+      return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    }
+    function csrfToken() {
+      var meta = document.querySelector('meta[name="csrf-token"]');
+      return meta ? meta.getAttribute("content") || "" : "";
+    }
+    function knownCalendars() {
+      var map = new Map();
+      [calendars, nextCalendars].forEach(function (list) {
+        (list || []).forEach(function (c) { if (c && c.id && !map.has(c.id)) map.set(c.id, c); });
+      });
+      return Array.from(map.values());
+    }
+    function setAllDayValue(val) {
+      var on = !!val;
+      form.elements.allDay.value = on ? "1" : "0";
+      if (allDayBtn) allDayBtn.setAttribute("aria-checked", String(on));
+      syncAllDayInputs();
+    }
+    function syncAllDayInputs() {
+      var isAllDay = form.elements.allDay.value === "1";
+      timeGrid.hidden = isAllDay;
+      dateGrid.hidden = !isAllDay;
+      if (chips) chips.hidden = isAllDay;
+      form.elements.startsAt.required = !isAllDay;
+      form.elements.endsAt.required = !isAllDay;
+      form.elements.startsAtDate.required = isAllDay;
+      form.elements.endsAtDate.required = isAllDay;
+    }
+    function formatDetailRange(ev) {
+      var s = new Date(ev.startsAt), e = new Date(ev.endsAt);
+      if (isNaN(s.getTime()) || isNaN(e.getTime())) return "";
+      var sameDay = dates.dateKey(s) === dates.dateKey(e);
+      if (ev.allDay) {
+        var endIncl = new Date(e.getTime() - 1);
+        var allSame = dates.dateKey(s) === dates.dateKey(endIncl);
+        return allSame ? formatter.format(s) + " · " + t("allDay") : formatter.format(s) + " – " + formatter.format(endIncl) + " · " + t("allDay");
+      }
+      return sameDay
+        ? formatter.format(s) + " · " + timeFormatter.format(s) + " – " + timeFormatter.format(e)
+        : formatter.format(s) + " " + timeFormatter.format(s) + " – " + formatter.format(e) + " " + timeFormatter.format(e);
+    }
+    function rruleLabel(rule) {
+      if (!rule) return "";
+      var sel = form.elements.rrule;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === rule) return sel.options[i].textContent.trim();
+      }
+      if (/FREQ=DAILY/i.test(rule)) return sel.options[1]?.textContent.trim() || rule;
+      if (/FREQ=WEEKLY/i.test(rule)) return sel.options[2]?.textContent.trim() || rule;
+      if (/FREQ=MONTHLY/i.test(rule)) return sel.options[4]?.textContent.trim() || rule;
+      if (/FREQ=YEARLY/i.test(rule)) return sel.options[5]?.textContent.trim() || rule;
+      return rule;
+    }
+    function populateCalendarsSelect(preferredId) {
+      var sel = form.elements.calendarId;
+      sel.replaceChildren();
+      var ownedCals = knownCalendars().filter(function (c) { return ownedIds.has(c.id); });
+      activeCalList = ownedCals;
+      ownedCals.forEach(function (c) {
+        var opt = document.createElement("option");
+        opt.value = c.id;
+        opt.textContent = c.name;
+        sel.append(opt);
+      });
+      if (preferredId && ownedCals.some(function (c) { return c.id === preferredId; })) sel.value = preferredId;
+      return ownedCals.length > 0;
+    }
+    function setRruleSelect(value) {
+      var sel = form.elements.rrule;
+      if (customRruleOpt) { customRruleOpt.remove(); customRruleOpt = null; }
+      var normalized = String(value || "").trim();
+      if (!normalized) { sel.value = ""; return; }
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value === normalized) { sel.value = normalized; return; }
+      }
+      customRruleOpt = document.createElement("option");
+      customRruleOpt.value = normalized;
+      customRruleOpt.textContent = rruleLabel(normalized);
+      sel.append(customRruleOpt);
+      sel.value = normalized;
+    }
+    function setError(msg) {
+      errorEl.textContent = msg || "";
+      errorEl.hidden = !msg;
+    }
+    function showModal() {
+      setError("");
+      modal.hidden = false;
+      requestAnimationFrame(function () { modal.classList.add("is-open"); });
+    }
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modal.hidden = true;
+      setError("");
+      if (lastTrigger && typeof lastTrigger.focus === "function" && lastTrigger.isConnected) {
+        try { lastTrigger.focus({ preventScroll: true }); } catch (_e) {}
+      }
+      lastTrigger = null;
+    }
+    function openView(ev, day, trigger) {
+      activeEvent = ev;
+      activeDay = day || selected;
+      lastTrigger = trigger || document.activeElement;
+      var owned = ownedIds.has(ev.calendarId) && typeof ev.id === "string" && !!ev.id;
+      var cal = knownCalendars().find(function (c) { return c.id === ev.calendarId; });
+      view.hidden = false;
+      form.hidden = true;
+      editBtn.hidden = !owned;
+      delBtn.hidden = !owned;
+      modalTitle.textContent = modalTitle.dataset.detailLabel || modalTitle.textContent;
+      if (!modalTitle.dataset.detailLabel) modalTitle.dataset.detailLabel = modalTitle.textContent;
+
+      var hero = $("ty-ev-hero");
+      hero.removeAttribute("data-tone");
+      hero.style.removeProperty("--ty-event-color");
+      hero.classList.toggle("is-ended", eventState(ev) === "ended");
+      if (cal && /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(cal.color || "")) hero.style.setProperty("--ty-event-color", cal.color);
+      if (useAutoPastelTones() || (ev.category || (ev.extra && ev.extra.category))) hero.dataset.tone = eventTone(ev);
+
+      $("ty-ev-summary").textContent = ev.summary || t("untitled");
+      $("ty-ev-time").textContent = formatDetailRange(ev);
+
+      var badges = $("ty-ev-badges");
+      badges.replaceChildren();
+      var rlbl = rruleLabel(ev.rrule);
+      if (rlbl) badges.append(element("span", "ty-ev-badge", rlbl));
+      if (!owned) badges.append(element("span", "ty-ev-badge", t("readOnlyCalendar")));
+      badges.hidden = badges.children.length === 0;
+
+      var calRow = $("ty-ev-cal-row");
+      if (cal) {
+        calRow.hidden = false;
+        $("ty-ev-cal-name").textContent = cal.name;
+        $("ty-ev-cal-dot").style.backgroundColor = cal.color || "";
+      } else {
+        calRow.hidden = true;
+      }
+
+      var locRow = $("ty-ev-loc-row");
+      var locText = (ev.location || "").trim();
+      locRow.hidden = !locText;
+      $("ty-ev-loc-text").textContent = locText;
+
+      var notesRow = $("ty-ev-notes-row");
+      var notesText = (ev.description || "").trim();
+      notesRow.hidden = !notesText;
+      notesRow.textContent = notesText;
+
+      $("ty-ev-open-cal").href = eventUrl(ev, activeDay);
+      showModal();
+      closeBtn.focus({ preventScroll: true });
+    }
+    function openEditor(ev, day, trigger) {
+      activeEvent = ev || null;
+      activeDay = day || selected;
+      if (trigger) lastTrigger = trigger;
+      if (!populateCalendarsSelect(ev && ev.calendarId)) return false;
+      form.reset();
+      view.hidden = true;
+      form.hidden = false;
+      editBtn.hidden = true;
+      delBtn.hidden = true;
+      var isEdit = Boolean(ev && ev.id);
+      if (!modalTitle.dataset.detailLabel) modalTitle.dataset.detailLabel = modalTitle.textContent;
+      modalTitle.textContent = isEdit ? editBtn.textContent.trim() : t("addSchedule");
+      form.elements.id.value = isEdit ? ev.id : "";
+      form.elements.summary.value = isEdit ? (ev.summary || "") : "";
+      form.elements.location.value = isEdit ? (ev.location || "") : "";
+      form.elements.description.value = isEdit ? (ev.description || "") : "";
+      var startD, endD;
+      if (isEdit) {
+        startD = new Date(ev.startsAt);
+        endD = new Date(ev.endsAt);
+      } else {
+        var base = new Date(activeDay.getTime());
+        if (dates.dateKey(base) === dates.dateKey(today)) {
+          base.setHours(Math.min(22, today.getHours() + 1), 0, 0, 0);
+        } else {
+          base.setHours(9, 0, 0, 0);
+        }
+        startD = base;
+        endD = new Date(base.getTime() + 3600000);
+      }
+      setAllDayValue(Boolean(isEdit && ev.allDay));
+      form.elements.startsAt.value = toLocalDt(startD);
+      form.elements.endsAt.value = toLocalDt(endD);
+      form.elements.startsAtDate.value = toLocalDate(startD);
+      var endDateD = (isEdit && ev.allDay && endD > startD) ? new Date(endD.getTime() - 1) : startD;
+      form.elements.endsAtDate.value = toLocalDate(endDateD);
+      setRruleSelect(isEdit ? ev.rrule : "");
+      var hasRrule = Boolean(isEdit && ev.rrule && String(ev.rrule).trim());
+      scopeWrap.hidden = !hasRrule;
+      var defaultScope = form.querySelector('input[name="scope"][value="instance"]');
+      if (defaultScope) defaultScope.checked = true;
+      moreDetails.open = Boolean(isEdit && ((ev.location || "").trim() || (ev.description || "").trim()));
+      formDelBtn.hidden = !isEdit;
+      syncAllDayInputs();
+      showModal();
+      form.elements.summary.focus({ preventScroll: true });
+      return true;
+    }
+    async function refreshAllViews() {
+      void loadWeek(); void loadNext(); void loadMonth();
+    }
+    async function handleDelete() {
+      if (!activeEvent || !activeEvent.id || busySubmit) return;
+      var hasRrule = Boolean(activeEvent.rrule && String(activeEvent.rrule).trim());
+      var scope = "series";
+      if (hasRrule) {
+        var radio = !form.hidden ? form.querySelector('input[name="scope"]:checked') : null;
+        scope = radio ? radio.value : "instance";
+      }
+      var confirmMsg = hasRrule && scope === "instance"
+        ? "确定删除这一次日程吗？"
+        : "确定删除这项日程吗？";
+      var ok = window.bwc && typeof window.bwc.confirm === "function"
+        ? await window.bwc.confirm({ title: delBtn.getAttribute("aria-label") || "删除", message: confirmMsg, danger: true })
+        : window.confirm(confirmMsg);
+      if (!ok) return;
+      busySubmit = true;
+      try {
+        var qs = hasRrule
+          ? "?scope=" + encodeURIComponent(scope) + "&recurrenceId=" + encodeURIComponent(new Date(activeEvent.startsAt).toISOString())
+          : "";
+        var resp = await fetch("/api/events/" + encodeURIComponent(activeEvent.id) + qs, {
+          method: "DELETE",
+          credentials: "same-origin",
+          headers: { "X-CSRF-Token": csrfToken(), "Accept": "application/json" },
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        closeModal();
+        if (window.bwc && window.bwc.toast) window.bwc.toast("已删除日程", "success");
+        await refreshAllViews();
+      } catch (_err) {
+        setError("删除失败，请稍后重试");
+      } finally {
+        busySubmit = false;
+      }
+    }
+
+    allDayBtn?.addEventListener("click", function () {
+      setAllDayValue(form.elements.allDay.value !== "1");
+    });
+    chips?.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-ty-dur]");
+      if (!btn) return;
+      var mins = Number(btn.dataset.tyDur);
+      var s = new Date(form.elements.startsAt.value);
+      if (!isNaN(s.getTime()) && mins > 0) {
+        form.elements.endsAt.value = toLocalDt(new Date(s.getTime() + mins * 60000));
+      }
+    });
+    editBtn.addEventListener("click", function () { if (activeEvent) openEditor(activeEvent, activeDay); });
+    delBtn.addEventListener("click", handleDelete);
+    formDelBtn.addEventListener("click", handleDelete);
+    closeBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", function () {
+      if (activeEvent && activeEvent.id) openView(activeEvent, activeDay);
+      else closeModal();
+    });
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) { e.preventDefault(); closeModal(); }
+    });
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (busySubmit) return;
+      setError("");
+      var id = form.elements.id.value.trim();
+      var summary = form.elements.summary.value.trim();
+      if (!summary) { setError("请输入事件标题"); return; }
+      var isAllDay = form.elements.allDay.value === "1";
+      var startsIso, endsIso;
+      if (isAllDay) {
+        var sd = form.elements.startsAtDate.value;
+        var ed = form.elements.endsAtDate.value || sd;
+        if (!sd) { setError("请选择日期"); return; }
+        var endNext = dates.parseDateKey(ed);
+        if (!endNext) { setError("日期格式无效"); return; }
+        endNext = dates.addDays(endNext, 1);
+        startsIso = sd + "T00:00:00.000Z";
+        endsIso = dates.dateKey(endNext) + "T00:00:00.000Z";
+      } else {
+        var s = new Date(form.elements.startsAt.value);
+        var en = new Date(form.elements.endsAt.value);
+        if (isNaN(s.getTime()) || isNaN(en.getTime()) || en <= s) {
+          setError("结束时间需晚于开始时间");
+          return;
+        }
+        startsIso = s.toISOString();
+        endsIso = en.toISOString();
+      }
+      var browserTz = "Asia/Shanghai";
+      try { browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || browserTz; } catch (_e) {}
+      var rruleVal = (form.elements.rrule.value || "").trim();
+      var payload = {
+        calendarId: form.elements.calendarId.value,
+        summary: summary,
+        location: form.elements.location.value.trim() || (id ? "" : undefined),
+        description: form.elements.description.value.trim() || (id ? "" : undefined),
+        allDay: isAllDay,
+        startsAt: startsIso,
+        endsAt: endsIso,
+        rrule: rruleVal || (id ? "" : undefined),
+        extra: { timezone: (activeEvent && activeEvent.extra && activeEvent.extra.timezone) || browserTz },
+      };
+      if (id && activeEvent && activeEvent.rrule && String(activeEvent.rrule).trim()) {
+        var scopeRadio = form.querySelector('input[name="scope"]:checked');
+        payload.scope = scopeRadio ? scopeRadio.value : "instance";
+        payload.recurrenceId = new Date(activeEvent.startsAt).toISOString();
+      }
+      busySubmit = true;
+      saveBtn.disabled = true;
+      try {
+        var resp = await fetch(id ? "/api/events/" + encodeURIComponent(id) : "/api/events", {
+          method: id ? "PATCH" : "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json", "X-CSRF-Token": csrfToken(), "Accept": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) {
+          var errTxt = "";
+          try { errTxt = (await resp.json()).error || ""; } catch (_e) {}
+          throw new Error(errTxt || ("HTTP " + resp.status));
+        }
+        closeModal();
+        if (window.bwc && window.bwc.toast) window.bwc.toast(id ? "日程已更新" : "已添加日程", "success");
+        await refreshAllViews();
+      } catch (err) {
+        setError(err && err.message ? err.message : "保存失败，请稍后重试");
+      } finally {
+        busySubmit = false;
+        saveBtn.disabled = false;
+      }
+    });
+
+    function isPlainLeftClick(e) {
+      return !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+    }
+    $("ty-event-list").addEventListener("click", function (e) {
+      if (!isPlainLeftClick(e)) return;
+      var link = e.target.closest("a[data-event-key]");
+      if (!link) return;
+      var ev = dayEventMap.get(link.dataset.eventKey);
+      if (!ev) return;
+      e.preventDefault();
+      openView(ev, selected, link);
+    });
+    $("ty-next-open").addEventListener("click", function (e) {
+      if (!isPlainLeftClick(e) || !currentNextEvent) return;
+      e.preventDefault();
+      openView(currentNextEvent, nextDay || today, $("ty-next-open"));
+    });
+    document.querySelectorAll("[data-ty-new]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        if (!isPlainLeftClick(e) || !canCreate) return;
+        if (openEditor(null, selected, btn)) e.preventDefault();
+      });
+    });
+  })();
 
   var swipe = null;
   var suppressClickUntil = 0;

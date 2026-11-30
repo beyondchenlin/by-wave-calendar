@@ -1182,7 +1182,7 @@ describe("home responsive declarations and explicit width budgets", () => {
       expect(fluid).not.toBeNull();
       monthWidth = pixels("clamp(" + fluid![1] + "," + fluid![2] + "," + fluid![3] + ")", fontSize, containerWidth, viewport);
       expect(monthWidth + gap).toBeLessThan(availableWidth);
-      expect(value(".ty-home-layout", "grid-template-areas", fluidColumns)).toBe('"next week" "month agenda" "overview agenda"');
+      expect(value(".ty-home-layout", "grid-template-areas", fluidColumns)).toBe('"next week" "month week" "month agenda" "overview agenda" ". agenda"');
     }
     expect(minimumTarget).toBeGreaterThanOrEqual(44);
     expect((monthWidth - 2 * monthPadding - 2 * border) / 7).toBeGreaterThanOrEqual(minimumTarget);

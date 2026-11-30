@@ -720,44 +720,211 @@
     }
   }
 
-  // View vs edit mode for the event modal. View = read-only display
-  // with an 编辑 button; edit = inputs enabled, 保存/删除 visible.
+  let modalModeCurrent = "edit";
+  let shoppingListsLinkedCount = 0;
+  function syncShoppingSectionVisibility() {
+    const sec = $("#event-shopping-section");
+    if (!sec) return;
+    if (modalModeCurrent === "view") {
+      sec.classList.toggle("hidden", shoppingListsLinkedCount === 0);
+      const actions = $("#shopping-lists-actions");
+      if (actions) actions.classList.add("hidden");
+    } else {
+      sec.classList.remove("hidden");
+      const hasId = Boolean($("#form-event")?.querySelector('[name="id"]')?.value);
+      const actions = $("#shopping-lists-actions");
+      if (actions) actions.classList.toggle("hidden", !hasId);
+    }
+  }
+
+  function formatEventDetailTime(payload) {
+    const s = payload.startsAt ? new Date(payload.startsAt) : new Date();
+    const e = payload.endsAt ? new Date(payload.endsAt) : new Date(s.getTime() + 3600_000);
+    if (isNaN(s.getTime()) || isNaN(e.getTime())) return "";
+    const dateFmt = new Intl.DateTimeFormat(LOCALE, { month: "long", day: "numeric", weekday: "short" });
+    const timeFmt = new Intl.DateTimeFormat(LOCALE, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    const sameDay = s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth() && s.getDate() === e.getDate();
+    if (payload.allDay) {
+      const endIncl = new Date(e.getTime() - 1);
+      const allDaySame = s.getFullYear() === endIncl.getFullYear() && s.getMonth() === endIncl.getMonth() && s.getDate() === endIncl.getDate();
+      return allDaySame
+        ? `${dateFmt.format(s)} · ${T("app.event.allDay")}`
+        : `${dateFmt.format(s)} – ${dateFmt.format(endIncl)} · ${T("app.event.allDay")}`;
+    }
+    return sameDay
+      ? `${dateFmt.format(s)} · ${timeFmt.format(s)} – ${timeFmt.format(e)}`
+      : `${dateFmt.format(s)} ${timeFmt.format(s)} – ${dateFmt.format(e)} ${timeFmt.format(e)}`;
+  }
+
+  function populateEventDetailView(payload) {
+    const form = $("#form-event");
+    const viewEl = $("#event-detail-view");
+    if (!form || !viewEl) return;
+
+    const summaryText = (payload.summary || form.querySelector('[name="summary"]')?.value || "").trim();
+    const hero = $("#ev-view-hero");
+    const summaryNode = $("#ev-view-summary");
+    const timeNode = $("#ev-view-time");
+    const badgesNode = $("#ev-view-badges");
+    if (summaryNode) summaryNode.textContent = summaryText;
+    if (timeNode) timeNode.textContent = formatEventDetailTime(payload);
+
+    // Match the pastel tone of the event on the calendar grid.
+    const calId = payload.calendarId || form.querySelector('[name="calendarId"]')?.value || "";
+    const baseColor = calColorById.get(calId) || "#4772fa";
+    const hasCategory = Boolean(payload.category);
+    const toneIdx = (useAutoPastelTones || hasCategory) ? eventToneIndex({ summary: summaryText, category: payload.category, id: payload.id }) : -1;
+    const endMs = payload.endsAt ? +new Date(payload.endsAt) : Infinity;
+    const isPast = endMs < Date.now();
+    const style = toneIdx >= 0 ? tonePastelStyle(toneIdx, isPast) : pastelEventStyle(baseColor, isPast);
+    const dotColor = toneIdx >= 0 ? PASTEL_TONES[toneIdx].dot : baseColor;
+    if (hero) {
+      hero.style.backgroundColor = style.backgroundColor || "";
+    }
+
+    // Badges: repeat, category, non-browser timezone (only when present).
+    if (badgesNode) {
+      badgesNode.innerHTML = "";
+      const addBadge = (text) => {
+        if (!text) return;
+        const span = document.createElement("span");
+        span.className = "inline-flex items-center rounded-full bg-white/80 px-2.5 py-0.5 text-[11.5px] font-medium text-slate-700";
+        span.textContent = text;
+        badgesNode.appendChild(span);
+      };
+      const rruleSel = form.querySelector('[name="rrule"]');
+      if (rruleSel && rruleSel.value) {
+        const opt = rruleSel.selectedOptions && rruleSel.selectedOptions[0];
+        if (opt && opt.textContent) addBadge(opt.textContent.trim());
+      }
+      const catSel = form.querySelector('[name="category"]');
+      if (catSel && catSel.value) {
+        const opt = catSel.selectedOptions && catSel.selectedOptions[0];
+        if (opt && opt.textContent) addBadge(opt.textContent.trim());
+      }
+      let browserTz = "";
+      try { browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_e) {}
+      const evTz = form.querySelector('[name="timezone"]')?.value || "";
+      if (evTz && browserTz && evTz !== browserTz) {
+        const tzLbl = form.querySelector("[data-tz-label]")?.textContent?.trim() || evTz;
+        addBadge(tzLbl);
+      }
+      badgesNode.classList.toggle("hidden", badgesNode.children.length === 0);
+    }
+
+    // Calendar row
+    const calSel = form.querySelector('[name="calendarId"]');
+    const calName = calSel?.selectedOptions?.[0]?.textContent?.trim() || "";
+    const calDot = $("#ev-view-cal-dot");
+    const calNameEl = $("#ev-view-cal-name");
+    if (calDot) calDot.style.backgroundColor = dotColor || "#4772fa";
+    if (calNameEl) calNameEl.textContent = calName;
+
+    // Reminder row (hidden when none)
+    const remRow = $("#ev-view-reminder-row");
+    const remText = $("#ev-view-reminder-text");
+    const remSel = form.querySelector('[name="reminder"]');
+    const remExtra = $("#reminder-extra-hint")?.textContent?.trim() || "";
+    const hasRem = Boolean(remSel && remSel.value);
+    if (remRow && remText) {
+      remRow.classList.toggle("hidden", !hasRem);
+      if (hasRem) {
+        const lbl = remSel.selectedOptions?.[0]?.textContent?.trim() || "";
+        remText.textContent = remExtra ? `${lbl} (${remExtra})` : lbl;
+      }
+    }
+
+    // Location row (hidden when empty)
+    const locRow = $("#ev-view-location-row");
+    const locText = $("#ev-view-location-text");
+    const locVal = (payload.location || form.querySelector('[name="location"]')?.value || "").trim();
+    if (locRow && locText) {
+      locRow.classList.toggle("hidden", !locVal);
+      locText.textContent = locVal;
+    }
+
+    // Link + meeting passcode row (hidden when both empty)
+    const linkRow = $("#ev-view-link-row");
+    const linkAnchor = $("#ev-view-link-anchor");
+    const passcodeEl = $("#ev-view-passcode");
+    const urlVal = (payload.url || form.querySelector('[name="url"]')?.value || "").trim();
+    const safeUrl = /^https?:\/\//i.test(urlVal) ? urlVal : "";
+    const pwVal = (payload.meetingPassword || form.querySelector('[name="meetingPassword"]')?.value || "").trim();
+    if (linkRow && linkAnchor && passcodeEl) {
+      linkRow.classList.toggle("hidden", !safeUrl && !pwVal);
+      linkAnchor.classList.toggle("hidden", !safeUrl);
+      if (safeUrl) { linkAnchor.href = safeUrl; linkAnchor.textContent = safeUrl; }
+      passcodeEl.classList.toggle("hidden", !pwVal);
+      if (pwVal) passcodeEl.textContent = pwVal;
+    }
+
+    // Attendees row (hidden when empty)
+    const attRow = $("#ev-view-attendees-row");
+    const attText = $("#ev-view-attendees-text");
+    const attLink = $("#ev-view-attendees-link");
+    const attendees = Array.isArray(payload.attendees) ? payload.attendees : [];
+    if (attRow && attText && attLink) {
+      attRow.classList.toggle("hidden", attendees.length === 0);
+      if (attendees.length > 0) {
+        attText.textContent = $("#attendee-summary-text")?.textContent || "";
+        attLink.href = $("#attendee-manage-link")?.getAttribute("href") || "#";
+      }
+    }
+
+    // Notes box (hidden when empty)
+    const notesRow = $("#ev-view-notes-row");
+    const descVal = (payload.description || form.querySelector('[name="description"]')?.value || "").trim();
+    if (notesRow) {
+      notesRow.classList.toggle("hidden", !descVal);
+      notesRow.textContent = descVal;
+    }
+  }
+
+  // View vs edit mode for the event modal. View = clean read-only detail card
+  // with Edit/Delete icons; edit = modern grouped form with 保存/取消/删除.
   // Set on every openEventModal call; new-event flow goes straight to
   // edit, click-existing goes to view first.
   function setModalMode(mode) {
     const form = $("#form-event");
     if (!form) return;
+    modalModeCurrent = mode;
     const editing = mode === "edit";
-    // Toggle ALL inputs / selects / textareas inside the form.
+    const isExisting = !!form.querySelector('[name="id"]').value;
+    const detailView = $("#event-detail-view");
+    if (detailView) detailView.classList.toggle("hidden", editing);
+    form.classList.toggle("hidden", !editing);
+    // Keep form inputs enabled in edit mode (disabled in view mode for safety).
     form.querySelectorAll("input, select, textarea").forEach((el) => {
-      // Hidden inputs (id / attendees JSON string) must stay enabled
-      // so the form submits with their values.
       if (el.type === "hidden") return;
       el.disabled = !editing;
-      el.classList.toggle("opacity-70", !editing);
-      el.classList.toggle("cursor-not-allowed", !editing);
     });
-    // Footer button visibility.
+    // Natural-language quick-fill is only helpful when creating a brand-new event.
+    const qf = $("#event-quickfill-wrap");
+    if (qf) qf.classList.toggle("hidden", !editing || isExisting);
+    // Header & footer action visibility.
     const submitBtn = form.querySelector('button[type="submit"]');
     const cancelBtn = form.querySelector('.modal-close.rounded-lg');
     const deleteBtn = $("#btn-delete-event");
     const enterEditBtn = $("#btn-enter-edit");
+    const viewDeleteBtn = $("#btn-view-delete");
     if (submitBtn) submitBtn.classList.toggle("hidden", !editing);
     if (cancelBtn) {
       cancelBtn.classList.toggle("hidden", false);
-      // In view mode "Cancel" is misleading — there's nothing to cancel.
-      // Swap the label to "Close" without changing the click behavior.
       cancelBtn.textContent = editing ? T("app.js.common.cancel") : T("app.js.common.close");
     }
-    if (deleteBtn) deleteBtn.classList.toggle("hidden", !editing || !form.querySelector('[name="id"]').value);
+    if (deleteBtn) deleteBtn.classList.toggle("hidden", !editing || !isExisting);
     if (enterEditBtn) enterEditBtn.classList.toggle("hidden", editing);
+    if (viewDeleteBtn) viewDeleteBtn.classList.toggle("hidden", editing || !isExisting);
     // Title
     const titleEl = $("#modal-event-title");
     if (titleEl) {
-      const isExisting = !!form.querySelector('[name="id"]').value;
       titleEl.textContent = editing ? (isExisting ? T("app.js.modal.editEvent") : T("app.js.modal.newEvent")) : T("app.js.modal.eventDetails");
     }
+    syncShoppingSectionVisibility();
   }
+  $("#btn-view-delete")?.addEventListener("click", () => {
+    $("#btn-delete-event")?.click();
+  });
   $$(".modal-close").forEach((b) => b.addEventListener("click", (e) => {
     const m = e.target.closest("[id^=modal-]");
     if (m) closeModal("#" + m.id);
@@ -908,12 +1075,12 @@
         };
   }
   const PASTEL_TONES = [
-    { light: "#c8d8ff", lightPast: "#eef2ff", dark: "#283759", darkPast: "#1f283d", dot: "#5b86f7" }, // 柔蓝
-    { light: "#c4f1ec", lightPast: "#edfaf8", dark: "#1f3e3d", darkPast: "#1a2b2e", dot: "#2ec4b6" }, // 薄荷青
-    { light: "#d3f0c7", lightPast: "#f0f9ec", dark: "#263e2a", darkPast: "#1d2c24", dot: "#65c466" }, // 嫩芽绿
-    { light: "#bfe8ff", lightPast: "#ecf7fe", dark: "#1e3a52", darkPast: "#1a293a", dot: "#38bdf8" }, // 晴天蓝
-    { light: "#fcd0db", lightPast: "#fdf0f3", dark: "#47293a", darkPast: "#2f222c", dot: "#f4729b" }, // 樱花粉
-    { light: "#e8dcfc", lightPast: "#f6f1fe", dark: "#362b54", darkPast: "#26223b", dot: "#9d7af7" }, // 淡熏紫
+    { light: "#c4d7ff", lightPast: "#edf2ff", dark: "#283759", darkPast: "#1f283d", dot: "#5b86f7" }, // 柔蓝
+    { light: "#beeee8", lightPast: "#ebfaf8", dark: "#1f3e3d", darkPast: "#1a2b2e", dot: "#2ec4b6" }, // 薄荷青
+    { light: "#d0efc1", lightPast: "#eff9eb", dark: "#263e2a", darkPast: "#1d2c24", dot: "#65c466" }, // 嫩芽绿
+    { light: "#b7e4ff", lightPast: "#ebf7ff", dark: "#1e3a52", darkPast: "#1a293a", dot: "#38bdf8" }, // 晴天蓝
+    { light: "#fcccd7", lightPast: "#fdeff3", dark: "#47293a", darkPast: "#2f222c", dot: "#f4729b" }, // 樱花粉
+    { light: "#e6d9fc", lightPast: "#f5f0fe", dark: "#362b54", darkPast: "#26223b", dot: "#9d7af7" }, // 淡熏紫
   ];
   const CATEGORY_TONE_IDX = { work: 0, meeting: 0, travel: 3, family: 2, health: 4, personal: 5 };
   const distinctCalColors = new Set(ctx.calendars.map((c) => String(c.color || "").trim().toLowerCase()).filter(Boolean));
@@ -922,8 +1089,8 @@
     const cat = e && (e.category || (e.extra && e.extra.category));
     if (cat && Object.prototype.hasOwnProperty.call(CATEGORY_TONE_IDX, cat)) return CATEGORY_TONE_IDX[cat];
     const key = String((e && (e.summary || e.title || e.id)) || "");
-    let h = 17;
-    for (let i = 0; i < key.length; i++) h = ((h * 33) ^ key.charCodeAt(i)) >>> 0;
+    let h = 3;
+    for (let i = 0; i < key.length; i++) h = (Math.imul(h, 33) + key.charCodeAt(i)) >>> 0;
     return h % PASTEL_TONES.length;
   }
   function tonePastelStyle(toneIdx, isPast) {
@@ -1102,10 +1269,6 @@
           const safeColor = /^#[0-9a-f]{3,8}$/i.test(String(dotColor).trim()) ? String(dotColor).trim() : "#4772fa";
           const isPast = Boolean(event.raw && event.raw.isPast);
           return `<span class="bwc-month-ev${isPast ? " is-past" : ""}"><span class="bwc-month-ev-dot" style="background:${safeColor}"></span>${startStr ? `<span class="bwc-month-ev-time">${startStr}</span>` : ""}<span class="bwc-month-ev-title">${title}</span></span>`;
-        }
-        const durationMin = valid ? (end.getTime() - start.getTime()) / 60000 : 60;
-        if (durationMin <= 35) {
-          return `<div class="bwc-ev-card bwc-ev-compact"><span class="bwc-ev-title">${title}</span>${timeRange ? `<span class="bwc-ev-time-inline">${timeRange}</span>` : ""}</div>`;
         }
         return `<div class="bwc-ev-card"><div class="bwc-ev-title">${title}</div>${timeRange ? `<div class="bwc-ev-time">${timeRange}</div>` : ""}</div>`;
       },
@@ -2439,7 +2602,25 @@
     syncAllDayUI();
     // Show tz hint immediately if the event is anchored to a non-browser zone.
     if (typeof syncTzHint === "function") syncTzHint();
-    // Mode: existing events open in VIEW mode (read-only with 编辑 button);
+    // Auto-expand "more fields" only when an existing event actually uses one of them.
+    const moreDetails = $("#event-more-fields");
+    if (moreDetails) {
+      let browserTz = "";
+      try { browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (_e) {}
+      const evTz = form.querySelector('[name="timezone"]')?.value || "";
+      const hasExtra = Boolean(
+        (payload.location && String(payload.location).trim()) ||
+        (payload.description && String(payload.description).trim()) ||
+        payload.category ||
+        (payload.url && String(payload.url).trim()) ||
+        (payload.meetingPassword && String(payload.meetingPassword).trim()) ||
+        (Array.isArray(payload.attendees) && payload.attendees.length > 0) ||
+        (evTz && browserTz && evTz !== browserTz)
+      );
+      moreDetails.open = Boolean(payload.id && hasExtra);
+    }
+    populateEventDetailView(payload);
+    // Mode: existing events open in VIEW mode (clean reading card with 编辑/删除 icons);
     // new events go straight to EDIT mode. payload.forceEdit lets internal
     // callers override (e.g. the 编辑 button itself).
     const modeFlag = (payload.id && !payload.forceEdit) ? "view" : "edit";
@@ -2469,8 +2650,10 @@
     if (!linked || !actions) return;
     linked.innerHTML = "";
     if (!eventId) {
+      shoppingListsLinkedCount = 0;
       if (unsaved) unsaved.classList.remove("hidden");
       actions.classList.add("hidden");
+      syncShoppingSectionVisibility();
       return;
     }
     if (unsaved) unsaved.classList.add("hidden");
@@ -2484,6 +2667,8 @@
       }
     } catch (_e) { /* leave the section empty; the lists page still works */ }
     const mine = lists.filter((l) => l.eventId === eventId);
+    shoppingListsLinkedCount = mine.length;
+    syncShoppingSectionVisibility();
     const linkable = lists.filter((l) => !l.eventId);
     if (mine.length === 0) {
       const li = document.createElement("li");

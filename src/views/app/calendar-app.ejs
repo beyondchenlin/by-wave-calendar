@@ -237,243 +237,270 @@
   </div>
 </div>
 
-<!-- Modal: New / Edit Event -->
-<div id="modal-event" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-  <div class="bg-white w-full sm:w-[440px] sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl rounded-t-2xl shadow-xl overflow-y-auto" style="max-height: 90vh; max-height: 90dvh">
-    <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
-      <h3 id="modal-event-title" class="text-lg font-semibold text-slate-900"><%= t("app.toolbar.newEvent") %></h3>
-      <div class="flex items-center gap-2">
-        <%# "Enter edit" toggle, only visible when modal opens in view mode
-            (i.e. user clicked an existing event). Edit mode hides it. %>
+<!-- Modal: Event Detail Reading Card + Modern Layered Create/Edit Form -->
+<div id="modal-event" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="bwc-event-modal-card bg-white w-full sm:w-[460px] sm:max-w-[calc(100vw-2rem)] sm:rounded-2xl rounded-t-3xl shadow-2xl border border-slate-200/70 overflow-hidden flex flex-col" style="max-height: 90vh; max-height: 90dvh">
+    <div class="sm:hidden flex justify-center pt-2.5 pb-0.5 flex-shrink-0"><span class="h-1 w-9 rounded-full bg-slate-200"></span></div>
+    <div id="event-modal-header" class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white flex-shrink-0">
+      <h3 id="modal-event-title" class="text-[16px] font-semibold text-slate-900 truncate"><%= t("app.toolbar.newEvent") %></h3>
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <%# View-mode quick actions: Edit pill + Delete icon, hidden in edit mode. %>
         <button type="button" id="btn-enter-edit"
-          class="hidden inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50">
+          class="hidden inline-flex items-center gap-1.5 rounded-full bg-brand-50 text-brand-600 hover:bg-brand-100 px-3 py-1.5 text-xs font-medium transition-colors">
           <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
-          <%= t("app.event.editButton") %>
+          <span><%= t("app.event.editButton") %></span>
         </button>
-        <button type="button" class="modal-close p-1.5 rounded-md hover:bg-slate-100" aria-label="<%= t("app.common.close") %>">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        <button type="button" id="btn-view-delete"
+          class="hidden inline-flex items-center justify-center rounded-full p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+          aria-label="<%= t("common.delete") %>" title="<%= t("common.delete") %>">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2m1 0v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6"/></svg>
+        </button>
+        <button type="button" class="modal-close inline-flex items-center justify-center rounded-full p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="<%= t("app.common.close") %>">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
         </button>
       </div>
     </div>
-    <form id="form-event" class="px-4 py-4 space-y-3">
-      <input type="hidden" name="id" />
 
-      <%# Natural-language quick-fill: parses phrases like "明天下午3点牙医"
-          (or "15:30 dentist") into an event. %>
-      <div class="ty-calendar-quickfill rounded-lg bg-gradient-to-r from-brand-50 to-brand-50 border border-brand-100 p-2">
-        <label class="flex items-center gap-2">
-          <span class="inline-flex text-brand-700"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
-          <input type="text" id="nl-input" placeholder="<%= tyQuickAddLabel %>"
-                 aria-label="<%= tyQuickAddLabel %>"
-                 class="flex-1 bg-transparent text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
-          <kbd class="hidden sm:inline-block text-xs text-slate-400 bg-white/60 rounded px-1.5 py-0.5">Enter</kbd>
-        </label>
-        <div id="nl-hint" class="hidden mt-1.5 text-xs text-brand-700 pl-7"></div>
-      </div>
-
-      <!-- Title (prominent) -->
-      <input type="text" name="summary" required maxlength="500" placeholder="<%= t("app.event.titlePlaceholder") %>"
-             class="w-full text-lg font-medium rounded-lg border-0 border-b border-slate-200 bg-transparent px-0 py-1.5 focus:border-brand-500 focus:outline-none focus:ring-0" />
-
-      <!-- All-day + Calendar + Category in a row -->
-      <div class="flex flex-wrap items-center gap-3">
-        <label class="inline-flex items-center gap-1.5 text-sm text-slate-700">
-          <input type="checkbox" name="allDay" class="h-4 w-4 rounded border-slate-300 accent-brand-600" />
-          <%= t("app.event.allDay") %>
-        </label>
-        <div class="flex items-center gap-1.5 text-sm">
-          <span class="text-slate-500"><%= t("nav.calendar") %></span>
-          <select name="calendarId" required class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200">
-            <% calendars.forEach(function(cal){ %>
-              <option value="<%= cal.id %>" data-color="<%= cal.color %>"><%= cal.name %></option>
-            <% }) %>
-          </select>
+    <div class="overflow-y-auto flex-1 min-h-0">
+      <%# Clean Read-Only Event Detail Card (shown in view mode; empty fields stay hidden) %>
+      <div id="event-detail-view" class="hidden px-5 py-4 space-y-4">
+        <div id="ev-view-hero" class="rounded-2xl p-4 bg-brand-50/70">
+          <div id="ev-view-summary" class="text-[19px] font-semibold text-slate-900 leading-snug break-words"></div>
+          <div id="ev-view-time" class="mt-1.5 text-[13.5px] text-slate-700 flex items-center gap-1.5 flex-wrap tabular-nums"></div>
+          <div id="ev-view-badges" class="hidden mt-2.5 flex items-center gap-1.5 flex-wrap"></div>
         </div>
-        <div class="flex items-center gap-1.5 text-sm">
-          <span class="text-slate-500"><%= t("app.event.category") %></span>
-          <select name="category" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200">
-            <option value=""><%= t("app.event.none") %></option>
-            <option value="work"><%= t("app.event.categoryWork") %></option>
-            <option value="personal"><%= t("app.event.categoryPersonal") %></option>
-            <option value="family"><%= t("app.event.categoryFamily") %></option>
-            <option value="health"><%= t("app.event.categoryHealth") %></option>
-            <option value="travel"><%= t("app.event.categoryTravel") %></option>
-            <option value="meeting"><%= t("app.event.categoryMeeting") %></option>
-          </select>
+        <div id="ev-view-meta" class="space-y-3 text-[13.5px] text-slate-700">
+          <div id="ev-view-cal-row" class="flex items-center gap-2.5">
+            <span id="ev-view-cal-dot" class="h-2.5 w-2.5 rounded-full flex-shrink-0 bg-brand-500"></span>
+            <span id="ev-view-cal-name" class="font-medium text-slate-800 truncate"></span>
+          </div>
+          <div id="ev-view-reminder-row" class="hidden flex items-center gap-2.5 text-slate-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span id="ev-view-reminder-text"></span>
+          </div>
+          <div id="ev-view-location-row" class="hidden flex items-start gap-2.5 text-slate-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="ev-view-location-text" class="break-words"></span>
+          </div>
+          <div id="ev-view-link-row" class="hidden flex items-start gap-2.5 text-slate-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 flex-shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <div class="min-w-0 flex-1 space-y-1">
+              <a id="ev-view-link-anchor" href="#" target="_blank" rel="noopener noreferrer" class="text-brand-600 hover:underline break-all block"></a>
+              <span id="ev-view-passcode" class="hidden inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs text-slate-600"></span>
+            </div>
+          </div>
+          <div id="ev-view-attendees-row" class="hidden flex items-center gap-2.5 text-slate-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span id="ev-view-attendees-text" class="flex-1 min-w-0 truncate"></span>
+            <a id="ev-view-attendees-link" href="#" class="text-xs text-brand-600 hover:underline font-medium flex-shrink-0"><%= t("app.event.manageAttendees") %></a>
+          </div>
+          <div id="ev-view-notes-row" class="hidden rounded-xl bg-slate-50 border border-slate-100 p-3 text-[13px] text-slate-600 leading-relaxed whitespace-pre-wrap break-words"></div>
         </div>
       </div>
 
-      <!-- Repeat + Reminder -->
-      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-        <div class="flex items-center gap-1.5">
-          <span class="text-slate-500"><%= t("app.event.repeat") %></span>
-          <select name="rrule" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200">
-            <option value=""><%= t("app.event.repeatNone") %></option>
-            <option value="FREQ=DAILY"><%= t("app.event.repeatDaily") %></option>
-            <option value="FREQ=WEEKLY"><%= t("app.event.repeatWeekly") %></option>
-            <option value="FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"><%= t("app.event.repeatWeekdays") %></option>
-            <option value="FREQ=MONTHLY"><%= t("app.event.repeatMonthly") %></option>
-            <option value="FREQ=YEARLY"><%= t("app.event.repeatYearly") %></option>
-          </select>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-slate-500"><%= t("app.event.reminder") %></span>
-          <%# 两组档位（定时 / 全天）一次性全渲染进来，calendar-app.js 按「是否全天」
-              重建下拉、只留当前这一组。为什么不让 JS 自己拼文案：客户端 bundle 只拿得到
-              app.js.* 前缀的串（见 src/lib/i18n.ts 的 clientStrings），app.reminder.*
-              这些标签只有服务端 t() 有，JS 只能抄 DOM 里已经渲染好的 label。
-              option 的 value 会原样存进 extra.alarms[].trigger、并且是幂等键
-              (event_id, trigger, instance_start) 的一部分，必须和
-              src/lib/reminder_triggers.ts 导出的常量逐值一致 ——
-              test/reminder_enum_parity.test.ts 会拿正则抽这里的 value 去比。
-              全天那一组锚的是「事件所在时区当天 00:00」，所以 PT9H 是当天 09:00、
-              -PT15H 是前一天 09:00；不要套定时那组的「提前 N 分钟」，
-              全天事件套上去中国用户会在前一天 23:45 收到提醒。 %>
-          <select name="reminder" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200">
-            <option value="" data-group="both"><%= t("app.reminder.none") %></option>
-            <option value="-PT0M" data-group="timed"><%= t("app.reminder.timed.atStart") %></option>
-            <option value="-PT5M" data-group="timed"><%= t("app.reminder.timed.min5") %></option>
-            <option value="-PT15M" data-group="timed"><%= t("app.reminder.timed.min15") %></option>
-            <option value="-PT30M" data-group="timed"><%= t("app.reminder.timed.min30") %></option>
-            <option value="-PT1H" data-group="timed"><%= t("app.reminder.timed.hour1") %></option>
-            <option value="-PT2H" data-group="timed"><%= t("app.reminder.timed.hour2") %></option>
-            <option value="-P1D" data-group="timed"><%= t("app.reminder.timed.day1") %></option>
-            <option value="-P1W" data-group="timed"><%= t("app.reminder.timed.week1") %></option>
-            <option value="PT9H" data-group="allday"><%= t("app.reminder.allDay.sameDay9am") %></option>
-            <option value="-PT15H" data-group="allday"><%= t("app.reminder.allDay.dayBefore9am") %></option>
-            <option value="-P1DT15H" data-group="allday"><%= t("app.reminder.allDay.twoDaysBefore9am") %></option>
-            <option value="-P6DT15H" data-group="allday"><%= t("app.reminder.allDay.weekBefore9am") %></option>
-          </select>
-          <%# 这个事件除第一条以外的提醒（多半是别的客户端 / CalDAV 同步进来的）。
-              表单只编辑第一条，其余原封不动存在这个隐藏字段里、保存时一起发回去 ——
-              以前是直接丢掉：用户在网页上改个标题，手机上设的另外两条提醒就没了。 %>
-          <input type="hidden" name="extraAlarms" value="" />
-          <span id="reminder-extra-hint" class="hidden text-xs text-slate-500"></span>
-        </div>
-      </div>
+      <form id="form-event" class="px-5 pt-4 pb-0 space-y-4">
+        <input type="hidden" name="id" />
 
-      <!-- Time -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="time-row">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.starts") %></label>
-          <input type="datetime-local" name="startsAt" required step="300"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+        <%# Natural-language quick-fill: shown for new events, hidden when editing existing ones. %>
+        <div id="event-quickfill-wrap" class="ty-calendar-quickfill rounded-xl bg-slate-50 border border-slate-200/80 px-3 py-2">
+          <label class="flex items-center gap-2">
+            <span class="inline-flex text-brand-500"><%- include('../partials/tangyou-icon', {icon:'spark'}) %></span>
+            <input type="text" id="nl-input" placeholder="<%= tyQuickAddLabel %>"
+                   aria-label="<%= tyQuickAddLabel %>"
+                   class="flex-1 min-w-0 bg-transparent text-[13.5px] text-slate-700 placeholder:text-slate-400 focus:outline-none border-0" />
+            <kbd class="hidden sm:inline-block text-[11px] text-slate-400 bg-white border border-slate-200/70 rounded px-1.5 py-0.5">Enter</kbd>
+          </label>
+          <div id="nl-hint" class="hidden mt-1.5 text-xs text-brand-600 pl-7"></div>
         </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.ends") %></label>
-          <input type="datetime-local" name="endsAt" required step="300"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-        </div>
-      </div>
-      <%# Duration quick chips: one click sets endsAt = startsAt + chip.
-          Hidden for all-day events (syncAllDayUI toggles it together
-          with #time-row). Wired in calendar-app.js. %>
-      <div class="flex items-center gap-2" id="duration-chips">
-        <span class="text-xs text-slate-500"><%= t("app.event.duration") %></span>
-        <button type="button" data-duration-min="30"
-                class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-brand-400 hover:text-brand-600"><%= t("app.event.duration30m") %></button>
-        <button type="button" data-duration-min="60"
-                class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-brand-400 hover:text-brand-600"><%= t("app.event.duration1h") %></button>
-        <button type="button" data-duration-min="120"
-                class="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs text-slate-600 hover:border-brand-400 hover:text-brand-600"><%= t("app.event.duration2h") %></button>
-      </div>
-      <%# Timezone hint: shows the event's wall-clock in its stored zone
-          when the user's browser is in a different zone (e.g. you're in
-          Shanghai editing an event tagged as America/New_York → see the
-          original wall time in New York) so the inputs aren't misread as
-          local time. Populated by calendar-app.js on every modal open /
-          time / timezone change. %>
-      <p id="tz-hint" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5 hidden"></p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 hidden" id="date-row">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.startDate") %></label>
-          <input type="date" name="startsAtDate"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.endDate") %></label>
-          <input type="date" name="endsAtDate"
-                 class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-        </div>
-      </div>
 
-      <%# Timezone picker — custom combobox, NOT a <datalist>. The
-          datalist approach let users free-type any string, which broke
-          events when they typed city names (e.g. Chinese "上海")
-          expecting them to be valid (they aren't — only IANA ids work).
-          This widget always commits a valid IANA id. data-tz-picker
-          wires up the JS in calendar-app.js, which also fills in the
-          visible label from the localized timezone list. %>
-      <div data-tz-picker>
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.timezone") %></label>
-        <input type="hidden" name="timezone" value="Asia/Shanghai" />
-        <button type="button" data-tz-trigger
-                class="w-full flex items-center justify-between rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 hover:bg-slate-50">
-          <span data-tz-label class="truncate text-slate-900">…</span>
-          <svg class="h-4 w-4 flex-none text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.06l3.71-3.83a.75.75 0 1 1 1.08 1.04l-4.25 4.39a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/></svg>
-        </button>
-        <p class="mt-1 text-xs text-slate-400"><%= t("app.event.tzSearchHint") %></p>
-      </div>
+        <!-- Title (prominent, borderless modern input) -->
+        <input type="text" name="summary" required maxlength="500" placeholder="<%= t("app.event.titlePlaceholder") %>"
+               class="w-full text-[18px] font-semibold text-slate-900 placeholder:text-slate-400 border-0 border-b border-slate-100 bg-transparent px-0 py-1.5 focus:border-brand-500 focus:outline-none focus:ring-0" />
 
-      <!-- Location：本地地址簿联想（在线兜底分组在下拉底部），逻辑在
-           calendar-app.js 的 bwcAddressBook + 地点联想一节 -->
-      <div class="relative">
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.location") %></label>
-        <input type="text" name="location" maxlength="500" placeholder="<%= t("app.event.optional") %>" autocomplete="off"
-               class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-        <ul id="location-suggest" class="hidden absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"></ul>
-      </div>
+        <!-- Grouped Time Card -->
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-100 p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label class="inline-flex items-center gap-2 text-[13.5px] font-medium text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" name="allDay" class="h-4 w-4 rounded border-slate-300 accent-brand-500" />
+              <span><%= t("app.event.allDay") %></span>
+            </label>
+            <%# Duration quick chips: one click sets endsAt = startsAt + chip. %>
+            <div class="flex items-center gap-1.5" id="duration-chips">
+              <span class="sr-only"><%= t("app.event.duration") %></span>
+              <button type="button" data-duration-min="30"
+                      class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-brand-400 hover:text-brand-600 transition-colors"><%= t("app.event.duration30m") %></button>
+              <button type="button" data-duration-min="60"
+                      class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-brand-400 hover:text-brand-600 transition-colors"><%= t("app.event.duration1h") %></button>
+              <button type="button" data-duration-min="120"
+                      class="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-600 hover:border-brand-400 hover:text-brand-600 transition-colors"><%= t("app.event.duration2h") %></button>
+            </div>
+          </div>
 
-      <!-- Attendees (managed on a separate page for richer invite/revoke flow) -->
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.attendees") %></label>
-        <input type="hidden" name="attendees" />
-        <div id="attendee-summary" class="flex items-center gap-2 text-sm text-slate-600">
-          <span id="attendee-summary-text"><%= t("app.js.attendees.none") %></span>
-          <a id="attendee-manage-link" href="#" class="hidden ml-auto text-xs text-brand-600 hover:text-brand-700 font-medium"><%= t("app.event.manageAttendees") %></a>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="time-row">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.starts") %></label>
+              <input type="datetime-local" name="startsAt" required step="300"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.ends") %></label>
+              <input type="datetime-local" name="endsAt" required step="300"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+          </div>
+          <p id="tz-hint" class="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 hidden"></p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 hidden" id="date-row">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.startDate") %></label>
+              <input type="date" name="startsAtDate"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.endDate") %></label>
+              <input type="date" name="endsAtDate"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] text-slate-800 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+          </div>
         </div>
-      </div>
 
-      <!-- Notes + Link split into two -->
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.notes") %></label>
-        <textarea name="description" maxlength="5000" rows="2" placeholder="<%= t("app.event.notesPlaceholder") %>"
-                  class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"></textarea>
-      </div>
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.link") %> <span class="text-slate-400"><%= t("app.event.linkHint") %></span></label>
-        <input type="url" name="url" maxlength="2000" placeholder="https://…"
-               class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-      </div>
-      <%# Only shown when category = meeting (toggled by syncMeetingPasswordField). %>
-      <div id="field-meeting-password" class="hidden">
-        <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.meetingPassword") %> <span class="text-slate-400"><%= t("app.event.meetingPasswordHint") %></span></label>
-        <input type="text" name="meetingPassword" maxlength="100" placeholder="<%= t("app.event.meetingPasswordPlaceholder") %>" autocomplete="off"
-               class="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-      </div>
-
-      <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 pt-2.5 border-t border-slate-100">
-        <button type="button" id="btn-delete-event" class="hidden text-sm text-red-600 hover:text-red-700 self-start sm:self-auto"><%= t("common.delete") %></button>
-        <div class="flex gap-2 sm:ml-auto">
-          <button type="button" class="modal-close rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-sm text-slate-700 hover:bg-slate-50"><%= t("common.cancel") %></button>
-          <button type="submit" class="rounded-lg bg-brand-600 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-brand-700"><%= t("common.save") %></button>
+        <!-- Grouped Core Attributes Card (Calendar / Repeat / Reminder) -->
+        <div class="rounded-2xl bg-slate-50/90 border border-slate-100 divide-y divide-slate-200/60 text-[13.5px]">
+          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+            <span class="text-slate-500 flex-shrink-0"><%= t("nav.calendar") %></span>
+            <select name="calendarId" required class="min-w-0 max-w-[68%] rounded-lg border-0 bg-transparent px-2 py-1 text-right font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-200">
+              <% calendars.forEach(function(cal){ %>
+                <option value="<%= cal.id %>" data-color="<%= cal.color %>"><%= cal.name %></option>
+              <% }) %>
+            </select>
+          </div>
+          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5">
+            <span class="text-slate-500 flex-shrink-0"><%= t("app.event.repeat") %></span>
+            <select name="rrule" class="min-w-0 max-w-[68%] rounded-lg border-0 bg-transparent px-2 py-1 text-right font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-200">
+              <option value=""><%= t("app.event.repeatNone") %></option>
+              <option value="FREQ=DAILY"><%= t("app.event.repeatDaily") %></option>
+              <option value="FREQ=WEEKLY"><%= t("app.event.repeatWeekly") %></option>
+              <option value="FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR"><%= t("app.event.repeatWeekdays") %></option>
+              <option value="FREQ=MONTHLY"><%= t("app.event.repeatMonthly") %></option>
+              <option value="FREQ=YEARLY"><%= t("app.event.repeatYearly") %></option>
+            </select>
+          </div>
+          <div class="px-3.5 py-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-slate-500 flex-shrink-0"><%= t("app.event.reminder") %></span>
+              <select name="reminder" class="min-w-0 max-w-[68%] rounded-lg border-0 bg-transparent px-2 py-1 text-right font-medium text-slate-800 focus:outline-none focus:ring-1 focus:ring-brand-200">
+                <option value="" data-group="both"><%= t("app.reminder.none") %></option>
+                <option value="-PT0M" data-group="timed"><%= t("app.reminder.timed.atStart") %></option>
+                <option value="-PT5M" data-group="timed"><%= t("app.reminder.timed.min5") %></option>
+                <option value="-PT15M" data-group="timed"><%= t("app.reminder.timed.min15") %></option>
+                <option value="-PT30M" data-group="timed"><%= t("app.reminder.timed.min30") %></option>
+                <option value="-PT1H" data-group="timed"><%= t("app.reminder.timed.hour1") %></option>
+                <option value="-PT2H" data-group="timed"><%= t("app.reminder.timed.hour2") %></option>
+                <option value="-P1D" data-group="timed"><%= t("app.reminder.timed.day1") %></option>
+                <option value="-P1W" data-group="timed"><%= t("app.reminder.timed.week1") %></option>
+                <option value="PT9H" data-group="allday"><%= t("app.reminder.allDay.sameDay9am") %></option>
+                <option value="-PT15H" data-group="allday"><%= t("app.reminder.allDay.dayBefore9am") %></option>
+                <option value="-P1DT15H" data-group="allday"><%= t("app.reminder.allDay.twoDaysBefore9am") %></option>
+                <option value="-P6DT15H" data-group="allday"><%= t("app.reminder.allDay.weekBefore9am") %></option>
+              </select>
+            </div>
+            <input type="hidden" name="extraAlarms" value="" />
+            <span id="reminder-extra-hint" class="hidden block mt-1 text-right text-xs text-slate-400"></span>
+          </div>
         </div>
-      </div>
-    </form>
-    <%# Shopping lists linked to this event. Deliberately OUTSIDE the
-        event form: a list survives its event, so linking is its own API
-        operation (calendar-app.js), not a form field — and outside the
-        form the view-mode field disabling in setModalMode can't freeze
-        the section. Only meaningful for a saved event; a new one has no
-        id to link to yet, hence the hint row. %>
-    <div class="px-4 py-3 border-t border-slate-100">
-      <label class="block text-xs font-medium text-slate-600 mb-1"><%= t("app.event.shoppingLists") %></label>
-      <p id="shopping-lists-unsaved" class="text-xs text-slate-400"><%= t("app.event.shoppingListsUnsaved") %></p>
-      <ul id="shopping-lists-linked" class="space-y-1.5"></ul>
-      <div id="shopping-lists-actions" class="hidden mt-2 flex flex-wrap items-center gap-2">
-        <select id="shopping-lists-select" class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-2 py-1 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200"></select>
-        <button type="button" id="shopping-lists-link-btn" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"><%= t("app.event.shoppingListsLink") %></button>
-        <button type="button" id="shopping-lists-create-btn" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"><%= t("app.event.shoppingListsCreate") %></button>
+
+        <!-- Collapsible More Options (Location, Notes, Timezone, Category, Link, Attendees) -->
+        <details id="event-more-fields" class="group rounded-2xl border border-slate-100 bg-slate-50/60">
+          <summary class="flex items-center justify-between px-3.5 py-2.5 cursor-pointer select-none text-[13px] font-medium text-slate-600 hover:text-slate-900">
+            <span class="flex items-center gap-1.5">
+              <span><%= t("app.event.location") %> · <%= t("app.event.notes") %> · <%= t("app.event.timezone") %> · <%= t("app.event.category") %></span>
+            </span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 transition-transform group-open:rotate-180 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </summary>
+          <div class="px-3.5 pb-3.5 pt-2.5 space-y-3 border-t border-slate-100">
+            <!-- Location -->
+            <div class="relative">
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.location") %></label>
+              <input type="text" name="location" maxlength="500" placeholder="<%= t("app.event.optional") %>" autocomplete="off"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+              <ul id="location-suggest" class="hidden absolute left-0 right-0 top-full z-20 mt-1 max-h-56 overflow-y-auto rounded-xl border border-slate-200 bg-white py-1 shadow-lg"></ul>
+            </div>
+
+            <!-- Notes -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.notes") %></label>
+              <textarea name="description" maxlength="5000" rows="2" placeholder="<%= t("app.event.notesPlaceholder") %>"
+                        class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100"></textarea>
+            </div>
+
+            <!-- Category + Timezone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.category") %></label>
+                <select name="category" class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
+                  <option value=""><%= t("app.event.none") %></option>
+                  <option value="work"><%= t("app.event.categoryWork") %></option>
+                  <option value="personal"><%= t("app.event.categoryPersonal") %></option>
+                  <option value="family"><%= t("app.event.categoryFamily") %></option>
+                  <option value="health"><%= t("app.event.categoryHealth") %></option>
+                  <option value="travel"><%= t("app.event.categoryTravel") %></option>
+                  <option value="meeting"><%= t("app.event.categoryMeeting") %></option>
+                </select>
+              </div>
+              <div data-tz-picker>
+                <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.timezone") %></label>
+                <input type="hidden" name="timezone" value="Asia/Shanghai" />
+                <button type="button" data-tz-trigger
+                        class="w-full flex items-center justify-between rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 hover:bg-slate-50">
+                  <span data-tz-label class="truncate text-slate-800">…</span>
+                  <svg class="h-4 w-4 flex-none text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.06l3.71-3.83a.75.75 0 1 1 1.08 1.04l-4.25 4.39a.75.75 0 0 1-1.08 0L5.21 8.27a.75.75 0 0 1 .02-1.06z" clip-rule="evenodd"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Link + Meeting password -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.link") %> <span class="text-slate-400 font-normal"><%= t("app.event.linkHint") %></span></label>
+              <input type="url" name="url" maxlength="2000" placeholder="https://…"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+            <div id="field-meeting-password" class="hidden">
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.meetingPassword") %> <span class="text-slate-400 font-normal"><%= t("app.event.meetingPasswordHint") %></span></label>
+              <input type="text" name="meetingPassword" maxlength="100" placeholder="<%= t("app.event.meetingPasswordPlaceholder") %>" autocomplete="off"
+                     class="w-full rounded-xl border border-slate-200/90 bg-white px-3 py-2 text-[13.5px] focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
+            </div>
+
+            <!-- Attendees -->
+            <div>
+              <label class="block text-[11px] font-medium text-slate-400 mb-1"><%= t("app.event.attendees") %></label>
+              <input type="hidden" name="attendees" />
+              <div id="attendee-summary" class="flex items-center gap-2 text-[13px] text-slate-600">
+                <span id="attendee-summary-text"><%= t("app.js.attendees.none") %></span>
+                <a id="attendee-manage-link" href="#" class="hidden ml-auto text-xs text-brand-600 hover:text-brand-700 font-medium"><%= t("app.event.manageAttendees") %></a>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Sticky Footer Actions -->
+        <div class="sticky bottom-0 -mx-5 px-5 py-3 bg-white/95 backdrop-blur border-t border-slate-100 flex items-center justify-between gap-2">
+          <button type="button" id="btn-delete-event" class="hidden rounded-xl px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50 transition-colors"><%= t("common.delete") %></button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button type="button" class="modal-close rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 transition-colors"><%= t("common.cancel") %></button>
+            <button type="submit" class="rounded-xl bg-brand-600 px-5 py-2 text-sm font-medium text-white hover:bg-brand-700 transition-colors"><%= t("common.save") %></button>
+          </div>
+        </div>
+      </form>
+
+      <%# Shopping lists linked to this event. Hidden in view mode when none are linked. %>
+      <div id="event-shopping-section" class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/40">
+        <label class="block text-xs font-medium text-slate-500 mb-1.5"><%= t("app.event.shoppingLists") %></label>
+        <p id="shopping-lists-unsaved" class="text-xs text-slate-400"><%= t("app.event.shoppingListsUnsaved") %></p>
+        <ul id="shopping-lists-linked" class="space-y-1.5"></ul>
+        <div id="shopping-lists-actions" class="hidden mt-2 flex flex-wrap items-center gap-2">
+          <select id="shopping-lists-select" class="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-200"></select>
+          <button type="button" id="shopping-lists-link-btn" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><%= t("app.event.shoppingListsLink") %></button>
+          <button type="button" id="shopping-lists-create-btn" class="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><%= t("app.event.shoppingListsCreate") %></button>
+        </div>
       </div>
     </div>
   </div>
