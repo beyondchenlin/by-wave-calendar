@@ -2,6 +2,12 @@
   const tyPath = typeof currentPath === 'string' ? currentPath.split('?')[0] : '';
   const tyShell = Boolean(typeof currentUser !== 'undefined' && currentUser && (tyPath === '/app' || tyPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
   const tySection = tyPath === '/app/home' ? 'home' : (tyPath === '/app' || tyPath.startsWith('/app/calendars')) ? 'calendar' : tyPath.startsWith('/app/notifications') ? 'notifications' : 'profile';
+  const rawSiteName = (typeof siteName !== 'undefined' && siteName) ? String(siteName).trim() : '';
+  const hasCustomSiteName = Boolean(rawSiteName && rawSiteName !== 'ByWave-Calendar');
+  const displaySiteName = tyShell
+    ? (hasCustomSiteName ? rawSiteName : t('ty.brand'))
+    : (rawSiteName || 'ByWave-Calendar');
+  const hasCustomLogo = Boolean(typeof siteLogoUrl !== 'undefined' && siteLogoUrl);
 %>
 <!doctype html>
 <html lang="<%= typeof currentLocale !== 'undefined' ? currentLocale : 'zh-CN' %>"
@@ -62,7 +68,7 @@
     </script>
     <meta name="csrf-token" content="<%= csrfToken %>" />
     <meta name="bwc-account" content="<%= (typeof currentUser !== 'undefined' && currentUser) ? currentUser.id : ((typeof user !== 'undefined' && user) ? user.id : '') %>" />
-    <title><%= title %> · <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %></title>
+    <title><%= title %> · <%= displaySiteName %></title>
     <%# SEO / 分享卡片：公开页（首页、下载、支持、法律页）靠这几行在搜索
         结果和聊天软件里有个像样的摘要。页面可传 metaDescription 覆盖，
         缺省走全站文案。og:url / og:image 需要绝对地址，而本站是自托管、
@@ -70,15 +76,15 @@
     <% const metaDesc = (typeof metaDescription !== 'undefined' && metaDescription) ? metaDescription : t("meta.description"); %>
     <meta name="description" content="<%= metaDesc %>" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="<%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %>" />
-    <meta property="og:title" content="<%= title %> · <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %>" />
+    <meta property="og:site_name" content="<%= displaySiteName %>" />
+    <meta property="og:title" content="<%= title %> · <%= displaySiteName %>" />
     <meta property="og:description" content="<%= metaDesc %>" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="<%= title %> · <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %>" />
+    <meta name="twitter:title" content="<%= title %> · <%= displaySiteName %>" />
     <meta name="twitter:description" content="<%= metaDesc %>" />
     <% const v = typeof assetVersion !== 'undefined' ? assetVersion : '1'; %>
-    <link rel="icon" type="image/svg+xml" href="<%= (typeof siteLogoUrl !== 'undefined' && siteLogoUrl) ? siteLogoUrl : '/static/favicon.svg?v=' + encodeURIComponent(v) %>" />
-    <% if (typeof siteLogoUrl !== 'undefined' && siteLogoUrl) { %>
+    <link rel="icon" type="image/svg+xml" href="<%= hasCustomLogo ? siteLogoUrl : (tyShell ? '/static/tangyou-favicon.svg?v=' + encodeURIComponent(v) : '/static/favicon.svg?v=' + encodeURIComponent(v)) %>" />
+    <% if (hasCustomLogo) { %>
     <link rel="apple-touch-icon" href="<%= siteLogoUrl %>" />
     <% } else { %>
     <%# Default icon in the three sizes iOS asks for (180 current phones,
@@ -106,7 +112,7 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <%# iOS reads apple-mobile-web-app-title for the home-screen icon
         label rather than the manifest's short_name — so set both. %>
-    <meta name="apple-mobile-web-app-title" content="<%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %>" />
+    <meta name="apple-mobile-web-app-title" content="<%= displaySiteName %>" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <%# "default": the status bar keeps its own (light) background and the
         page starts below it — declared explicitly so every page makes the
@@ -231,6 +237,41 @@
         border-color: rgba(129, 140, 248, 0.25);
         border-top-color: #818cf8;
       }
+      /* Tangyou shell boot splash: soft pastel blue surface + rounded leaf emblem */
+      [data-tangyou="true"] .bwc-boot-splash {
+        gap: 0.85rem;
+        background: linear-gradient(160deg, #f7f9ff 0%, #edf3ff 56%, #e3ecff 100%);
+      }
+      [data-tangyou="true"][data-theme="emerald"] .bwc-boot-splash {
+        background: linear-gradient(160deg, #f4f9f5 0%, #eaf5ec 56%, #dff0e4 100%);
+      }
+      [data-tangyou="true"][data-mode="dark"] .bwc-boot-splash {
+        background: linear-gradient(160deg, #0f1522 0%, #152036 58%, #1a2742 100%);
+      }
+      .bwc-boot-splash__ty-mark {
+        width: 68px; height: 68px; border-radius: 20px;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #ffffff;
+        background: linear-gradient(145deg, #5b84ff 0%, #3b66f5 100%);
+        box-shadow: 0 12px 26px rgba(71, 114, 250, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      }
+      .bwc-boot-splash__ty-mark svg { width: 38px; height: 38px; display: block; }
+      [data-tangyou="true"][data-theme="emerald"] .bwc-boot-splash__ty-mark {
+        background: linear-gradient(145deg, #598f6c 0%, #3e7054 100%);
+        box-shadow: 0 12px 26px rgba(71, 120, 93, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      }
+      [data-tangyou="true"][data-theme="emerald"] .bwc-boot-splash__spinner {
+        border-color: rgba(71, 120, 93, 0.2);
+        border-top-color: #47785d;
+      }
+      [data-tangyou="true"] .bwc-boot-splash__name {
+        font-size: 16px; font-weight: 600; color: #1f2329; letter-spacing: 0.03em;
+      }
+      [data-tangyou="true"] .bwc-boot-splash__msg {
+        font-size: 12.5px; color: #64748b; letter-spacing: 0.06em;
+      }
+      [data-tangyou="true"][data-mode="dark"] .bwc-boot-splash__name { color: #eef2f6; }
+      [data-tangyou="true"][data-mode="dark"] .bwc-boot-splash__msg { color: #94a3b8; }
       @keyframes bwc-pulse { 0%,100%{transform:scale(1);opacity:1} 50%{transform:scale(.95);opacity:.85} }
       @keyframes bwc-spin { to { transform: rotate(360deg); } }
 
@@ -267,15 +308,17 @@
         to <body> on DOMContentLoaded which fades it out. %>
     <div class="bwc-boot-splash" id="bwc-boot-splash" role="status" aria-live="polite">
       <div class="bwc-boot-splash__logo">
-        <% if (typeof siteLogoUrl !== 'undefined' && siteLogoUrl) { %>
+        <% if (hasCustomLogo) { %>
           <img src="<%= siteLogoUrl %>" alt="" />
+        <% } else if (tyShell) { %>
+          <span class="bwc-boot-splash__ty-mark" aria-hidden="true"><%- include('partials/tangyou-icon', { icon: 'leaf' }) %></span>
         <% } else { %>
           <%- include('partials/default-brand') %>
         <% } %>
       </div>
       <div class="bwc-boot-splash__spinner"></div>
-      <div class="bwc-boot-splash__name"><%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %></div>
-      <div class="bwc-boot-splash__msg" id="bwc-boot-splash-msg"></div>
+      <div class="bwc-boot-splash__name"><%= displaySiteName %></div>
+      <div class="bwc-boot-splash__msg" id="bwc-boot-splash-msg"><%= tyShell ? t('ty.tagline') : '' %></div>
     </div>
     <%# Splash auto-hide. Inlined here (not in app.js) so the splash
         can never get permanently stuck: even if app.js fails to load
@@ -356,7 +399,7 @@
       <footer class="mt-16 border-t border-slate-200 bg-white<%= tyShell ? ' ty-app-footer' : '' %>">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="flex items-center gap-3 flex-wrap">
-            <span>© <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %> · <%= t("footer.copyrightSeparator") %></span>
+            <span>© <%= displaySiteName %> · <%= t("footer.copyrightSeparator") %></span>
             <a href="https://github.com/wuha-like-sleep/by-wave-calendar" target="_blank" rel="noopener"
                class="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-500 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.382 1.235-3.222-.135-.303-.54-1.524.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.652.24 2.873.12 3.176.765.84 1.23 1.912 1.23 3.222 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .32.21.694.825.577C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -384,7 +427,7 @@
     <% if (typeof appShell !== 'undefined' && appShell) { %>
 
       <div id="bwc-app-strip" class="border-t border-slate-200 bg-white py-1.5 px-4 text-center text-[11px] text-slate-400">
-        © <%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %> · <%= t("footer.ourOpenSource") %>
+        © <%= displaySiteName %> · <%= t("footer.ourOpenSource") %>
         <% if (typeof icpNumber !== 'undefined' && icpNumber) { %>
           · <a href="<%= icpUrl %>" target="_blank" rel="noopener" class="hover:text-slate-600"><%= icpNumber %></a>
         <% } %>

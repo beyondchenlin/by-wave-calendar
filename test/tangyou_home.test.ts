@@ -1596,3 +1596,44 @@ describe("adaptive week-board preview count", () => {
     expect(app.nextFetch).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Tangyou layout branding and transition splash", () => {
+  const layoutPath = fileURLToPath(new URL("../src/views/layout.ejs", import.meta.url));
+  const layoutTemplate = readFileSync(layoutPath, "utf8");
+  const renderLayout = (overrides: Record<string, unknown> = {}) =>
+    ejs.render(layoutTemplate, {
+      title: "首页",
+      body: "<div id='body'></div>",
+      currentPath: "/app/home",
+      currentUser: { id: "u1", email: "u@example.com", displayName: "王叔叔", isAdmin: false },
+      user: { id: "u1", email: "u@example.com", displayName: "王叔叔", isAdmin: false },
+      csrfToken: "tok",
+      assetVersion: "vtest",
+      siteName: "ByWave-Calendar",
+      siteLogoUrl: null,
+      registrationOpen: true,
+      currentLocale: "zh-CN",
+      flash: null,
+      t: (key: string) => copy[key] ?? key,
+      ...overrides,
+    }, { filename: layoutPath });
+
+  it("renders Tangyou title, leaf favicon, and Tangyou boot splash inside /app shell", () => {
+    const html = renderLayout();
+    expect(html).toContain("<title>首页 · 糖友日历</title>");
+    expect(html).toContain('href="/static/tangyou-favicon.svg?v=vtest"');
+    expect(html).toContain('class="bwc-boot-splash__ty-mark"');
+    expect(html).toContain('<div class="bwc-boot-splash__name">糖友日历</div>');
+    expect(html).toContain('<div class="bwc-boot-splash__msg" id="bwc-boot-splash-msg">计划 · 提醒 · 回顾</div>');
+    expect(html).not.toContain("<title>首页 · ByWave-Calendar</title>");
+    expect(html).not.toContain("ByWave-Calendar");
+  });
+
+  it("preserves default ByWave branding outside the Tangyou shell", () => {
+    const html = renderLayout({ currentPath: "/", currentUser: null, user: null });
+    expect(html).toContain("<title>首页 · ByWave-Calendar</title>");
+    expect(html).toContain('href="/static/favicon.svg?v=vtest"');
+    expect(html).toContain('<div class="bwc-boot-splash__name">ByWave-Calendar</div>');
+    expect(html).not.toContain('class="bwc-boot-splash__ty-mark"');
+  });
+});
