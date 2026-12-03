@@ -6,6 +6,7 @@ dist
 *.log
 .DS_Store
 release/
+/.local/mobile-site/
 drizzle/migrations/meta/_journal.json.bak
 
 # Update-signing keys. The PRIVATE ed25519 key lives ONLY at

@@ -1,0 +1,3 @@
+/release/糖友日历-*.html -text
+/scripts/tangyou-mobile/* text eol=lf
+/deploy/tangyou/mobile/*.conf text eol=lf

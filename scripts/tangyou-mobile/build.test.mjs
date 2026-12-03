@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { once } from "node:events";
+import test from "node:test";
+import { build } from "./build.mjs";
+
+const assets = build();
+for (const scope of ["demo", "lite"]) {
+  const read = file => assets.get(scope + "/" + file).toString();
+  test(scope + " has a clean calendar, its own install route and a removable Web Clip", () => {
+    const html = read("index.html");
+    const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
+    assert.deepEqual(seed.items, []);
+    assert.equal(seed.id, scope === "demo" ? "demo-pwa-v1" : "share-v1");
+    const sample = html.match(/<script id="demo" type="application\/json">([^<]+)</);
+    if (scope === "demo") {
+      assert.equal(JSON.parse(sample[1]).series.reduce((n, s) => n + s.dates.length, 0), 3770);
+    } else {
+      assert.equal(sample, null);
+    }
+    const app = JSON.parse(read("manifest.webmanifest"));
+    for (const k of ["id", "start_url", "scope"]) assert.equal(app[k], "/" + scope + "/");
+    for (const icon of app.icons) assert.ok(assets.has(scope + "/" + icon.src));
+    const url = "https://tangyou.dongfengqi.top/" + scope + "/";
+    assert.ok(html.includes('href="' + url + 'install.html"'));
+    const clip = read("ios.mobileconfig");
+    assert.ok(clip.includes("<key>IsRemovable</key><true/>"));
+    assert.ok(clip.includes("<key>URL</key><string>" + url + "</string>"));
+    assert.equal((clip.match(/<key>PayloadType<\/key>/g) || []).length, 2);
+    assert.ok(clip.includes("<string>com.apple.webClip.managed</string>"));
+  });
+}
+
+// Optional browser checks use an isolated local origin, no production accounts or data.
+test("handoff, all-day validation, concurrent tabs and cache recovery", {
+  skip: !process.env.PLAYWRIGHT_MODULE && "Set PLAYWRIGHT_MODULE to the Playwright ESM entry URL",
+  timeout: 60000,
+}, async t => {
+  const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
+  const server = createServer((request, response) => {
+    const pathname = new URL(request.url, "http://localhost").pathname.slice(1);
+    const file = pathname.replace(/\/(?:install\.html)?$/, "/index.html");
+    const body = assets.get(file);
+    if (!body) return response.writeHead(404).end();
+    const types = { html: "text/html; charset=utf-8", js: "application/javascript",
+      png: "image/png", webmanifest: "application/manifest+json" };
+    response.writeHead(200, { "Content-Type": types[file.split(".").pop()] || "application/octet-stream" });
+    response.end(body);
+  });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => server.close());
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN || undefined });
+  t.after(() => browser.close());
+  const origin = "http://127.0.0.1:" + server.address().port;
+  const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 Version/18.4 Mobile/15E148 Safari/604.1";
+  const phone = { isMobile: true, hasTouch: true, viewport: { width: 375, height: 812 } };
+  const add = async (page, title) => {
+    await page.locator("#fab").tap();
+    await page.fill("[name=title]", title);
+    await page.fill("[name=start]", "");
+    await page.check("[name=all]");
+    await page.locator("#editor button:not([type=button])").tap();
+    await page.waitForSelector("#editor", { state: "hidden" });
+  };
+  for (const scope of ["lite", "demo"]) {
+    const url = origin + "/" + scope + "/";
+    const embedded = await browser.newPage({ ...phone, userAgent: safari + " MicroMessenger/8.0" });
+    await embedded.goto(url + "install.html");
+    await embedded.waitForSelector("#install-guide");
+    assert.equal(embedded.url(), url + "install.html");
+    const ctx = await browser.newContext({ ...phone, userAgent: safari });
+    ctx.setDefaultTimeout(6500);
+    const first = await ctx.newPage(), second = await ctx.newPage();
+    await first.goto(embedded.url());
+    await first.waitForSelector("#install-guide");
+    assert.equal(first.url(), url);
+    assert.match(await first.locator("#install-guide").innerText(), /分享/);
+    await second.goto(url);
+    await add(second, "全天安排");
+    await first.locator("#sheet [data-do=close]").tap();
+    await first.locator(".agenda .item b", { hasText: "全天安排" }).first().waitFor();
+    await first.locator("nav [data-do=calendar]").tap();
+    await first.fill("#quick input", "未提交的内容");
+    await add(second, "另一项");
+    await first.locator("nav [data-do=profile]").tap();
+    await first.waitForFunction(() => document.querySelector("#offlineState")?.textContent.includes("已可离线"));
+    await first.locator("nav [data-do=calendar]").tap();
+    await first.fill("#quick input", "保留草稿");
+    await first.evaluate(() => {
+      window.updated = new Promise(resolve => window.addEventListener("storage", () => resolve(true), { once: true }));
+    });
+    await add(second, "第三项");
+    await first.evaluate(() => window.updated);
+    assert.equal(await first.inputValue("#quick input"), "保留草稿");
+    await ctx.setOffline(true);
+    await first.evaluate(async () => {
+      const key = (await caches.keys()).find(k => k.startsWith("tangyou-"));
+      await (await caches.open(key)).delete(location.href);
+    });
+    await first.locator("nav [data-do=profile]").tap();
+    await first.waitForFunction(() => document.querySelector("#offlineState")?.textContent.includes("联网刷新"));
+    await ctx.setOffline(false);
+    await first.waitForFunction(() => document.querySelector("#offlineState")?.textContent.includes("已可离线"));
+    await ctx.setOffline(true);
+    await first.reload();
+    assert.equal(await first.locator(".agenda .item").count(), 3);
+    await ctx.close();
+    await embedded.close();
+  }
+});
