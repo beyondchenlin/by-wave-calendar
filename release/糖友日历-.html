@@ -426,7 +426,7 @@ function syncInstall(){
  const link=$('#go-install');
  if(link)link.addEventListener('click',()=>{
   const backup=$('#install-backup');
-  setTimeout(()=>{if(backup.isConnected&&!document.hidden)backup.hidden=false},1400);
+  setTimeout(()=>{if(backup.isConnected)backup.hidden=false},1400);
  });
 }
 window.addEventListener('beforeinstallprompt',ev=>{
@@ -545,11 +545,16 @@ function profile(){
 }
 function render(keep=false){
  const pos=main.scrollTop;
+ // Preserve the handoff timer and expanded iPhone instructions on in-place refreshes.
+ const installArea=keep&&!standalone()&&$('#install-area');
  if(cal){cal.destroy();cal=null}
  refs=[];root.style.fontSize=state.scale+'%';
  $('nav').innerHTML=Object.entries(pages).map(([id,[symbol,label]])=>action(id,icon(symbol)+'<span>'+label+'</span>','',id===tab?'aria-current="page"':'')).join('');
  $('#fab').hidden=tab!=='home';main.className=tab==='calendar'?'cal':'';
- ({home,calendar,notice,profile})[tab]();syncInstall();main.scrollTop=keep?pos:0;
+ ({home,calendar,notice,profile})[tab]();
+ if(installArea&&$('#install-area'))$('#install-area').replaceWith(installArea);
+ else syncInstall();
+ main.scrollTop=keep?pos:0;
 }
 
 function calendar(){
