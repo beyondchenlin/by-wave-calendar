@@ -89,6 +89,20 @@ SOFTWARE.
 TOAST UI Calendar 2.1.3, Copyright (c) NHN Cloud Corp. MIT License, as above.
 -->
 <style id="profile-links">
+#desktop-invite{width:min(420px,calc(100% - 32px));max-height:calc(100dvh - 52px - var(--safe));margin:auto auto calc(32px + var(--safe));padding:24px 16px 16px;border-radius:32px;background:#fff;color:#101010;text-align:center;box-shadow:none}
+#desktop-invite::backdrop{background:rgba(0,0,0,.2);backdrop-filter:none}
+#desktop-invite h2{font-size:clamp(17px,1.1rem,21px);line-height:24px;font-weight:700}
+#desktop-invite p{margin:6px 0 8px;color:#686868;font-size:clamp(13px,.83rem,16px);line-height:1.5;text-wrap:pretty}
+#desktop-invite img{width:40px;height:40px;display:block;margin:0 auto 10px;border-radius:9px}
+#desktop-invite .desktop-name{color:#696969;font-size:min(.91rem,17px);line-height:22px}
+#desktop-invite small{display:block;color:#737373;margin:2px auto 12px;font-size:13px;line-height:19px}
+#desktop-invite .desktop-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#desktop-invite .desktop-actions>*{display:flex;align-items:center;justify-content:center;border-radius:26px;background:#ebebeb;min-height:44px;font-weight:600;font-size:clamp(16px,1rem,19px);text-decoration:none;text-align:center;padding:6px}
+#desktop-invite .desktop-actions>:last-child{background:#007ff4;color:white}
+#desktop-invite .desktop-actions>:only-child{grid-column:1/-1}
+#desktop-invite:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){#desktop-invite[open]{animation:desktop-up .17s ease-out}@keyframes desktop-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+@media(max-height:480px){#desktop-invite{padding-top:14px;margin-bottom:calc(10px + var(--safe))}#desktop-invite img{margin-bottom:4px}#desktop-invite small{margin-bottom:6px}}
 .profile-link{display:inline-flex;align-items:center;min-height:44px;color:#345ac4;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
@@ -100,6 +114,14 @@ TOAST UI Calendar 2.1.3, Copyright (c) NHN Cloud Corp. MIT License, as above.
 <nav aria-label="主导航"></nav>
 <button id="fab" aria-label="添加日程" data-do="new" hidden><svg class="ty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
+<dialog id="desktop-invite" aria-labelledby="desktop-title" aria-describedby="desktop-help">
+<h2 id="desktop-title">添加至桌面</h2>
+<p id="desktop-help"></p>
+<img id="desktop-icon" width="40" height="40" alt="">
+<div class="desktop-name" id="desktop-name"></div>
+<small>1 × 1</small>
+<div class="desktop-actions" id="desktop-buttons"></div>
+</dialog>
 <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
 <div id="toast" role="status" hidden></div>
 <input id="backup-file" type="file" accept=".json,application/json" hidden>
@@ -355,7 +377,7 @@ function save(){
 }
 let messageTimer;
 function say(text){const t=$('#toast');t.textContent=text;t.hidden=false;clearTimeout(messageTimer);messageTimer=setTimeout(()=>t.hidden=true,2700)}
-let tab='home',day=today(),view='day',cal=null,refs=[],lastDay=today(),edited=null,color=0,pendingImport=null;
+let tab='home',day=today(),view='week',cal=null,refs=[],lastDay=today(),edited=null,color=0,pendingImport=null;
 const mine=()=>state.mode==='mine',calendarName=()=>mine()?'我的日历':'王叔叔生活日历（近期与2027年度演示）';
 const pages={home:['home','首页'],calendar:['calendar','日历'],notice:['bell','通知'],profile:['person','我的']};
 const demoDays=new Map();
@@ -390,11 +412,76 @@ const arrow=(n,cmd,label)=>action(cmd,icon(n),'ico','aria-label="'+label+'"');
 const itemTime=e=>e.all?'全天':e.start;
 const modeButton=()=>action('mode',(mine()?'我的日历':'示例日历')+icon('right'),'pill','aria-label="切换日历"');
 const isWeb=!!$('link[rel=manifest]')&&/^https?:$/.test(location.protocol);
+const invite=$('#desktop-invite'),appName=$('#demo')?'糖友日历演示':'糖友日历';
+const desktopUrl='https://tangyou.dongfengqi.top/demo/install.html';
+const apple=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+let installEvent=null,installed=false,inviteDue=false,inviteTimer;
 function profileLink(){
- if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return '';
- if(!isWeb)return '<a class="note profile-link" href="https://tangyou.dongfengqi.top/demo/" rel="noreferrer">打开网页版</a>';
- const apple=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- return apple?'<a class="note profile-link" href="./ios.mobileconfig">下载苹果桌面图标描述文件（未签名）</a>':'';
+ if(standalone()||installed)return '';
+ return action('invite','添加至桌面','note profile-link')+(isWeb&&apple?'<br><a class="note profile-link" href="./ios.mobileconfig">下载苹果桌面图标描述文件（未签名）</a>':'');
+}
+function menuSteps(){
+ if(apple)return '在 Safari 点「分享」→「添加到主屏幕」→「添加」。';
+ if(/Android/i.test(navigator.userAgent))return '用 Chrome 打开，点右上角 ⋮ →「添加到主屏幕」或「安装应用」。';
+ if(/Macintosh/.test(navigator.userAgent)&&/Safari\//.test(navigator.userAgent)&&!/Chrome\//.test(navigator.userAgent))return '在 Safari 里点「文件」→「添加到程序坞」。';
+ return '用 Chrome 或 Edge 打开，点地址栏右侧的安装图标，或在浏览器菜单中选择安装应用。';
+}
+function inviteActions(steps=false){
+ const help=$('#desktop-help'),buttons=$('#desktop-buttons');
+ help.textContent=steps?menuSteps():!isWeb?'打开网页版后，按浏览器提示添加到桌面。':installEvent?'添加后，轻点桌面图标就能打开日历。':'添加到桌面，下次轻点图标就能打开日历。';
+ const cancel=action('dismissInvite','取消','');
+ buttons.innerHTML=steps?action('dismissInvite','知道了',''):cancel+(!isWeb?'<a href="'+desktopUrl+'" rel="noreferrer">添加</a>':action('addDesktop','添加',''));
+}
+function openInvite(){
+ clearTimeout(inviteTimer);
+ inviteDue=false;
+ if(standalone()||installed||invite.open)return;
+ if(document.hidden||sheet.open||document.activeElement?.matches('input,textarea,select,[contenteditable=true]')){inviteDue=true;return}
+ $('#desktop-name').textContent=appName;
+ $('#desktop-icon').src=$('link[rel=icon]').href;
+ inviteActions();
+ invite.showModal();
+ invite.focus({preventScroll:true});
+}
+function resumeInvite(){if(inviteDue)setTimeout(openInvite,0)}
+sheet.addEventListener('close',resumeInvite);
+document.addEventListener('visibilitychange',resumeInvite);
+document.addEventListener('focusout',resumeInvite);
+invite.addEventListener('click',e=>{
+ if(!isWeb&&e.target.closest('#desktop-buttons a')){
+  // Android can reload content:// as a fresh navigation when going back.
+  invite.close();
+  try{history.replaceState({...history.state,returnFromInstall:true},'')}catch{}
+  return;
+ }
+ if(e.target!==invite)return;
+ const r=invite.getBoundingClientRect();
+ if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)invite.close();
+});
+window.addEventListener('beforeinstallprompt',event=>{
+ if(!isWeb||standalone()||installed)return;
+ event.preventDefault();
+ installEvent=event;
+ if(invite.open)inviteActions();
+});
+window.addEventListener('appinstalled',()=>{
+ if(!isWeb)return;
+ installed=true;installEvent=null;inviteDue=false;clearTimeout(inviteTimer);
+ if(invite.open)invite.close();
+ document.querySelector('[data-do=invite]')?.remove();
+});
+async function addDesktop(){
+ if(!installEvent){inviteActions(true);return}
+ const event=installEvent;
+ installEvent=null;
+ invite.close();
+ try{
+  // Invoke the browser synchronously while the tap still has user activation.
+  await event.prompt();
+ }catch{
+  if(!installed&&!sheet.open&&!standalone()){openInvite();if(invite.open)inviteActions(true)}
+ }
 }
 let offlineStatus=isWeb?'正在准备离线使用…':'本地文件可离线打开';
 const ready=()=>{if($('#offlineState'))$('#offlineState').textContent=offlineStatus};
@@ -592,7 +679,7 @@ function saveForm(f){
  if(!isItem(e))return err('请检查日期和时间。');
  if(!edited&&state.items.length>=5000)return err('已达到 5,000 条日程，请先备份整理。');
  state.items=state.items.filter(x=>x.id!==e.id).concat(e);state.mode='mine';day=e.date;
- save();close();if(tab!=='calendar')tab='home';else view='day';render();say(storage?'已保存到我的日历':'已临时添加，请导出备份');
+ save();close();if(tab!=='calendar')tab='home';render();say(storage?'已保存到我的日历':'已临时添加，请导出备份');
 }
 
 function search(query){
@@ -637,6 +724,7 @@ function step(n){
  render();
 }
 const handlers={
+ invite:openInvite,dismissInvite(){invite.close()},addDesktop,
  home(){tab='home';day=today();render()},calendar(){tab='calendar';render()},notice(){tab='notice';render()},profile(){tab='profile';render()},
  prev(){step(-1)},next(){step(1)},today(){day=today();render()},'sample-date'(){day='2026-12-03';render()},
  mode:showMode,mine(){state.mode='mine';save();close();day=today();render()},demo(){state.mode='demo';save();close();day=today();render()},
@@ -709,6 +797,17 @@ window.addEventListener('storage',ev=>{if(ev.key===storeKey||ev.key===null)syncF
 sheet.addEventListener('close',syncFromStorage);
 window.addEventListener('pageshow',syncFromStorage);
 render();enableOffline();
+// A return from the browser's installer must not reopen the file invitation
+// under Android's launcher, whether Chrome restores or reloads the document.
+window.addEventListener('pagehide',()=>{
+ clearTimeout(inviteTimer);inviteDue=false;
+ if(invite.open)invite.close();
+});
+window.addEventListener('load',()=>{
+ const navigation=performance.getEntriesByType('navigation')[0]?.type;
+ if(navigation==='back_forward'||(navigation!=='reload'&&history.state?.returnFromInstall))return;
+ inviteTimer=setTimeout(openInvite,2000);
+},{once:true});
 
 })();</script>
 </body>
