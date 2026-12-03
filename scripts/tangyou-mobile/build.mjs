@@ -13,31 +13,8 @@ const variants = [
     description: "体验带有示例日程的糖友日历，可离线浏览和试用。" },
 ];
 
-function webClip(scope, label, icon) {
-  const id = "top.dongfengqi.tangyou." + scope;
-  const url = "https://tangyou.dongfengqi.top/" + scope + "/";
-  // Stable payload identities let an update replace the same removable Web Clip.
-  const uuid = sub => {
-    const x = hash(id + "." + sub).toUpperCase();
-    return [x.slice(0, 8), x.slice(8, 12), "4" + x.slice(13, 16),
-      "8" + x.slice(17, 20), x.slice(20, 32)].join("-");
-  };
-  const str = (k, v) => "<key>" + k + "</key><string>" + v + "</string>\n";
-  const meta = (type, sub) => str("PayloadType", type) + str("PayloadDisplayName", label)
-    + str("PayloadUUID", uuid(sub)) + str("PayloadIdentifier", id + "." + sub)
-    + "<key>PayloadVersion</key><integer>1</integer>\n";
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>\n',
-    '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n',
-    '<plist version="1.0"><dict>\n', meta("Configuration", "profile"),
-    str("PayloadDescription", "仅添加一个可移除的主屏幕网页图标，打开 " + url),
-    str("PayloadOrganization", "糖友日历"),
-    "<key>PayloadRemovalDisallowed</key><false/><key>PayloadContent</key><array><dict>\n",
-    meta("com.apple.webClip.managed", "webclip"), str("URL", url), str("Label", label),
-    "<key>FullScreen</key><true/><key>IsRemovable</key><true/><key>Precomposed</key><true/>",
-    "<key>Icon</key><data>", icon, "</data></dict></array></dict></plist>\n",
-  ].join("");
-}
+// Export strips both the install handler and the web metadata from portable files.
+const banner = readFileSync(path.join(import.meta.dirname, "install.js"), "utf8").replaceAll("\r\n", "\n");
 
 function onlinePage(file, app) {
   const seed = JSON.parse(file.match(/<script id="seed" type="application\/json">([^<]+)<\/script>/)?.[1]);
@@ -50,10 +27,13 @@ function onlinePage(file, app) {
   // The export feature strips this block to produce a self-contained file.
   const head = '<!--WEB--><link rel="manifest" href="./manifest.webmanifest">'
     + '<link rel="apple-touch-icon" href="./icon-180.png"><meta name="mobile-web-app-capable" content="yes">'
-    + '<meta name="apple-mobile-web-app-title" content="' + app.label + '"><!--/WEB-->\n';
+    + '<meta name="apple-mobile-web-app-title" content="' + app.label + '">'
+    + '<meta name="apple-mobile-web-app-capable" content="yes">'
+    + '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
+    + '<script>' + banner + '</script><!--/WEB-->\n';
   const page = file.replace("connect-src 'none';", "connect-src 'self'; manifest-src 'self'; worker-src 'self';")
     .replace("img-src data:", "img-src 'self' data:")
-    .replace("</head>", head + "</head>");
+    .replace("</head>", () => head + "</head>");
   assert.ok(page.includes(head) && page.includes("worker-src 'self'"));
   if (!demo) return page;
   // Keep the live demo's existing store separate from the file and Lite.
@@ -88,7 +68,6 @@ export function build(source = path.join(repo, "release")) {
     contents.set("index.html", html);
     contents.set("manifest.webmanifest", manifest);
     contents.set("sw.js", settings + worker);
-    contents.set("ios.mobileconfig", webClip(scope, label, contents.get("icon-180.png").toString("base64")));
     for (const [name, bytes] of contents) output.set(scope + "/" + name, Buffer.from(bytes));
   }
   return output;

@@ -9,14 +9,14 @@ import { build } from "./build.mjs";
 const assets = build();
 for (const scope of ["demo", "lite"]) {
   const read = file => assets.get(scope + "/" + file).toString();
-  test(scope + " has a clean calendar, its own install route and a removable Web Clip", () => {
+  test(scope + " has native installation only and no profile downloads", () => {
     const html = read("index.html");
     assert.doesNotMatch(html, /install-area|install-guide|install-sheet|install-bar|shortcuts:|copyInstall|打开安装页|从桌面打开日历/i);
-    assert.equal((html.match(/href="\.\/ios\.mobileconfig"/g) || []).length, 1);
-    assert.equal((html.match(/id="desktop-invite"/g) || []).length, 1);
+    assert.doesNotMatch(html, /desktop-invite|openInvite|inviteTimer|ios[.]mobileconfig|install[.]html|webClip|discuz/i);
+    assert.match(html, /apple-touch-icon/);
+    assert.match(html, /apple-mobile-web-app-capable/);
     assert.equal((html.match(/beforeinstallprompt/g) || []).length, 1);
     assert.ok(html.includes("view='week',cal=null"));
-    assert.ok(html.includes("setTimeout(openInvite,2000)"));
     const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(seed.items, []);
     assert.equal(seed.id, scope === "demo" ? "demo-pwa-v1" : "share-v1");
@@ -31,11 +31,8 @@ for (const scope of ["demo", "lite"]) {
     for (const icon of app.icons) assert.ok(assets.has(scope + "/" + icon.src));
     const url = "https://tangyou.dongfengqi.top/" + scope + "/";
     assert.ok(html.includes('href="' + url + '"'));
-    const clip = read("ios.mobileconfig");
-    assert.ok(clip.includes("<key>IsRemovable</key><true/>"));
-    assert.ok(clip.includes("<key>URL</key><string>" + url + "</string>"));
-    assert.equal((clip.match(/<key>PayloadType<\/key>/g) || []).length, 2);
-    assert.ok(clip.includes("<string>com.apple.webClip.managed</string>"));
+    assert.equal(assets.has(scope + "/ios.mobileconfig"), false);
+    assert.equal(assets.has(scope + "/install.html"), false);
   });
 }
 
@@ -47,7 +44,7 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
   const server = createServer((request, response) => {
     const pathname = new URL(request.url, "http://localhost").pathname.slice(1);
-    const file = pathname.replace(/\/(?:install\.html)?$/, "/index.html");
+    const file = pathname.replace(/\/$/, "/index.html");
     const body = assets.get(file);
     if (!body) return response.writeHead(404).end();
     const types = { html: "text/html; charset=utf-8", js: "application/javascript",
@@ -63,25 +60,28 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   const origin = "http://127.0.0.1:" + server.address().port;
   const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 Version/18.4 Mobile/15E148 Safari/604.1";
   const phone = { isMobile: true, hasTouch: true, viewport: { width: 375, height: 812 } };
-  const monitor = async page => page.addInitScript(() => {
-    window.addEventListener("load", () => {
-      const start = performance.now();
-      new MutationObserver(() => {
-        if (document.querySelector("#desktop-invite[open]")) window.elapsed ??= performance.now() - start;
-      }).observe(document.getElementById("desktop-invite"), { attributes: true, attributeFilter: ["open"] });
-    });
-  });
-  const checkInvite = async (page, id) => {
-    await page.locator("#desktop-invite[open]").waitFor({ timeout: 6000 });
-    const elapsed = await page.evaluate(() => window.elapsed);
-    console.log(id, Math.round(elapsed), "ms");
-    assert.ok(elapsed >= 1950 && elapsed < 4000, id + " delayed invitation");
-    assert.equal(await page.locator("dialog[open]").count(), 1);
-    assert.deepEqual(await page.locator("#desktop-buttons > *").allTextContents(), ["取消", "添加"]);
-    assert.ok(await page.locator("#desktop-icon").evaluate(img => img.complete && img.naturalWidth > 0));
-    assert.ok(await page.locator("#desktop-invite").evaluate(el => el.scrollWidth <= el.clientWidth));
+  const noPopup = async page => {
+    await page.waitForTimeout(2250);
+    assert.equal(await page.locator("dialog[open],#desktop-invite,#bwc-pwa-banner,.install-sheet").count(), 0);
   };
-  const dismiss = async page => page.locator("#desktop-buttons [data-do=dismissInvite]").click();
+  const profile = page => page.locator("nav [data-do=profile]").click();
+  const home = page => page.locator("nav [data-do=home]").click();
+  const row = "#bwc-pwa-banner";
+  const simulate = async page => page.evaluate(() => {
+    const event = new Event("beforeinstallprompt", {cancelable: true});
+    event.prompt = async () => {
+      window.promptCount = (window.promptCount || 0) + 1;
+      window.userTap = navigator.userActivation.isActive && !document.querySelector("dialog[open]");
+    };
+    event.userChoice = Promise.resolve({outcome: "accepted"});
+    window.dispatchEvent(event);
+  });
+  // Isolate native event timing from the browser used to run the test.
+  const controlled = page => page.addInitScript(() => {
+    window.addEventListener("beforeinstallprompt", e => {
+      if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+  });
   const week = async page => {
     await page.locator("nav [data-do=calendar]").click();
     await page.locator("#grid.week").waitFor();
@@ -109,86 +109,81 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     android.setDefaultTimeout(6500);
     const errors = [];
     android.on("pageerror", e => errors.push(e.message));
-    await monitor(android);
-    await android.goto(file);
-    const homeOnly = async page => {
-      await page.locator("main .intro").waitFor();
-      assert.equal(await page.locator("dialog[open],main a,main [data-do*=install],#install-area,#install-guide,#install-bar").count(), 0);
-      assert.ok(await page.locator(".intro + .next,.intro + .weekbox,.intro + .card").count());
-      assert.doesNotMatch(await page.innerText("main"), /打开网页版|添加至桌面|打开安装页|安装到桌面/);
+    await controlled(android);
+    const fileCheck = async page => {
+      await page.goto(file);
+      await noPopup(page);
+      await profile(page);
+      await simulate(page);
+      assert.equal(await page.locator(row).count(), 0);
+      assert.equal(await page.locator("a.profile-link").getAttribute("href"),
+        "https://tangyou.dongfengqi.top/" + scope + "/");
+      await home(page);
+      assert.equal(await page.locator("main a").count(), 0);
     };
-    await homeOnly(android);
-    await checkInvite(android, scope + " Android file");
-    assert.equal(await android.getAttribute("#desktop-buttons a", "href"),
-      "https://tangyou.dongfengqi.top/" + scope + "/install.html");
-    await dismiss(android);
-    await homeOnly(android);
+    await fileCheck(android);
     await week(android);
-    await android.locator("nav [data-do=profile]").tap();
-    await android.locator("[data-do=invite]").tap();
-    // Follow the real file link on an isolated test origin, then return while
-    // the OS may still be asking the user to place the new home screen icon.
-    await android.locator("#desktop-buttons a").evaluate((a, pageUrl) => a.href = pageUrl, url);
-    await android.locator("#desktop-buttons a").tap();
-    await android.waitForURL(url);
-    await android.goBack();
-    await android.waitForURL(file);
-    await android.waitForTimeout(2200);
-    assert.equal(await android.locator("dialog[open]").count(), 0);
+    await android.goto(url);
+    await noPopup(android);
+    await profile(android);
+    assert.equal(await android.locator(row).count(), 0);
+    await simulate(android);
+    assert.equal(await android.evaluate(() => window.promptCount || 0), 0);
+    await android.locator("#bwc-pwa-install").tap();
+    assert.ok(await android.evaluate(() => window.userTap && window.promptCount === 1));
+    assert.equal(await android.locator(row).count(), 0);
     await android.reload();
-    await checkInvite(android, scope + " reopened file");
-    await dismiss(android);
-    await android.goto(url + "install.html");
-    await checkInvite(android, scope + " Android web");
-    await android.evaluate(() => {
-      const ev = new Event("beforeinstallprompt", { cancelable: true });
-      ev.prompt = async () => {
-        window.activeTap = navigator.userActivation.isActive && !document.querySelector("dialog[open]");
-        window.dispatchEvent(new Event("appinstalled"));
-        return { outcome: "accepted" };
-      };
-      window.dispatchEvent(ev);
-    });
-    await android.locator("[data-do=addDesktop]").tap();
-    assert.ok(await android.evaluate(() => window.activeTap));
-    assert.ok(await android.locator("#toast").isHidden());
-    await homeOnly(android);
+    await simulate(android);
+    await profile(android);
+    assert.equal(await android.locator(row).count(), 0);
+    await home(android);
     await week(android);
-    await android.locator("header [data-do=search]").tap();
-    assert.ok(await android.locator("dialog[open]:not(.install-sheet) #query").isVisible());
     assert.deepEqual(errors, []);
     await android.close();
+
     const desktop = await browser.newPage({viewport:{width:1280,height:800}});
-    await monitor(desktop);
-    for (const entry of [file, url]) {
-      await desktop.goto(entry);
-      await checkInvite(desktop, scope + (entry === file ? " desktop file" : " desktop web"));
-      await dismiss(desktop);
-      await homeOnly(desktop);
-    }
+    desktop.setDefaultTimeout(6500);
+    await controlled(desktop);
+    await fileCheck(desktop);
+    await desktop.goto(url);
+    await simulate(desktop);
+    await noPopup(desktop);
+    await profile(desktop);
+    await desktop.locator("[data-dismiss=bwc-pwa-banner]").click();
+    await desktop.reload();
+    await profile(desktop);
+    await simulate(desktop);
+    assert.equal(await desktop.locator(row).count(), 0);
+    const key = "bwc-banner-dismiss-bwc-pwa-banner:/" + scope + "/";
+    await desktop.evaluate(key => localStorage.setItem(key, String(Date.now() - 7 * 86400000 - 1000)), key);
+    await desktop.reload();
+    await profile(desktop);
+    await simulate(desktop);
+    assert.equal(await desktop.locator(row).count(), 1);
+    await desktop.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+    await desktop.reload();
+    await simulate(desktop);
+    await profile(desktop);
+    assert.equal(await desktop.locator(row).count(), 0);
+    const other = scope === "lite" ? "demo" : "lite";
+    await desktop.goto(origin + "/" + other + "/");
+    await profile(desktop);
+    await simulate(desktop);
+    assert.equal(await desktop.locator(row).count(), 1);
     await desktop.close();
+
     const ctx = await browser.newContext({ ...phone, userAgent: safari });
     ctx.setDefaultTimeout(6500);
     const first = await ctx.newPage(), second = await ctx.newPage();
-    await monitor(first);
-    await first.goto(file);
-    await checkInvite(first, scope + " iPhone file");
-    await dismiss(first);
+    await controlled(first);
+    await fileCheck(first);
     await first.goto(url);
-    await checkInvite(first, scope + " iPhone web");
-    await first.locator("[data-do=addDesktop]").tap();
-    assert.match(await first.locator("#desktop-help").innerText(), /分享.*添加到主屏幕/);
-    await dismiss(first);
-    await homeOnly(first);
-    await first.locator("nav [data-do=profile]").tap();
-    const profile = first.locator("a[href='./ios.mobileconfig']");
-    assert.ok(await profile.isVisible());
-    assert.equal(await profile.evaluate(link => link.href), url + "ios.mobileconfig");
-    await first.locator("nav [data-do=home]").tap();
-    await homeOnly(first);
+    await noPopup(first);
+    await profile(first);
+    assert.equal(await first.locator("#bwc-pwa-banner, a.profile-link, a[href*=mobileconfig]").count(), 0);
+    await home(first);
     await first.locator("header [data-do=search]").tap();
     await second.goto(url);
-    await dismiss(second);
     await add(second, "全天安排");
     await first.locator("#sheet [data-do=close]").tap();
     await first.locator(".agenda .item b", { hasText: "全天安排" }).first().waitFor();
@@ -219,13 +214,26 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.equal(await first.locator(".agenda .item").count(), 3);
     await ctx.close();
 
-    const installed = await browser.newPage({ ...phone, userAgent: safari });
+    const existing = await browser.newContext(phone);
+    const reopened = await existing.newPage();
+    await controlled(reopened);
+    await reopened.goto(url);
+    await profile(reopened);
+    await simulate(reopened);
+    assert.equal(await reopened.locator(row).count(), 1);
+    const installed = await existing.newPage();
     await installed.addInitScript(() => Object.defineProperty(navigator, "standalone", { value: true }));
-    await installed.goto(url + "install.html");
+    await installed.goto(url);
+    await simulate(installed);
     await installed.waitForTimeout(2150);
     await installed.locator("nav [data-do=profile]").tap();
-    assert.equal(await installed.locator("dialog[open],.profile-link,#install-guide,[data-do=install]").count(), 0);
-    await installed.close();
+    assert.equal(await installed.locator("dialog[open],.profile-link,#bwc-pwa-banner,[data-do=install]").count(), 0);
+    await reopened.locator(row).waitFor({ state: "detached", timeout: 4000 });
+    await reopened.reload();
+    await simulate(reopened);
+    await profile(reopened);
+    assert.equal(await reopened.locator(row).count(), 0);
+    await existing.close();
   }
   // Both icons share one origin. Exported files and offline launches must
   // stay separate, and neither app may evict the other's cached home page.
@@ -235,7 +243,6 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   const titles = { lite: "正式版的安排", demo: "演示版的安排" };
   for (const [scope, title] of Object.entries(titles)) {
     await page.goto(origin + "/" + scope + "/");
-    await dismiss(page);
     await add(page, title);
     await page.locator("nav [data-do=profile]").tap();
     await page.waitForFunction(() => document.querySelector("#offlineState")?.textContent.includes("已可离线"));
@@ -245,14 +252,14 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     const chunks = [];
     for await (const chunk of stream) chunks.push(chunk);
     const file = Buffer.concat(chunks).toString();
-    assert.doesNotMatch(file, /<link rel="manifest"/);
+    assert.doesNotMatch(file, /<link rel="manifest"|beforeinstallprompt|ios[.]mobileconfig|desktop-invite/);
     const personal = JSON.parse(file.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(personal.items.map(item => item.title), [title]);
     assert.ok(file.includes('href="https://tangyou.dongfengqi.top/' + scope + '/"'));
   }
   await shared.setOffline(true);
   for (const [scope, title] of Object.entries(titles)) {
-    await page.goto(origin + "/" + scope + "/install.html");
+    await page.goto(origin + "/" + scope + "/");
     assert.deepEqual(await page.locator(".agenda .item b").allTextContents(), [title]);
   }
   await shared.close();

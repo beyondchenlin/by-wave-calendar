@@ -37,7 +37,7 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const u = new URL(event.request.url);
   u.search = u.hash = "";
-  const url = [root + "index.html", root + "install.html"].includes(u.href) ? root : u.href;
+  const url = u.href === root + "index.html" ? root : u.href;
   if (urls.includes(url)) event.respondWith(resource(url));
 });
 
