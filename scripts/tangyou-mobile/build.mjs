@@ -45,7 +45,7 @@ function onlinePage(file, app) {
   assert.equal(seed.id, app.seed);
   const demo = app.scope === "demo";
   assert.equal(file.includes('<script id="demo"'), demo);
-  const link = "https://tangyou.dongfengqi.top/" + app.scope + "/install.html";
+  const link = "https://tangyou.dongfengqi.top/" + app.scope + "/";
   assert.ok(file.includes('href="' + link + '"'));
   // The export feature strips this block to produce a self-contained file.
   const head = '<!--WEB--><link rel="manifest" href="./manifest.webmanifest">'
@@ -53,7 +53,7 @@ function onlinePage(file, app) {
     + '<meta name="apple-mobile-web-app-title" content="' + app.label + '"><!--/WEB-->\n';
   const page = file.replace("connect-src 'none';", "connect-src 'self'; manifest-src 'self'; worker-src 'self';")
     .replace("img-src data:", "img-src 'self' data:")
-    .replace('<style id="install-styles">', head + '<style id="install-styles">');
+    .replace("</head>", head + "</head>");
   assert.ok(page.includes(head) && page.includes("worker-src 'self'"));
   if (!demo) return page;
   // Keep the live demo's existing store separate from the file and Lite.

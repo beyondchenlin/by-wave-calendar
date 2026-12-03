@@ -88,24 +88,15 @@ SOFTWARE.
 
 TOAST UI Calendar 2.1.3, Copyright (c) NHN Cloud Corp. MIT License, as above.
 -->
-<style id="install-styles">
-#install-guide{padding:10px 12px;margin-bottom:12px;font-size:min(.91rem,18px);line-height:1.5;overflow-wrap:anywhere}
-#install-guide .install-row{display:flex;align-items:center;gap:8px}
-.install-row>span{flex:1;min-width:0;font-weight:600}
-#install-guide .action{display:inline-flex;flex:none;align-items:center;min-height:42px;text-decoration:none;font-size:min(.89rem,16px)}
-#install-guide summary,#install-guide a:not(.action){color:#345ac4;cursor:pointer;display:inline-block;padding-block:9px;text-decoration:underline;text-underline-offset:3px}
-#install-guide summary{display:list-item;text-decoration:none}
-#install-guide details{font-size:min(.86rem,16px);margin-top:5px}
-.install-copy{display:flex;gap:7px;margin-top:8px}.install-copy input[readonly]{padding:8px;font-size:16px}
-.install-fallback a{word-break:break-all;color:#365bd9}.install-fallback p{margin-top:8px}
-#install-area>.pill{margin:0 0 12px auto;min-height:40px}
+<style id="profile-links">
+.profile-link{display:inline-flex;align-items:center;min-height:44px;color:#345ac4;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
 <div id="app">
 <header><button data-do="home" class="brand"><span><svg class="ty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4C9 2 3 7 5 14c2 7 13 7 15-10ZM5 21c1-6 5-10 11-13"/></svg></span>糖友日历</button><div class="tools"><button data-do="font"><svg class="ty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 19 5-14 5 14M5 14h6m4 5 3-9 3 9m-5-3h4"/></svg>字号</button><button data-do="search"><svg class="ty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>搜索</button></div></header>
 <div id="warning" role="status" hidden></div>
-<main id="main"><section class="card install-fallback"><h2>糖友日历演示</h2><p>如果文件预览没有显示日历，请点下方链接，用手机浏览器打开安装版。</p><p><a href="https://tangyou.dongfengqi.top/demo/install.html" rel="noreferrer">https://tangyou.dongfengqi.top/demo/install.html</a></p></section></main>
+<main id="main"><noscript><a href="https://tangyou.dongfengqi.top/demo/" rel="noreferrer">打开糖友日历网页版</a></noscript></main>
 <nav aria-label="主导航"></nav>
 <button id="fab" aria-label="添加日程" data-do="new" hidden><svg class="ty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
@@ -399,83 +390,15 @@ const arrow=(n,cmd,label)=>action(cmd,icon(n),'ico','aria-label="'+label+'"');
 const itemTime=e=>e.all?'全天':e.start;
 const modeButton=()=>action('mode',(mine()?'我的日历':'示例日历')+icon('right'),'pill','aria-label="切换日历"');
 const isWeb=!!$('link[rel=manifest]')&&/^https?:$/.test(location.protocol);
-const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-const variant=$('#demo')?'demo':'lite',appName=variant==='demo'?'糖友日历演示':'糖友日历';
-const appUrl='https://tangyou.dongfengqi.top/'+variant+'/',guideUrl=appUrl+'install.html';
-const ios=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const embedded=/MicroMessenger|QQ\/|Weibo|; wv\)|Douyin|BytedanceWebview|aweme|AlipayClient|FBAN|Instagram|DingTalk|XiaoHongShu/i.test(navigator.userAgent);
-const safari=ios&&/Safari\//i.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(navigator.userAgent)&&!embedded;
-const installRoute=isWeb&&(location.pathname.endsWith('/install.html')||location.hash==='#install');
-let nativePrompt=null,installBusy=false,installPending=false,expanded=installRoute;
+function profileLink(){
+ if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return '';
+ if(!isWeb)return '<a class="note profile-link" href="https://tangyou.dongfengqi.top/demo/" rel="noreferrer">打开网页版</a>';
+ const apple=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ return apple?'<a class="note profile-link" href="./ios.mobileconfig">下载苹果桌面图标描述文件（未签名）</a>':'';
+}
 let offlineStatus=isWeb?'正在准备离线使用…':'本地文件可离线打开';
 const ready=()=>{if($('#offlineState'))$('#offlineState').textContent=offlineStatus};
 function reportStatus(what){offlineStatus=what;ready()}
-// Preserve the handoff URL when the user needs to switch browsers.
-if(installRoute&&!embedded&&(!ios||safari)){
- try{history.replaceState(history.state,'','./')}catch{}
-}
-function copyControl(){
- return '<div class="install-copy"><input readonly aria-label="安装网址" value="'+guideUrl+'" onclick="this.select()">'+action('copyInstall','复制链接','pill')+'</div><p class="note" id="copy-status" role="status"></p>';
-}
-function installContent(){
- const row=(label,control)=>'<div class="install-row"><span>'+label+'</span>'+control+'</div>';
- if(!isWeb){
-  return row('从桌面打开日历','<a id="go-install" class="action primary" href="'+guideUrl+'" rel="noreferrer">打开安装页</a>')
-   +'<div id="install-backup" hidden><p>没打开？复制链接到 '+(ios?'Safari':'Chrome')+'。</p>'+copyControl()+'</div>';
- }
- if(embedded||(ios&&!safari)){
-  return '<p>请复制链接，用 '+(ios?'Safari':'Chrome')+' 打开。</p>'+copyControl();
- }
- if(ios){
-  return '<p>点 Safari 的「分享」→「添加到主屏幕」→「添加」。</p>'
-   +'<details><summary>其他添加方式</summary><p>可下载苹果描述文件，只添加可移除的日历图标。文件未签名，不含证书或设备管理设置。</p><a href="./ios.mobileconfig">下载网页图标描述文件</a><p>下载后打开「设置」→「已下载描述文件」，核对日历网址再安装。</p></details>';
- }
- if(installPending)return '<p role="status">请留意手机的桌面确认提示。如出现「添加」，请点它完成操作。</p>';
- if(nativePrompt||installBusy)return row(appName,action('nativeInstall','安装到桌面','action primary','id="native-install"'+(installBusy?' disabled':'')));
- return '<p id="install-menu">点浏览器右上角 ⋮，选择「安装应用」或「添加到主屏幕」，按手机提示确认。</p>';
-}
-function syncInstall(){
- const area=$('#install-area');
- if(!area)return;
- if(standalone()){area.replaceChildren();return}
- const compact=tab==='home'&&isWeb&&!expanded&&!installPending;
- if(compact){
-  area.innerHTML=action('install','添加到桌面'+icon('right'),'pill');
-  return
- }
- area.innerHTML='<section id="install-guide" class="card" aria-label="添加到桌面">'+installContent()+'</section>';
- const link=$('#go-install');
- if(link)link.addEventListener('click',()=>{
-  const backup=$('#install-backup');
-  setTimeout(()=>{if(backup.isConnected)backup.hidden=false},1400);
- });
-}
-window.addEventListener('beforeinstallprompt',ev=>{
- if(!isWeb||standalone()||ios||embedded)return;
- ev.preventDefault();nativePrompt=ev;installPending=false;
- syncInstall();
-});
-// Android may still require a separate launcher confirmation at this point.
-function installationRequested(){
- nativePrompt=null;installPending=true;syncInstall();
-}
-window.addEventListener('appinstalled',installationRequested);
-function install(){
- if(nativePrompt)return nativeInstall();
- expanded=true;syncInstall();
-}
-async function nativeInstall(){
- if(!nativePrompt||installBusy||standalone())return;
- const ev=nativePrompt;
- nativePrompt=null;installBusy=true;
- try{
-  // Keep prompt() inside the actual click, with no intervening dialog or await.
-  const result=await ev.prompt();
-  const choice=result||await ev.userChoice;
-  if(choice?.outcome==='accepted')installationRequested();
- }catch{expanded=true}
- finally{installBusy=false;syncInstall()}
-}
 let offlineCheck=0;
 async function checkOffline(){
  if(!isWeb||!navigator.serviceWorker)return;
@@ -519,15 +442,6 @@ function protect(){
  }
 }
 
-async function copyInstall(b){
- const el=b.parentElement.querySelector('input'),status=$('#copy-status');
- let copied=false;
- try{await navigator.clipboard.writeText(el.value);copied=true}catch{
-  el.focus();el.select();el.setSelectionRange(0,el.value.length);
-  try{copied=document.execCommand('copy')}catch{}
- }
- status.textContent=copied?'已复制链接':'请长按上方网址，选择「复制」。';
-}
 function list(es,dated=false){
  return '<div class="agenda">'+es.map(e=>'<button class="item '+(past(e)?'past':'')+'" style="'+paint(e)+'" data-event="'+remember(e)+'"><time>'+(dated?short(e.date)+'<br>':'')+itemTime(e)+'</time><span><b>'+escape(e.title)+'</b><small>'+escape(e.place|| (e.example?'王叔叔生活日历':e.repeat!=='none'?repeatLabels[e.repeat]+'重复':'我的日历'))+'</small></span><i aria-hidden="true">›</i></button>').join('')+'</div>';
 }
@@ -537,7 +451,6 @@ function home(){
  const hour=now.getHours(),hello=hour<6?'早安':hour<12?'上午好':hour<14?'中午好':hour<18?'下午好':'晚上好';
  const monday=key(weekStart(parse(day))),sunday=shift(monday,6);
  let result='<div class="row intro"><div><p class="sub">'+md(date)+wd(date)+' · '+hello+'</p><h1>'+(pending.length?'今天还有 '+pending.length+' 项安排':all.length?'今天的安排已结束':'今天暂无安排')+'</h1></div>'+modeButton()+'</div>';
- result+='<div id="install-area"></div>';
  if(n){
   const mins=Math.ceil((clock(n.date,n.start)-now)/60000);
   const label=n.date!==date?(n.date===shift(date,1)?'明天':md(n.date)):n.all?'今天全天':mins<=0?'进行中':mins<60?'还有 '+mins+' 分钟':'还有 '+Math.floor(mins/60)+' 小时'+(mins%60?' '+(mins%60)+' 分':'');
@@ -561,20 +474,16 @@ function fontControls(){
 }
 function profile(){
  const link=(cmd,label,right='',symbol='list')=>action(cmd,icon(symbol)+'<span>'+label+'</span><small>'+right+'</small>'+icon('right'),'link');
- main.innerHTML='<section class="card"><div class="row"><h2>'+(mine()?'我的日历':'示例日历')+'</h2>'+action('mode','切换日历','pill')+'</div><p class="note bottom">'+(mine()?'已添加 '+state.items.length+' 条个人日程。':'正在浏览王叔叔的虚构日程。添加日程后会切换到自己的日历。')+'</p><p class="note" id="offlineState"></p></section>'+'<div id="install-area"></div>'+'<section class="card">'+fontControls()+'</section><h2 class="section-label">个人日程与备份</h2><section class="card menu">'+link('portable','保存含日程的 HTML','可离线打开','calendar')+link('export','导出个人日程','JSON 备份')+link('import','导入备份','合并日程','plus')+'</section><p class="note">日程按手机本地时间显示。'+(storage?'数据保存在当前浏览器，清理缓存、换浏览器或移动文件可能导致记录无法读取。':'浏览器没有提供持久存储。')+'请定期导出。备份包含未加密的个人日程，请妥善保管。</p><p class="note bottom">糖友日历演示 · 与正式版分开保存</p>';
+ main.innerHTML='<section class="card"><div class="row"><h2>'+(mine()?'我的日历':'示例日历')+'</h2>'+action('mode','切换日历','pill')+'</div><p class="note bottom">'+(mine()?'已添加 '+state.items.length+' 条个人日程。':'正在浏览王叔叔的虚构日程。添加日程后会切换到自己的日历。')+'</p><p class="note" id="offlineState"></p>'+profileLink()+'</section><section class="card">'+fontControls()+'</section><h2 class="section-label">个人日程与备份</h2><section class="card menu">'+link('portable','保存含日程的 HTML','可离线打开','calendar')+link('export','导出个人日程','JSON 备份')+link('import','导入备份','合并日程','plus')+'</section><p class="note">日程按手机本地时间显示。'+(storage?'数据保存在当前浏览器，清理缓存、换浏览器或移动文件可能导致记录无法读取。':'浏览器没有提供持久存储。')+'请定期导出。备份包含未加密的个人日程，请妥善保管。</p><p class="note bottom">糖友日历演示 · 与正式版分开保存</p>';
  ready();checkOffline();
 }
 function render(keep=false){
  const pos=main.scrollTop;
- // Preserve the handoff timer and expanded iPhone instructions on in-place refreshes.
- const installArea=keep&&!standalone()&&$('#install-area');
  if(cal){cal.destroy();cal=null}
  refs=[];root.style.fontSize=state.scale+'%';
  $('nav').innerHTML=Object.entries(pages).map(([id,[symbol,label]])=>action(id,icon(symbol)+'<span>'+label+'</span>','',id===tab?'aria-current="page"':'')).join('');
  $('#fab').hidden=tab!=='home';main.className=tab==='calendar'?'cal':'';
  ({home,calendar,notice,profile})[tab]();
- if(installArea&&$('#install-area'))$('#install-area').replaceWith(installArea);
- else syncInstall();
  main.scrollTop=keep?pos:0;
 }
 
@@ -731,7 +640,6 @@ const handlers={
  home(){tab='home';day=today();render()},calendar(){tab='calendar';render()},notice(){tab='notice';render()},profile(){tab='profile';render()},
  prev(){step(-1)},next(){step(1)},today(){day=today();render()},'sample-date'(){day='2026-12-03';render()},
  mode:showMode,mine(){state.mode='mine';save();close();day=today();render()},demo(){state.mode='demo';save();close();day=today();render()},
- install,nativeInstall,copyInstall,
  view(b){view=b.dataset.view;render()},pick(){show('选择日期','<form id="choose" class="fields"><input aria-label="日期" type="date" name="date" min="1900-01-01" max="2199-12-31" required value="'+day+'"><button class="action primary">查看日期</button></form>')},
  new(){form()},close,edit(){const e=state.items.find(r=>r.id===edited.id);if(e)form(e,true)},
  copy(){form({...edited,repeat:'none',until:'',id:undefined,example:false})},

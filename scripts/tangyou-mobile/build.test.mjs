@@ -11,8 +11,7 @@ for (const scope of ["demo", "lite"]) {
   const read = file => assets.get(scope + "/" + file).toString();
   test(scope + " has a clean calendar, its own install route and a removable Web Clip", () => {
     const html = read("index.html");
-    assert.doesNotMatch(html, /shortcuts:\/\/|install-sheet|startInstallUi|已添加，请从桌面图标打开/);
-    assert.equal((html.match(/beforeinstallprompt/g) || []).length, 1);
+    assert.doesNotMatch(html, /beforeinstallprompt|appinstalled|install-area|install-guide|install-sheet|install-bar|shortcuts:|copyInstall|打开安装页|从桌面打开日历/i);
     assert.equal((html.match(/href="\.\/ios\.mobileconfig"/g) || []).length, 1);
     const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(seed.items, []);
@@ -27,7 +26,7 @@ for (const scope of ["demo", "lite"]) {
     for (const k of ["id", "start_url", "scope"]) assert.equal(app[k], "/" + scope + "/");
     for (const icon of app.icons) assert.ok(assets.has(scope + "/" + icon.src));
     const url = "https://tangyou.dongfengqi.top/" + scope + "/";
-    assert.ok(html.includes('href="' + url + 'install.html"'));
+    assert.ok(html.includes('href="' + url + '"'));
     const clip = read("ios.mobileconfig");
     assert.ok(clip.includes("<key>IsRemovable</key><true/>"));
     assert.ok(clip.includes("<key>URL</key><string>" + url + "</string>"));
@@ -78,88 +77,52 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     const errors = [];
     android.on("pageerror", e => errors.push(e.message));
     await android.goto(file);
-    await android.waitForSelector("main #go-install");
-    assert.equal(await android.locator("dialog[open]").count(), 0);
-    assert.equal(await android.locator("#install-bar").count(), 0);
-    assert.equal(await android.locator("#go-install").getAttribute("href"),
-      "https://tangyou.dongfengqi.top/" + scope + "/install.html");
-    assert.ok(await android.locator("#install-guide").evaluate(el => el.scrollWidth <= el.clientWidth));
-    await android.locator("#go-install").evaluate(a => a.onclick = e => e.preventDefault());
-    await android.locator("#go-install").tap();
-    // A refresh while the browser is handling the file must not discard the fallback.
-    await android.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-    await android.waitForSelector("#install-backup input");
-    assert.equal(await android.inputValue("#install-backup input"),
-      "https://tangyou.dongfengqi.top/" + scope + "/install.html");
+    const homeOnly = async page => {
+      await page.locator("main .intro").waitFor();
+      assert.equal(await page.locator("dialog[open],main a,main [data-do*=install],#install-area,#install-guide,#install-bar").count(), 0);
+      assert.ok(await page.locator(".intro + .next,.intro + .weekbox,.intro + .card").count());
+      assert.doesNotMatch(await page.innerText("main"), /打开网页版|添加至桌面|打开安装页|安装到桌面/);
+    };
+    await homeOnly(android);
     await android.locator("nav [data-do=profile]").tap();
-    assert.equal(await android.locator("#go-install").count(), 1);
-    // Android can report appinstalled before the launcher has created an icon.
-    await android.addInitScript(() => {
-      window.addEventListener("beforeinstallprompt", e => {
-        if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); }
-      }, true);
-    });
-    await android.goto(url + "install.html");
-    await android.waitForSelector("#install-guide");
-    assert.ok(await android.locator("#native-install").isHidden());
-    assert.equal(await android.locator("dialog[open],a[href*=mobileconfig]").count(), 0);
-    assert.match(await android.innerText("#install-guide"), /安装应用.*添加到主屏幕/);
-    for (const outcome of ["dismissed", "unavailable"]) {
-      await android.evaluate(outcome => {
-        const ev = new Event("beforeinstallprompt", { cancelable: true });
-        ev.prompt = async () => {
-          if (outcome === "unavailable") throw new Error("Prompt expired");
-          return { outcome };
-        };
-        window.dispatchEvent(ev);
-      }, outcome);
-      await android.locator("#native-install").tap();
-      await android.locator("#install-menu").waitFor();
-      assert.equal(await android.locator("#native-install,dialog[open]").count(), 0);
-      assert.ok(await android.locator("#toast").isHidden());
-    }
-    await android.evaluate(() => {
-      const ev = new Event("beforeinstallprompt", { cancelable: true });
-      ev.prompt = async () => {
-        window.guideWasClosed = !document.querySelector("dialog").open && navigator.userActivation.isActive;
+    assert.equal(await android.locator(".profile-link").getAttribute("href"),
+      "https://tangyou.dongfengqi.top/" + scope + "/");
+    await android.locator("nav [data-do=home]").tap();
+    await homeOnly(android);
+    for (const entry of [url, url + "install.html"]) {
+      await android.goto(entry);
+      await homeOnly(android);
+      assert.ok(await android.evaluate(() => {
+        const event = new Event("beforeinstallprompt", { cancelable: true });
+        const allowed = window.dispatchEvent(event);
         window.dispatchEvent(new Event("appinstalled"));
-        return { outcome: "accepted" };
-      };
-      window.dispatchEvent(ev);
-    });
-    await android.locator("#native-install").tap();
-    assert.ok(await android.evaluate(() => window.guideWasClosed));
-    assert.ok(await android.locator("#toast").isHidden());
-    assert.equal(await android.evaluate(key => localStorage.getItem(key),
-      "tangyou.install.v2." + scope + ".web.done"), null);
-    await android.locator("nav [data-do=profile]").tap();
-    assert.match(await android.innerText("#install-guide"), /桌面确认/);
-    assert.equal(await android.locator("dialog[open]").count(), 0);
+        document.dispatchEvent(new Event("visibilitychange"));
+        return allowed && !event.defaultPrevented;
+      }), "Let the browser handle installation");
+      await homeOnly(android);
+      assert.ok(await android.locator("#toast").isHidden());
+      await android.locator("nav [data-do=profile]").tap();
+      assert.equal(await android.locator("main a,dialog[open]").count(), 0);
+    }
     await android.locator("header [data-do=search]").tap();
     assert.ok(await android.locator("dialog[open]:not(.install-sheet) #query").isVisible());
     assert.deepEqual(errors, []);
     await android.close();
     const embedded = await browser.newPage({ ...phone, userAgent: safari + " MicroMessenger/8.0" });
     await embedded.goto(url + "install.html");
-    await embedded.waitForSelector("#install-guide");
+    await homeOnly(embedded);
     assert.equal(embedded.url(), url + "install.html");
-    assert.equal(await embedded.locator("dialog[open],a[href*=mobileconfig]").count(), 0);
-    assert.ok(await embedded.locator("[data-do=copyInstall]").isVisible());
     const ctx = await browser.newContext({ ...phone, userAgent: safari });
     ctx.setDefaultTimeout(6500);
     const first = await ctx.newPage(), second = await ctx.newPage();
-    await first.goto(embedded.url());
-    await first.waitForSelector("#install-guide");
-    assert.equal(first.url(), url);
-    assert.match(await first.locator("#install-guide").innerText(), /分享/);
-    assert.equal(await first.locator("dialog[open]").count(), 0);
-    const profile = first.locator("#install-guide a[href='./ios.mobileconfig']");
-    assert.ok(await profile.isHidden());
-    await first.locator("#install-guide summary").tap();
+    await first.goto(url);
+    await homeOnly(first);
+    await first.locator("nav [data-do=profile]").tap();
+    const profile = first.locator("a[href='./ios.mobileconfig']");
     assert.ok(await profile.isVisible());
     assert.equal(await profile.evaluate(link => link.href), url + "ios.mobileconfig");
-    await first.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
-    assert.ok(await profile.isVisible(), "Keep the expanded iPhone instructions when returning from Settings");
+    await first.locator("nav [data-do=home]").tap();
+    await homeOnly(first);
     await first.locator("header [data-do=search]").tap();
     await second.goto(url);
     await add(second, "全天安排");
@@ -192,11 +155,11 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.equal(await first.locator(".agenda .item").count(), 3);
     await ctx.close();
     await embedded.close();
-    const installed = await browser.newPage(phone);
+    const installed = await browser.newPage({ ...phone, userAgent: safari });
     await installed.addInitScript(() => Object.defineProperty(navigator, "standalone", { value: true }));
     await installed.goto(url + "install.html");
     await installed.locator("nav [data-do=profile]").tap();
-    assert.equal(await installed.locator("dialog[open],#install-guide,[data-do=install]").count(), 0);
+    assert.equal(await installed.locator("dialog[open],.profile-link,#install-guide,[data-do=install]").count(), 0);
     await installed.close();
   }
   // Both icons share one origin. Exported files and offline launches must
@@ -219,7 +182,7 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.doesNotMatch(file, /<link rel="manifest"/);
     const personal = JSON.parse(file.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(personal.items.map(item => item.title), [title]);
-    assert.ok(file.includes('href="https://tangyou.dongfengqi.top/' + scope + '/install.html"'));
+    assert.ok(file.includes('href="https://tangyou.dongfengqi.top/' + scope + '/"'));
   }
   await shared.setOffline(true);
   for (const [scope, title] of Object.entries(titles)) {
