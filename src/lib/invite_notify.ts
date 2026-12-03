@@ -1,4 +1,5 @@
 import { and, eq, isNull, sql } from "drizzle-orm";
+import { warnOperationFailed } from "./operation_log.js";
 import { db, schema } from "../db/client.js";
 import { createNotification } from "./notifications.js";
 import {
@@ -95,7 +96,7 @@ export async function notifyEventInvitation(opts: {
       push: { actionLabel: translate(locale, "notif.push.view") },
     });
   } catch (err) {
-    console.warn("[invite-notify] invitation fanout failed:", (err as Error).message);
+    warnOperationFailed("[invite-notify] invitation fanout failed", err);
   }
 }
 
@@ -123,7 +124,7 @@ export async function notifyOrganizerRsvp(opts: {
       push: { actionLabel: translate(locale, "notif.push.view") },
     });
   } catch (err) {
-    console.warn("[invite-notify] rsvp fanout failed:", (err as Error).message);
+    warnOperationFailed("[invite-notify] rsvp fanout failed", err);
   }
 }
 
@@ -150,7 +151,7 @@ export async function notifyOrganizerProposal(opts: {
       push: { actionLabel: translate(locale, "notif.push.view") },
     });
   } catch (err) {
-    console.warn("[invite-notify] proposal fanout failed:", (err as Error).message);
+    warnOperationFailed("[invite-notify] proposal fanout failed", err);
   }
 }
 
@@ -200,6 +201,6 @@ export async function notifyProposerResult(opts: {
       inviteToken: opts.proposal.inviteToken,
     }));
   } catch (err) {
-    console.warn("[invite-notify] proposal result fanout failed:", (err as Error).message);
+    warnOperationFailed("[invite-notify] proposal result fanout failed", err);
   }
 }

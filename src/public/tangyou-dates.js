@@ -143,7 +143,48 @@
     return { start: firstDay.start, end: lastDay.end, first: span.first };
   }
 
+  const PASTEL_TONES = [
+    { light: "#c4d7ff", lightPast: "#edf2ff", dark: "#283759", darkPast: "#1f283d", dot: "#5b86f7" }, // 柔蓝
+    { light: "#beeee8", lightPast: "#ebfaf8", dark: "#1f3e3d", darkPast: "#1a2b2e", dot: "#2ec4b6" }, // 薄荷青
+    { light: "#d0efc1", lightPast: "#eff9eb", dark: "#263e2a", darkPast: "#1d2c24", dot: "#65c466" }, // 嫩芽绿
+    { light: "#b7e4ff", lightPast: "#ebf7ff", dark: "#1e3a52", darkPast: "#1a293a", dot: "#38bdf8" }, // 晴天蓝
+    { light: "#fcccd7", lightPast: "#fdeff3", dark: "#47293a", darkPast: "#2f222c", dot: "#f4729b" }, // 樱花粉
+    { light: "#e6d9fc", lightPast: "#f5f0fe", dark: "#362b54", darkPast: "#26223b", dot: "#9d7af7" }, // 淡熏紫
+  ];
+  const CATEGORY_TONE_IDX = { work: 0, meeting: 0, travel: 3, family: 2, health: 4, personal: 5 };
+  function eventToneIndex(e) {
+    const cat = e && (e.category || (e.extra && e.extra.category));
+    if (cat && Object.prototype.hasOwnProperty.call(CATEGORY_TONE_IDX, cat)) return CATEGORY_TONE_IDX[cat];
+    const key = String((e && (e.summary || e.title || e.id)) || "");
+    let h = 3;
+    for (let i = 0; i < key.length; i++) h = (Math.imul(h, 33) + key.charCodeAt(i)) >>> 0;
+    return h % PASTEL_TONES.length;
+  }
+  function tonePastelStyle(toneIdx, isPast) {
+    const tone = PASTEL_TONES[toneIdx % PASTEL_TONES.length];
+    if (document.documentElement.getAttribute("data-mode") === "dark") {
+      const bg = isPast ? tone.darkPast : tone.dark;
+      return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.dark, color: isPast ? "#94a3b8" : "#f1f5f9" };
+    }
+    const bg = isPast ? tone.lightPast : tone.light;
+    return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.light, color: isPast ? "#9ba1ae" : "#262a33" };
+  }
+  // Only materialize the currently visible window from the published sample.
+  function demoEventsInRange(data, from, to) {
+    const events = [];
+    for (const item of data.series) {
+      for (const start of item.starts) {
+        if (start >= +to || start + item.duration <= +from) continue;
+        events.push({ id: item.id + "~" + start, calendarId: data.calendars[0].id,
+          summary: item.summary, description: item.description, rrule: item.rrule, allDay: item.allDay,
+          startsAt: new Date(start).toISOString(), endsAt: new Date(start + item.duration).toISOString() });
+      }
+    }
+    return events.sort((a, b) => a.startsAt.localeCompare(b.startsAt));
+  }
+
   root.BWC_TANGYOU_DATES = Object.freeze({
+    PASTEL_TONES, eventToneIndex, tonePastelStyle, demoEventsInRange,
     parseDateKey: parseDateKey,
     dateKey: dateKey,
     addDays: addDays,

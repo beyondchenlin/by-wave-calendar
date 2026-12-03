@@ -677,7 +677,7 @@ export async function deviceRoutes(app: FastifyInstance) {
       const [byEmail] = await db.select().from(schema.users).where(eq(schema.users.email, claims.email)).limit(1);
       if (byEmail) {
         const decision = decideEmailClaim({
-          row: { emailVerified: byEmail.emailVerified, ssoProviderSlug: byEmail.ssoProviderSlug },
+          row: byEmail,
           claimProvider: null,
           provenEmail: true,
         });

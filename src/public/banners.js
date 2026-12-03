@@ -30,40 +30,50 @@
     btn.addEventListener("click", () => dismiss(id));
   });
 
-  // ---------- PWA install prompt ----------
-  // The browser fires beforeinstallprompt only when the site is eligible
-  // (manifest + sw + visited a few times). Capture it, show our banner, and
-  // forward the click to the captured event.
-  let deferredPrompt = null;
-  const pwaBanner = document.getElementById("bwc-pwa-banner");
-  const pwaBtn = document.getElementById("bwc-pwa-install");
-
-  // Don't show if already installed (running in standalone) or dismissed.
-  const isStandalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches
-                       || window.navigator.standalone;
-  if (isStandalone || isDismissed("bwc-pwa-banner") || !pwaBanner || !pwaBtn) {
-    if (pwaBanner) pwaBanner.remove();
-  } else {
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      pwaBanner.classList.remove("hidden");
-    });
-    pwaBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) {
-        // No browser-provided prompt — Safari/Firefox or already prompted.
-        // Show a hint instead.
-        window.bwc && window.bwc.toast && window.bwc.toast(
-          "iOS：分享 → 添加到主屏幕；Firefox：菜单 → 安装。Chrome 浏览器右上角应该有「安装」图标。",
-          "info",
-        );
-        return;
-      }
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      if (outcome === "accepted") dismiss("bwc-pwa-banner");
-      deferredPrompt = null;
-    });
-    window.addEventListener("appinstalled", () => dismiss("bwc-pwa-banner"));
+  const banner = document.getElementById("bwc-pwa-banner");
+  const install = document.getElementById("bwc-pwa-install");
+  const entry = document.getElementById("ty-install");
+  if (!banner && !entry) return;
+  const standalone = window.matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)");
+  let promptEvent = null;
+  function installed() {
+    promptEvent = null;
+    if (banner) banner.remove();
+    if (entry) entry.hidden = true;
   }
+  if (standalone.matches || navigator.standalone) { installed(); return; }
+  standalone.addEventListener?.("change", () => { if (standalone.matches) installed(); });
+  window.addEventListener("appinstalled", installed);
+  if (entry) {
+    const ua = navigator.userAgent;
+    const ios = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const embedded = /MicroMessenger|FBAN|FBAV|Instagram|DingTalk|\bwv\b/i.test(ua);
+    const platform = embedded ? "embedded" : ios ? "ios" : /Android/i.test(ua) ? "android" : "desktop";
+    entry.querySelectorAll("[data-install-guide]").forEach(el => { el.hidden = el.dataset.installGuide !== platform; });
+    entry.querySelector("summary").addEventListener("click", event => {
+      if (promptEvent) { event.preventDefault(); requestInstall(); }
+    });
+  }
+  window.addEventListener("beforeinstallprompt", event => {
+    if (!entry && !(banner && banner.isConnected)) return;
+    // Leave the browser in charge on phones unless the profile entry is available.
+    if (!entry && document.documentElement.dataset.tangyou === "true" && window.matchMedia("(max-width:699px)").matches) return;
+    event.preventDefault();
+    promptEvent = event;
+    if (banner?.isConnected && !isDismissed("bwc-pwa-banner")) banner.classList.remove("hidden");
+  });
+  async function requestInstall() {
+    const current = promptEvent;
+    if (!current) { if (entry) entry.open = true; return; }
+    promptEvent = null;
+    banner?.classList.add("hidden");
+    try {
+      await current.prompt();
+      const choice = await current.userChoice;
+      if (choice.outcome === "accepted") installed();
+    } catch {
+      if (entry) entry.open = true;
+    }
+  }
+  install?.addEventListener("click", requestInstall);
 })();

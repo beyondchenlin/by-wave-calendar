@@ -12,6 +12,8 @@ const schema = z.object({
   HOST: z.string().default("127.0.0.1"),
   PUBLIC_BASE_URL: z.string().url(),
   DATABASE_URL: z.string().min(1),
+  DB_SOCKET_DIR: z.string().min(1).optional(),
+  TANGYOU_PRODUCTION: boolFlag.default(false),
   // Apple Push Notification Service (optional). When APNS_KEY_ID is
   // blank, all push attempts no-op and the server logs once at boot.
   // Sandbox vs production is auto-selected by APNS_PRODUCTION.
@@ -387,6 +389,17 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+
+if (env.TANGYOU_PRODUCTION) {
+  const url = new URL(env.PUBLIC_BASE_URL);
+  if (env.NODE_ENV !== "production" || env.HOST !== "127.0.0.1" || env.USE_HTTPS ||
+      env.TRUST_PROXY !== "loopback" || env.ICS_ALLOW_PRIVATE_NETWORK ||
+      !env.DB_SOCKET_DIR?.startsWith("/") || !/^[a-f0-9]{64,}$/i.test(env.SESSION_SECRET) ||
+      url.protocol !== "https:" || url.origin !== env.PUBLIC_BASE_URL) {
+    console.error("Invalid Tangyou deployment configuration. Check HTTPS origin, proxy, local database and session secret.");
+    process.exit(1);
+  }
+}
 
 /** 传给 Fastify 构造函数的 trustProxy。server.ts 只许用这个，不许写字面量。 */
 export const trustProxyOption: TrustProxyOption = parseTrustProxy(parsed.data.TRUST_PROXY);

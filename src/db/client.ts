@@ -6,6 +6,7 @@ import * as schema from "./schema.js";
 const client = postgres(env.DATABASE_URL, {
   max: env.DB_POOL_MAX,
   prepare: false,
+  ...(env.DB_SOCKET_DIR ? { host: env.DB_SOCKET_DIR, connect_timeout: 3 } : {}),
   // Keep idle connections warm for 5 minutes — CalDAV bursts arrive in
   // clumps every few minutes; reconnecting between clumps wastes ~50ms
   // per request to TLS+auth handshake against PG.

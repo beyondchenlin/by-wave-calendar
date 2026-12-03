@@ -36,6 +36,7 @@ export async function runPendingMigrations(): Promise<void> {
   const client = postgres(env.DATABASE_URL, {
     max: 1,
     prepare: false,
+    ...(env.DB_SOCKET_DIR ? { host: env.DB_SOCKET_DIR, connect_timeout: 3 } : {}),
   });
   const db = drizzle(client);
 
@@ -51,56 +52,46 @@ export async function runPendingMigrations(): Promise<void> {
   );
   const migrationsFolder = path.join(projectRoot, "drizzle", "migrations");
 
-  // Try drizzle's normal migrator first. May fail if production's
-  // __drizzle_migrations table is out of sync with our committed
-  // _journal.json (which happens any time someone runs `db:push` or
-  // a hand ALTER TABLE without going through migrate). Failures here
-  // shouldn't block startup — defensiveSchemaPatches() below catches
-  // the columns we care about regardless.
   try {
-    const t0 = Date.now();
-    await migrate(db, { migrationsFolder });
-    const elapsed = Date.now() - t0;
-    if (elapsed > 50) {
-      console.log(`[auto-migrate] applied pending migrations in ${elapsed}ms`);
-    }
-  } catch (err) {
-    console.error("[auto-migrate] drizzle migrator failed — falling through to defensive patches:", err);
-  }
-
-  // Defensive schema patches. Pure raw SQL with `IF NOT EXISTS` clauses
-  // — fully idempotent, runs on every boot, costs ~5ms total. This is
-  // the safety net for the class of bugs where drizzle's migrator state
-  // disagrees with the actual DB schema (because of historical db:push
-  // usage, manual hotfixes, lost _journal.json snapshots, etc).
-  //
-  // 逐条执行、逐条 catch：以前是一条 db.execute 里放一条 ALTER，加到第二条起
-  // 就变成「前面一条炸了，后面几条全不跑」—— 而这里每一条修的都是不同的
-  // 故障，互相之间没有依赖关系。一条失败不该连累其余的。
-  let patched = 0;
-  const t0 = Date.now();
-  for (const patch of DEFENSIVE_SCHEMA_PATCHES) {
     try {
-      await db.execute(sql.raw(patch.statement));
-      patched++;
+      const t0 = Date.now();
+      await migrate(db, { migrationsFolder });
+      const elapsed = Date.now() - t0;
+      if (elapsed > 50) {
+        console.log(`[auto-migrate] applied pending migrations in ${elapsed}ms`);
+      }
     } catch (err) {
-      console.error(`[auto-migrate] defensive patch FAILED (${patch.why}):`, err);
+      if (env.TANGYOU_PRODUCTION) throw new Error("Tangyou schema migration failed.");
+      console.error("[auto-migrate] drizzle migrator failed — falling through to defensive patches:", err);
     }
-  }
-  const elapsed = Date.now() - t0;
-  if (elapsed > 50) {
-    console.log(`[auto-migrate] ${patched}/${DEFENSIVE_SCHEMA_PATCHES.length} defensive schema patches applied in ${elapsed}ms`);
-  }
 
-  // 程序里跑的数据迁移（src/lib/data_migrations.ts）。跑过的有记账，正常开机只是
-  // 一次 SELECT。失败不挡开机：记账没写，下次开机再试；这期间受影响的只是
-  // 老数据里那几条「删掉这一次」可能重新显示出来，比整站起不来轻得多。
-  try {
-    await runDataMigrations(db);
-  } catch (err) {
-    console.error("[auto-migrate] data migrations failed — will retry on next boot:", err);
+    // Historical installations can use these patches after manual schema changes.
+    let patched = 0;
+    const t0 = Date.now();
+    if (!env.TANGYOU_PRODUCTION) {
+      for (const patch of DEFENSIVE_SCHEMA_PATCHES) {
+        try {
+          await db.execute(sql.raw(patch.statement));
+          patched++;
+        } catch (err) {
+          console.error(`[auto-migrate] defensive patch FAILED (${patch.why}):`, err);
+        }
+      }
+      const elapsed = Date.now() - t0;
+      if (elapsed > 50) {
+        console.log(`[auto-migrate] ${patched}/${DEFENSIVE_SCHEMA_PATCHES.length} defensive schema patches applied in ${elapsed}ms`);
+      }
+    }
+
+    try {
+      await runDataMigrations(db);
+    } catch (err) {
+      if (env.TANGYOU_PRODUCTION) throw new Error("Tangyou data migration failed.");
+      console.error("[auto-migrate] data migrations failed — will retry on next boot:", err);
+    }
+  } finally {
+    await client.end({ timeout: 5 });
   }
-  await client.end({ timeout: 5 });
 }
 
 /**

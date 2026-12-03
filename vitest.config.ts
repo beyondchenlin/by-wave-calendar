@@ -9,6 +9,9 @@ export default defineConfig({
     // integration suite (test/integration/**) is run via `npm run test:int`.
     exclude: [...configDefaults.exclude, "test/integration/**"],
     environment: "node",
+    // The Windows suite also starts child Node and Git processes. Bound worker
+    // concurrency so those checks retain their original per-test time limit.
+    maxWorkers: 4,
     // Surface uncaught promise rejections as failures instead of
     // letting them sit silently.
     dangerouslyIgnoreUnhandledErrors: false,

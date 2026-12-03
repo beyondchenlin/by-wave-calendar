@@ -1,4 +1,5 @@
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
+import { warnOperationFailed } from "./operation_log.js";
 import { db, schema } from "../db/client.js";
 import { createNotification, createNotificationCoalesced } from "./notifications.js";
 import { attendeeEmails } from "./attendees.js";
@@ -159,7 +160,7 @@ export async function notifyEventUpdated(before: EventRow, after: EventRow, acto
       });
     }
   } catch (err) {
-    console.warn("[event-change-notify] updated fanout failed:", (err as Error).message);
+    warnOperationFailed("[event-change-notify] updated fanout failed", err);
   }
 }
 
@@ -194,6 +195,6 @@ export async function notifyEventCancelled(event: EventRow, actor: Actor): Promi
       });
     }
   } catch (err) {
-    console.warn("[event-change-notify] cancelled fanout failed:", (err as Error).message);
+    warnOperationFailed("[event-change-notify] cancelled fanout failed", err);
   }
 }

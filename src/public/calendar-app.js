@@ -606,6 +606,9 @@
 
   const FORM = globalThis.bwcEventForm;
   const ctx = window.__bwc || { calendars: [], publicBaseUrl: "", csrfToken: "" };
+  // Guests use the same calendar and detail view, backed only by the published plan.
+  const demo = ctx.demo;
+  const signIn = () => window.location.assign("/login?return_to=%2Fapp");
   const headers = () => ({ "Content-Type": "application/json", "X-CSRF-Token": ctx.csrfToken, "X-BWC-Account": ctx.userId || "" });
   const fetchOpts = (extra = {}) => Object.assign({ credentials: "same-origin", headers: headers() }, extra);
 
@@ -914,7 +917,7 @@
     }
     if (deleteBtn) deleteBtn.classList.toggle("hidden", !editing || !isExisting);
     if (enterEditBtn) enterEditBtn.classList.toggle("hidden", editing);
-    if (viewDeleteBtn) viewDeleteBtn.classList.toggle("hidden", editing || !isExisting);
+    if (viewDeleteBtn) viewDeleteBtn.classList.toggle("hidden", !!demo || editing || !isExisting);
     // Title
     const titleEl = $("#modal-event-title");
     if (titleEl) {
@@ -1074,34 +1077,9 @@
           color: "#262a33",
         };
   }
-  const PASTEL_TONES = [
-    { light: "#c4d7ff", lightPast: "#edf2ff", dark: "#283759", darkPast: "#1f283d", dot: "#5b86f7" }, // 柔蓝
-    { light: "#beeee8", lightPast: "#ebfaf8", dark: "#1f3e3d", darkPast: "#1a2b2e", dot: "#2ec4b6" }, // 薄荷青
-    { light: "#d0efc1", lightPast: "#eff9eb", dark: "#263e2a", darkPast: "#1d2c24", dot: "#65c466" }, // 嫩芽绿
-    { light: "#b7e4ff", lightPast: "#ebf7ff", dark: "#1e3a52", darkPast: "#1a293a", dot: "#38bdf8" }, // 晴天蓝
-    { light: "#fcccd7", lightPast: "#fdeff3", dark: "#47293a", darkPast: "#2f222c", dot: "#f4729b" }, // 樱花粉
-    { light: "#e6d9fc", lightPast: "#f5f0fe", dark: "#362b54", darkPast: "#26223b", dot: "#9d7af7" }, // 淡熏紫
-  ];
-  const CATEGORY_TONE_IDX = { work: 0, meeting: 0, travel: 3, family: 2, health: 4, personal: 5 };
+  const { PASTEL_TONES, eventToneIndex, tonePastelStyle } = window.BWC_TANGYOU_DATES;
   const distinctCalColors = new Set(ctx.calendars.map((c) => String(c.color || "").trim().toLowerCase()).filter(Boolean));
   const useAutoPastelTones = distinctCalColors.size <= 1;
-  function eventToneIndex(e) {
-    const cat = e && (e.category || (e.extra && e.extra.category));
-    if (cat && Object.prototype.hasOwnProperty.call(CATEGORY_TONE_IDX, cat)) return CATEGORY_TONE_IDX[cat];
-    const key = String((e && (e.summary || e.title || e.id)) || "");
-    let h = 3;
-    for (let i = 0; i < key.length; i++) h = (Math.imul(h, 33) + key.charCodeAt(i)) >>> 0;
-    return h % PASTEL_TONES.length;
-  }
-  function tonePastelStyle(toneIdx, isPast) {
-    const tone = PASTEL_TONES[toneIdx % PASTEL_TONES.length];
-    if (isDarkMode()) {
-      const bg = isPast ? tone.darkPast : tone.dark;
-      return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.dark, color: isPast ? "#94a3b8" : "#f1f5f9" };
-    }
-    const bg = isPast ? tone.lightPast : tone.light;
-    return { backgroundColor: bg, borderColor: bg, dragBackgroundColor: tone.light, color: isPast ? "#9ba1ae" : "#262a33" };
-  }
   const calColorById = new Map(ctx.calendars.map((c) => [c.id, c.color]));
   function buildTuiCalendars() {
     return ctx.calendars.map((c) => ({
@@ -1124,8 +1102,8 @@
   //   - 视图:一直记住
   //   - 日期:只在 12 小时内有效。隔天再打开当然应该回到今天,而不是
   //     停在昨晚看的那一周。
-  const VIEW_KEY = "bwc.view.mode";
-  const ANCHOR_KEY = "bwc.view.anchor";      // "<ISO 日期>|<存的时间戳>"
+  const VIEW_KEY = demo ? "bwc.demo.view.mode" : "bwc.view.mode";
+  const ANCHOR_KEY = demo ? "bwc.demo.view.anchor" : "bwc.view.anchor";
   const ANCHOR_TTL_MS = 12 * 60 * 60 * 1000;
 
   function readSavedView() {
@@ -1163,7 +1141,7 @@
     useFormPopup: false,
     useDetailPopup: false,
     useCreationPopup: false,
-    isReadOnly: false,
+    isReadOnly: !!demo,
     week: {
       taskView: false,
       eventView: ["time", "allday"],
@@ -1241,6 +1219,15 @@
         return String(model.time.getHours()).padStart(2, "0") + ":" + String(model.time.getMinutes()).padStart(2, "0");
       },
       monthDayName(model) { return `<span class="text-xs font-medium text-slate-400">${model.label}</span>`; },
+      monthGridHeaderExceed(count) {
+        const label = window.matchMedia("(max-width: 699px)").matches ? "+" + Number(count) : Number(count) + " more";
+        return `<span class="toastui-calendar-weekday-grid-more-events">${label}</span>`;
+      },
+      monthMoreTitleDate({ ymd }) {
+        const date = window.BWC_TANGYOU_DATES.parseDateKey(ymd);
+        return date ? escapeHtml(new Intl.DateTimeFormat(LOCALE, { month: "short", day: "numeric", weekday: "short" }).format(date)) : "";
+      },
+      monthMoreClose() { return '<span aria-hidden="true">×</span>'; },
       weekDayName(model) {
         const now = new Date();
         const inst = model.dateInstance;
@@ -1268,9 +1255,9 @@
           const dotColor = (event.raw && event.raw.dotColor) || calColorById.get(event.calendarId) || "#4772fa";
           const safeColor = /^#[0-9a-f]{3,8}$/i.test(String(dotColor).trim()) ? String(dotColor).trim() : "#4772fa";
           const isPast = Boolean(event.raw && event.raw.isPast);
-          return `<span class="bwc-month-ev${isPast ? " is-past" : ""}"><span class="bwc-month-ev-dot" style="background:${safeColor}"></span>${startStr ? `<span class="bwc-month-ev-time">${startStr}</span>` : ""}<span class="bwc-month-ev-title">${title}</span></span>`;
+          return `<span class="bwc-month-ev${isPast ? " is-past" : ""}" data-occurrence="${+start}"><span class="bwc-month-ev-dot" style="background:${safeColor}"></span>${startStr ? `<span class="bwc-month-ev-time">${startStr}</span>` : ""}<span class="bwc-month-ev-title">${title}</span></span>`;
         }
-        return `<div class="bwc-ev-card"><div class="bwc-ev-title">${title}</div>${timeRange ? `<div class="bwc-ev-time">${timeRange}</div>` : ""}</div>`;
+        return `<div class="bwc-ev-card" data-occurrence="${+start}"><div class="bwc-ev-title">${title}</div>${timeRange ? `<div class="bwc-ev-time">${timeRange}</div>` : ""}</div>`;
       },
     },
   });
@@ -1456,9 +1443,11 @@
       .sort()
       .join("\n");
   }
-  let lastRenderedFingerprint = "";
+  let lastRenderedFingerprint = null;
+  let loadGeneration = 0;
 
   async function loadEvents() {
+    const generation = ++loadGeneration;
     const startRaw = cal.getDateRangeStart().toDate();
     const endRaw = cal.getDateRangeEnd().toDate();
     // Normalize the visible range to a closed [start-of-day, end-of-day]
@@ -1479,12 +1468,13 @@
     // hide the skeleton immediately so nav feels instant; the skeleton
     // only flashes for cold loads.
     let stageOneEvents = null;
-    if (window.bwcStore && window.bwcStore.getCached) {
+    if (!demo && window.bwcStore && window.bwcStore.getCached) {
       try {
         const cached = await window.bwcStore.getCached({
           from: start.toISOString(),
           to: end.toISOString(),
         });
+        if (generation !== loadGeneration) return;
         const filtered = (cached.events || []).filter((e) => visibleCalIds.has(e.calendarId));
         if (filtered.length > 0) {
           stageOneEvents = filtered;
@@ -1499,7 +1489,9 @@
     // Stage 2: fetch fresh from server in background.
     try {
       let data;
-      if (window.bwcStore) {
+      if (demo) {
+        data = { events: window.BWC_TANGYOU_DATES.demoEventsInRange(demo, start, end) };
+      } else if (window.bwcStore) {
         data = await window.bwcStore.getAll({
           from: start.toISOString(),
           to: end.toISOString(),
@@ -1510,6 +1502,7 @@
         if (!resp.ok) throw new Error("load_failed");
         data = await resp.json();
       }
+      if (generation !== loadGeneration) return;
       const rawEvents = (data.events || []).filter((e) => visibleCalIds.has(e.calendarId));
       const freshFp = eventsFingerprint(rawEvents);
       // Only re-render if data actually changed from what's on screen.
@@ -1523,11 +1516,11 @@
       console.error(err);
       // Only toast if stage 1 didn't paint — otherwise user already
       // sees their (cached) calendar, no need to alarm them.
-      if (!stageOneEvents) {
+      if (generation === loadGeneration && !stageOneEvents) {
         window.bwc && window.bwc.toast(T("app.js.toast.loadEventsFailed"), "error");
       }
     } finally {
-      hideLoadingSkeleton();
+      if (generation === loadGeneration) hideLoadingSkeleton();
     }
   }
 
@@ -1547,7 +1540,7 @@
   let pollIntervalMs = POLL_INTERVAL_MS;
   let pollHandle = null;
   function startPolling() {
-    if (pollHandle) return;
+    if (demo || pollHandle) return;
     pollHandle = setInterval(() => {
       if (document.hidden) return;
       loadEvents().catch(() => {});
@@ -1560,6 +1553,7 @@
   // 间隔变了就按新间隔重启计时器。查不到（老浏览器、无 SW）就保持
   // 30 秒原节奏，轮询照常兜底。
   async function refreshPollInterval() {
+    if (demo) return;
     try {
       if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
       const reg = await navigator.serviceWorker.ready;
@@ -2344,11 +2338,12 @@
       }
     });
   }
-  void initAddressBook();
+  if (!demo) void initAddressBook();
   // ---- "编辑" button in view-mode modal switches to edit mode ----
   const enterEditBtn = $("#btn-enter-edit");
   if (enterEditBtn) {
     enterEditBtn.addEventListener("click", () => {
+      if (demo) return signIn();
       const form = $("#form-event");
       const hasId = !!form.querySelector('[name="id"]').value;
       setModalMode("edit");
@@ -2504,6 +2499,7 @@
   }
 
   function openEventModal(payload) {
+    if (demo && !payload.id) return signIn();
     const form = $("#form-event");
     form.reset();
     form.querySelector('[name="id"]').value = payload.id || "";
@@ -2619,6 +2615,7 @@
       );
       moreDetails.open = Boolean(payload.id && hasExtra);
     }
+    $("#calendar .toastui-calendar-see-more-header .toastui-calendar-popup-close")?.click();
     populateEventDetailView(payload);
     // Mode: existing events open in VIEW mode (clean reading card with 编辑/删除 icons);
     // new events go straight to EDIT mode. payload.forceEdit lets internal
@@ -2642,6 +2639,7 @@
   let shoppingListsEventId = null;
 
   async function renderEventShoppingLists(eventId, summary) {
+    if (demo) return;
     shoppingListsEventId = eventId;
     const unsaved = $("#shopping-lists-unsaved");
     const linked = $("#shopping-lists-linked");
@@ -2871,7 +2869,11 @@
     // 核对」就是原来的回车路径。解析不完整仍只有回车开表单一条路。
     const qaInput = $("#quick-add-input");
     const qaHint = $("#quick-add-hint");
-    if (qaInput && qaHint) {
+    if (demo && qaInput) {
+      qaInput.readOnly = true;
+      qaInput.addEventListener("click", signIn);
+      qaInput.addEventListener("keydown", e => { if (e.key === "Enter") signIn(); });
+    } else if (qaInput && qaHint) {
       let qaDebounce;
       let qaSaving = false;
       // 最近一次「完整」解析（标题非空才算完整：只有时间没有标题的
@@ -3068,6 +3070,16 @@
   // here). Grid bounds come from the selected occurrence. Home links carry
   // an instance reference that is verified against the current server data.
   async function openExistingEvent(calId, id, occStart, occEnd, occurrenceContext) {
+    if (demo) {
+      // Use the same instance identifier as search and notifications. Never
+      // accept event text, dates or a private calendar ID from a guest link.
+      const start = Number(id.slice(id.lastIndexOf("~") + 1));
+      if (!Number.isSafeInteger(start) || calId !== demo.calendars[0].id) return;
+      const event = window.BWC_TANGYOU_DATES.demoEventsInRange(demo, start, start + 1)
+        .find(item => item.id === id);
+      if (event) openEventModal({ ...event, timezone: demo.calendars[0].timezone });
+      return;
+    }
     // Grid clicks and old notification links keep their existing path.
     // Home links additionally verify a real instance before opening it.
     const options = occurrenceContext ? fetchOpts({ signal: occurrenceContext.signal, cache: "no-store" }) : fetchOpts();
@@ -3131,8 +3143,50 @@
   }
 
   cal.on("clickEvent", (info) => {
+    pendingTap = null;
     void openExistingEvent(info.event.calendarId, info.event.id, info.event.start, info.event.end);
   });
+
+  function fitMonthPopup(target) {
+    if (!target) return;
+    target.querySelector(".toastui-calendar-popup-close")?.setAttribute("aria-label", T("app.js.common.close"));
+    target.style.translate = "";
+    if (!window.matchMedia("(max-width: 699px)").matches) return;
+    const bottom = document.querySelector(".ty-bottom-nav")?.getBoundingClientRect().top || innerHeight;
+    const box = target.getBoundingClientRect();
+    const shift = Math.max(8 - box.top, Math.min(0, bottom - 8 - box.bottom));
+    if (shift) target.style.translate = "0 " + shift + "px";
+  }
+  cal.on("clickMoreEventsBtn", ({ target }) => fitMonthPopup(target));
+  window.addEventListener("resize", () => fitMonthPopup($("#calendar .toastui-calendar-see-more-container")));
+
+  // Toast UI installs its mouseup listener after mousedown. On touchscreens
+  // a quick tap can finish before that listener attaches. Only handle taps
+  // missed by clickEvent, matching the exact instance of a repeating event.
+  let pendingTap = null;
+  const calendarGrid = $("#calendar");
+  calendarGrid.addEventListener("pointerdown", e => {
+    pendingTap = e.button === 0 && e.target.closest("[data-event-id]")
+      ? { x: e.clientX, y: e.clientY } : null;
+  }, true);
+  calendarGrid.addEventListener("pointercancel", () => { pendingTap = null; });
+  function handleCardTap(e) {
+    const tap = pendingTap;
+    pendingTap = null;
+    const point = e.changedTouches?.[0] || e;
+    if (!tap || Math.hypot(point.clientX - tap.x, point.clientY - tap.y) > 5) return;
+    const block = e.target.closest("[data-event-id]");
+    const time = Number(block?.querySelector("[data-occurrence]")?.dataset.occurrence);
+    if (!Number.isFinite(time)) return;
+    const row = lastRenderedRawEvents.find(item => item.calendarId === block.dataset.calendarId &&
+      item.id === block.dataset.eventId && Date.parse(item.startsAt) === time);
+    if (!row) return;
+    // Suppress the synthetic mouse events following an already handled tap.
+    if (e.type === "touchend" && e.cancelable) e.preventDefault();
+    void openExistingEvent(row.calendarId, row.id, new Date(time), new Date(row.endsAt));
+  }
+  calendarGrid.addEventListener("touchend", handleCardTap, { capture: true, passive: false });
+  calendarGrid.addEventListener("click", handleCardTap, true);
 
   // Deep link: /app?event=<id>&cal=<calendarId> opens that event once, on
   // load. The params are stripped right away so a refresh (or the version
@@ -3142,7 +3196,7 @@
     let params;
     try { params = new URLSearchParams(window.location.search); } catch (_e) { return; }
     const eventId = params.get("event");
-    const calId = params.get("cal");
+    const calId = demo ? demo.calendars[0].id : params.get("cal");
     if (!eventId || !calId) return;
     const hasOccurrence = params.has("occurrenceStart") || params.has("occurrenceEnd");
     const startValue = params.get("occurrenceStart");
@@ -3152,7 +3206,7 @@
     try {
       window.history.replaceState(null, "", window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
     } catch (_e) { /* history unavailable — the params just stay */ }
-    if (!hasOccurrence) {
+    if (demo || !hasOccurrence) {
       await openExistingEvent(calId, eventId, null, null);
       return;
     }
@@ -3224,6 +3278,7 @@
 
   $("#form-event").addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (demo) return signIn();
     // Guard against double-submit. The handler awaits a conflict-check
     // round-trip before saving; a fast double-click (or Enter + click) in
     // that window would call bwcStore.put() twice, each minting a DIFFERENT
@@ -3535,6 +3590,7 @@
   if (addTrigger && addPopover) {
     addTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
+      if (demo) return window.location.assign("/login?return_to=%2Fapp%2Fcalendars");
       addPopover.classList.toggle("hidden");
     });
     document.addEventListener("click", (e) => {
@@ -3550,6 +3606,7 @@
   }
 
   function openCreateCalendar() {
+    if (demo) return signIn();
     const form = $("#form-calendar");
     form.reset();
     buildColorPicker(form.querySelector('[data-color-picker="form-calendar"]'), "color", "#6366f1");
@@ -3671,6 +3728,7 @@
   }
 
   function openImportCalendar() {
+    if (demo) return signIn();
     const form = $("#form-import");
     importCreatedCalendarId = null;
     resetImportPreview();
@@ -3847,6 +3905,7 @@
   let editCalOriginal = null;
   $$("[data-cal-menu]").forEach((btn) => btn.addEventListener("click", async (e) => {
     e.preventDefault(); e.stopPropagation();
+    if (demo) return signIn();
     const id = btn.dataset.calMenu;
     const c = ctx.calendars.find((x) => x.id === id);
     if (!c) return;
@@ -3953,6 +4012,7 @@
 
   async function loadShareTokens(calId) {
     const list = $("#share-tokens-list");
+    if (!list) return;
     list.innerHTML = `<li class="text-slate-400 text-center py-2">${T("app.js.share.loading")}</li>`;
     try {
       const resp = await fetch(`/api/calendars/${calId}/share-tokens`, fetchOpts());
@@ -3992,7 +4052,7 @@
     }
   }
 
-  $("#form-new-share-token").addEventListener("submit", async (e) => {
+  $("#form-new-share-token")?.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!currentMenuCalId) return;
     const fd = new FormData(e.target);

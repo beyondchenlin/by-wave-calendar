@@ -1,3 +1,4 @@
+import { tangyouUsername } from "./lib/tangyou_username.js";
 import { calendarSyncRoutes } from "./web/calendar_sync.js";
 import { startCalendarSyncScheduler } from "./lib/calendar_sync/service.js";
 import path from "node:path";
@@ -16,6 +17,8 @@ import fastifyStatic from "@fastify/static";
 import compress from "@fastify/compress";
 import ejs from "ejs";
 import { env, trustProxyOption, describeTrustProxy, createProxyShapeWatcher } from "./env.js";
+import { sql } from "drizzle-orm";
+import { db } from "./db/client.js";
 import { authRoutes } from "./routes/auth.js";
 import { nativeCalendarSyncRoutes } from "./routes/calendar_sync.js";
 import { calendarRoutes } from "./routes/calendars.js";
@@ -85,7 +88,10 @@ const httpsOptions = env.USE_HTTPS ? httpsOptionsFromEnv() : undefined;
 const app = Fastify({
   logger: env.NODE_ENV === "development"
     ? { transport: { target: "pino-pretty", options: { translateTime: "HH:MM:ss.l", ignore: "pid,hostname" } } }
-    : true,
+    : env.TANGYOU_PRODUCTION
+      ? { redact: ["err", "error", "req", "url", "path", "email", "cspReport", "trigger", "instance"] }
+      : true,
+  disableRequestLogging: env.TANGYOU_PRODUCTION,
   // 谁有资格告诉我们访客地址 —— 见 env.ts 的 TRUST_PROXY。
   // 这里**不许**写字面量：true 表示 X-Forwarded-For 链上每一跳都可信，于是
   // req.ip 取最左边那一项，而最左边那一项是客户端自己写的请求头。全站限流、
@@ -493,6 +499,7 @@ await app.register(view, {
     icpNumber: env.ICP_NUMBER,
     icpUrl: env.ICP_URL,
     siteName: env.SITE_NAME,
+    tangyouProduction: env.TANGYOU_PRODUCTION,
     siteLogoUrl: null,
   },
   layout: "layout.ejs",
@@ -502,6 +509,17 @@ await app.register(view, {
 
 // ---- Health ----
 app.get("/health", { config: { rateLimit: false } }, async () => ({ status: "ok", version: APP_VERSION }));
+if (env.TANGYOU_PRODUCTION) {
+  app.get("/readyz", { config: { rateLimit: { max: 30, timeWindow: "1 minute" } } }, async (_req, reply) => {
+    reply.header("Cache-Control", "no-store");
+    try {
+      await db.execute(sql`select 1`);
+      return { status: "ok", version: APP_VERSION };
+    } catch {
+      return reply.code(503).send({ status: "unavailable" });
+    }
+  });
+}
 
 // Public diagnostic endpoint for APP onboarding troubleshooting. The
 // iOS / Android APP can ping this BEFORE the user attempts to log in
@@ -698,36 +716,42 @@ app.get("/robots.txt", { config: { rateLimit: false } }, async (_req, reply) => 
 
 app.get("/manifest.webmanifest", { config: { rateLimit: false } }, async (_req, reply) => {
   const settings = await getSettings();
-  const siteName = (settings.siteName || "ByWave-Calendar").trim() || "ByWave-Calendar";
+  const legacyName = "ByWave-Calendar";
+  const configuredName = settings.siteName?.trim();
+  const branded = env.TANGYOU_PRODUCTION;
+  const siteName = branded && (!configuredName || configuredName === legacyName)
+    ? translatePlain("zh-CN", "ty.brand") : configuredName || legacyName;
+  const iconPath = branded ? "/static/icons/tangyou" : "/static/icons/icon";
+  const vectorIcon = branded ? "/static/tangyou-favicon.svg" : "/static/brand/logo.svg";
   // short_name should fit in the 12-char home-screen label budget. We
   // truncate at 12 visible chars (Chinese chars count as 1 each, which
   // is what iOS actually measures).
-  const shortName = siteName.length > 12 ? siteName.slice(0, 12) : siteName;
+  const shortName = Array.from(siteName).slice(0, 12).join("");
   const manifest = {
     id: "/app",
     name: siteName,
     short_name: shortName,
-    description: "日历共享平台 — 多日历协作、订阅链接、Passkey 登录、双向同步",
-    start_url: "/app",
+    description: branded ? "查看每日安排，记录自己的日程。" : "日历共享平台 — 多日历协作、订阅链接、Passkey 登录、双向同步",
+    start_url: env.TANGYOU_PRODUCTION ? "/" : "/app",
     scope: "/",
     display: "standalone",
     display_override: ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
     orientation: "any",
-    background_color: "#f8fafc",
-    theme_color: "#4f46e5",
+    background_color: branded ? "#f5f6f8" : "#f8fafc",
+    theme_color: branded ? "#4772fa" : "#4f46e5",
     lang: "zh-CN",
     categories: ["productivity", "utilities"],
     prefer_related_applications: false,
     icons: [
-      { src: settings.logoUrl || `/static/brand/logo.svg?v=${ASSET_VERSION}`, sizes: "any", type: settings.logoUrl ? "image/png" : "image/svg+xml", purpose: "any" },
-      { src: `/static/icons/icon-192.png?v=${ASSET_VERSION}`, sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: `/static/icons/icon-512.png?v=${ASSET_VERSION}`, sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: `/static/icons/icon-192-maskable.png?v=${ASSET_VERSION}`, sizes: "192x192", type: "image/png", purpose: "maskable" },
-      { src: `/static/icons/icon-512-maskable.png?v=${ASSET_VERSION}`, sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: settings.logoUrl || `${vectorIcon}?v=${ASSET_VERSION}`, sizes: "any", type: settings.logoUrl ? "image/png" : "image/svg+xml", purpose: "any" },
+      { src: `${iconPath}-192.png?v=${ASSET_VERSION}`, sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: `${iconPath}-512.png?v=${ASSET_VERSION}`, sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: `${iconPath}-192-maskable.png?v=${ASSET_VERSION}`, sizes: "192x192", type: "image/png", purpose: "maskable" },
+      { src: `${iconPath}-512-maskable.png?v=${ASSET_VERSION}`, sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
     shortcuts: [
-      { name: "我的日历", url: "/app", icons: [{ src: `/static/favicon.svg?v=${ASSET_VERSION}`, sizes: "any" }] },
-      { name: "新建事件", url: "/app#new-event", icons: [{ src: `/static/favicon.svg?v=${ASSET_VERSION}`, sizes: "any" }] },
+      { name: "我的日历", url: "/app", icons: [{ src: `${branded ? vectorIcon : "/static/favicon.svg"}?v=${ASSET_VERSION}`, sizes: "any" }] },
+      { name: "新建事件", url: "/app#new-event", icons: [{ src: `${branded ? vectorIcon : "/static/favicon.svg"}?v=${ASSET_VERSION}`, sizes: "any" }] },
     ],
   };
   reply.header("Content-Type", "application/manifest+json");
@@ -994,6 +1018,8 @@ app.addHook("onRequest", async (req, reply) => {
       // to a concrete data-mode before first paint.
       themeMode: userTheme.mode ?? "system",
       currentUser,
+      localAccountName: env.TANGYOU_PRODUCTION && currentUser ? tangyouUsername(currentUser.email) : null,
+      mailVerificationAvailable: !env.TANGYOU_PRODUCTION || Boolean(currentUser && !tangyouUsername(currentUser.email) && settings.smtpHost && settings.smtpUser && settings.smtpPass && settings.mailFromAddress),
       // i18n surface — templates call `t("key")` or read `currentLocale`
       // for HTML <html lang> + the picker UI. `locales` and
       // `siteLocaleOptions` feed dropdowns.
@@ -1121,13 +1147,15 @@ app.addHook("onClose", async () => { stopCalendarSync(); });
 // 启 / 崩溃），暂存区里留有落盘的任务状态，开机在这里把它恢复成
 // 继续跑的任务——小包先行 + Range 续传让恢复的实际代价很低。恢复
 // 失败不许影响开机（函数本身永不抛错，这里再兜一层）。
-try {
-  const { resumePersistedGeoPackFetch } = await import("./lib/geo_release.js");
-  if (await resumePersistedGeoPackFetch()) {
-    app.log.info("[startup] 已恢复上次未完成的地址包获取任务，继续后台下载");
+if (!env.TANGYOU_PRODUCTION) {
+  try {
+    const { resumePersistedGeoPackFetch } = await import("./lib/geo_release.js");
+    if (await resumePersistedGeoPackFetch()) {
+      app.log.info("[startup] 已恢复上次未完成的地址包获取任务，继续后台下载");
+    }
+  } catch (err) {
+    app.log.warn({ err }, "[startup] 地址包获取任务恢复失败，跳过（不影响开机）");
   }
-} catch (err) {
-  app.log.warn({ err }, "[startup] 地址包获取任务恢复失败，跳过（不影响开机）");
 }
 
 try {

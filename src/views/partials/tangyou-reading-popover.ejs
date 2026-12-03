@@ -9,6 +9,6 @@
     </button>
     <% }) %>
     <p data-reading-storage-warning class="ty-reading-warning" role="status" hidden><%= t('reading.storageUnavailable') %></p>
-    <a class="ty-more-reading" href="/app/profile#reading"><%= t('ty.moreReadingSettings') %><%- include('tangyou-icon', {icon:'right'}) %></a>
+    <a class="ty-more-reading" href="<%= typeof tyGuest !== 'undefined' && tyGuest ? '/demo/profile#reading' : '/app/profile#reading' %>"><%= t('ty.moreReadingSettings') %><%- include('tangyou-icon', {icon:'right'}) %></a>
   </section>
 </div>

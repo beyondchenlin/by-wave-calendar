@@ -1,4 +1,5 @@
 import { and, desc, eq, gte, isNotNull, isNull, lt, sql } from "drizzle-orm";
+import { warnOperationFailed } from "./operation_log.js";
 import { db, schema } from "../db/client.js";
 import { pushToUser } from "./push.js";
 
@@ -52,7 +53,7 @@ async function insertNotification(input: NewNotificationInput): Promise<schema.N
     }).returning();
     return row ?? null;
   } catch (err) {
-    console.warn("[notifications] create failed:", (err as Error).message);
+    warnOperationFailed("[notifications] create failed", err);
     return null;
   }
 }
@@ -81,7 +82,7 @@ async function maybePushNotification(input: NewNotificationInput, row: schema.No
       actions: [{ action: "view", title: input.push.actionLabel }],
     });
   } catch (err) {
-    console.warn("[notifications] push mirror failed:", (err as Error).message);
+    warnOperationFailed("[notifications] push mirror failed", err);
   }
 }
 
@@ -132,7 +133,7 @@ export async function createNotificationCoalesced(
         return true;
       }
     } catch (err) {
-      console.warn("[notifications] coalesce lookup failed:", (err as Error).message);
+    warnOperationFailed("[notifications] coalesce lookup failed", err);
       // 查不到就退回普通新增 —— 宁可多一条，不可丢一条。
     }
   }

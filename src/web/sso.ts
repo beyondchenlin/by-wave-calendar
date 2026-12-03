@@ -181,7 +181,7 @@ export async function resolveSsoLogin(
   const byEmail = await store.findUserByEmail(input.email);
   if (byEmail) {
     const decision = decideEmailClaim({
-      row: { emailVerified: byEmail.emailVerified, ssoProviderSlug: byEmail.ssoProviderSlug },
+      row: byEmail,
       claimProvider: input.slug,
       provenEmail: input.emailVerified,
     });

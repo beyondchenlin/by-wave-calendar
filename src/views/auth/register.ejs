@@ -1,9 +1,10 @@
+<% const usernameSignup = typeof registrationMode !== 'undefined' && registrationMode === 'username'; %>
 <div class="mx-auto max-w-md">
   <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
     <h1 class="text-2xl font-semibold text-slate-900"><%= t("register.title") %></h1>
-    <p class="mt-1 text-sm text-slate-500"><%= t("register.subtitle") %></p>
+    <% if (!usernameSignup) { %><p class="mt-1 text-sm text-slate-500"><%= t("register.subtitle") %></p><% } %>
     <div class="mt-4 rounded-lg bg-brand-50 border border-brand-100 px-3 py-2 text-xs text-brand-800">
-      <%= t("register.verifyNotice") %>
+      <%= t(usernameSignup ? "ty.pilotNotice" : "register.verifyNotice") %>
     </div>
 
     <% if (typeof inviteToken !== "undefined" && inviteToken) { %>
@@ -21,6 +22,13 @@
       <!-- honeypot for bots -->
       <input type="text" name="company" tabindex="-1" autocomplete="off"
              class="absolute -left-[9999px] w-px h-px opacity-0" aria-hidden="true" />
+      <% if (usernameSignup) { %>
+      <div>
+        <label class="block text-sm font-medium" for="ty-username"><%= t("ty.username") %></label>
+        <input class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" id="ty-username" type="text" name="username" required minlength="3" maxlength="32" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="ty-username-hint">
+        <p id="ty-username-hint" class="mt-1 text-xs text-slate-500"><%= t("ty.usernameHint") %></p>
+      </div>
+      <% } else { %>
       <div>
         <label class="block text-sm font-medium text-slate-700"><%= t("register.emailLabel") %></label>
         <input type="email" name="email" required autocomplete="email"
@@ -34,11 +42,12 @@
                value="<%= form?.displayName || '' %>"
                class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
       </div>
+      <% } %>
       <div>
         <label class="block text-sm font-medium text-slate-700"><%= t("register.passwordLabel") %></label>
-        <input type="password" name="password" required minlength="8" autocomplete="new-password"
+        <input type="password" name="password" required minlength="10" aria-describedby="signup-password-hint" autocomplete="new-password"
                class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100" />
-        <p class="mt-1 text-xs text-slate-500"><%= t("register.passwordHint") %></p>
+        <p id="signup-password-hint" class="mt-1 text-xs text-slate-500"><%= t("register.passwordHint") %></p>
       </div>
       <% if (typeof captcha !== "undefined" && captcha && captcha.provider !== "none") { %>
       <div>

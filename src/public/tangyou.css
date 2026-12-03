@@ -40,6 +40,28 @@ html[data-tangyou="true"][data-mode="dark"] {
   --ty-shadow: none;
 }
 html[data-tangyou="true"] body { background:var(--ty-bg); color:var(--ty-ink); padding-bottom:var(--ty-nav-height); }
+.ty-install { margin-block: .75rem; border: 1px solid var(--ty-line); border-radius: 12px; background: var(--ty-paper); }
+.ty-install summary { display:flex; align-items:center; gap:.65rem; min-height:48px; padding:.5rem 1rem; cursor:pointer; list-style:none; font-weight:600; }
+.ty-install summary::-webkit-details-marker { display:none; }
+.ty-install summary .ty-icon { width:1.15rem; height:1.15rem; color:var(--ty-accent); }
+.ty-install summary .ty-icon:last-child { margin-inline-start:auto; width:1rem; }
+.ty-install[open] summary .ty-icon:last-child { transform:rotate(90deg); }
+.ty-install summary:focus-visible { outline:2px solid var(--ty-accent); outline-offset:1px; }
+.ty-install-guide { padding:0 1rem .9rem; font-size:.9rem; line-height:1.55; }
+.ty-install[hidden], .ty-install-guide [hidden] { display:none; }
+@media (max-width:699px) {
+  html[data-tangyou="true"] #bwc-pwa-banner { display:none; }
+}
+.ty-card.ty-guest-account { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem 1rem; margin-block:.75rem; padding:.875rem 1rem; }
+.ty-guest-account > div { flex:1 1 9rem; }
+.ty-page .ty-guest-account h2 { margin:0; font-size:1rem; font-weight:650; }
+.ty-page .ty-guest-account p { margin:.2rem 0 0; color:var(--ty-muted); font-size:.8125rem; line-height:1.45; }
+.ty-guest-account nav { display:flex; align-items:center; gap:.3rem; }
+.ty-guest-account nav a { min-width:44px; min-height:44px; display:inline-flex; align-items:center; justify-content:center; font-size:.9rem; }
+.ty-guest-account nav a[href="/register"] { color:var(--ty-accent); text-decoration:none; font-weight:600; }
+.ty-demo-list { display:grid; gap:.7rem; margin-top:1rem; }
+.ty-demo-list a { display:block; padding:.5rem 0; }
+.ty-demo-list time { display:inline-block; margin-right:.75rem; color:var(--ty-muted); }
 .ty-page, .ty-header, .ty-bottom-nav { line-height:1.55; }
 .ty-page { width:100%; max-width:1120px; margin-inline:auto; }
 .ty-page * { box-sizing:border-box; }

@@ -10,7 +10,7 @@ import { isCaptchaProvider, isBuiltinMode, type CaptchaConfig, type CaptchaProvi
 export type SettingsView = {
   siteName: string;
   logoUrl: string | null;
-  registrationMode: "closed" | "public" | "invite";
+  registrationMode: "closed" | "public" | "invite" | "username";
   // 建号闸门。空串 = 域名不限制;0 = 每日建号数不限制。见 schema.ts 的说明。
   signupDomainAllowlist: string;
   signupDailyQuota: number;
@@ -135,12 +135,17 @@ type SettingsRow =
 // 导出只是为了测试能直接喂一行进来 —— 纯逻辑测试档里没有 Postgres,
 // 走 getSettings() 就得起一个真数据库。这是「行 → 视图」的唯一回落口径。
 export function toView(r: SettingsRow): SettingsView {
-  const mode = (r.registrationMode === "closed" || r.registrationMode === "public" || r.registrationMode === "invite")
-    ? r.registrationMode : "public";
+  const mode = r.registrationMode === "username" ? (env.TANGYOU_PRODUCTION ? "username" : "closed")
+    : (r.registrationMode === "closed" || r.registrationMode === "public" || r.registrationMode === "invite")
+      ? r.registrationMode : "public";
+  const smtpHost = r.smtpHost || env.SMTP_HOST || null;
+  const smtpUser = r.smtpUser || env.SMTP_USER || null;
+  const smtpPass = r.smtpPass || env.SMTP_PASS || null;
+  const mailFromAddress = r.mailFromAddress || env.MAIL_FROM_ADDRESS || null;
   return {
     siteName: r.siteName || env.SITE_NAME,
     logoUrl: logoFileExists(r.logoUrl) ? r.logoUrl : null,
-    registrationMode: mode,
+    registrationMode: env.TANGYOU_PRODUCTION && mode === "public" ? "closed" : mode,
     // 列不存在(老库)一律回落到「不限制」,不是回落到「全拒」。
     // 升级不能让一台本来能注册的服务器当天开始拒绝建号 —— 管理员没改过
     // 任何设置,不会想到去翻这两项,只会看到「注册坏了」。
@@ -154,29 +159,29 @@ export function toView(r: SettingsRow): SettingsView {
     ssoKeycloakIssuerUrl: r.ssoKeycloakIssuerUrl,
     ssoKeycloakClientId: r.ssoKeycloakClientId,
     ssoKeycloakLabel: r.ssoKeycloakLabel || "使用 SSO 登录",
-    smtpHost: r.smtpHost || env.SMTP_HOST || null,
+    smtpHost,
     smtpPort: r.smtpPort ?? env.SMTP_PORT,
     smtpSecure: r.smtpSecure,
-    smtpUser: r.smtpUser || env.SMTP_USER || null,
-    smtpPass: r.smtpPass || env.SMTP_PASS || null,
-    mailFromAddress: r.mailFromAddress || env.MAIL_FROM_ADDRESS || null,
+    smtpUser,
+    smtpPass,
+    mailFromAddress,
     mailFromName: r.mailFromName || env.MAIL_FROM_NAME,
     themePalette: r.themePalette || "indigo",
     themeDensity: r.themeDensity || "comfortable",
-    riskLoginEnabled: r.riskLoginEnabled,
+    riskLoginEnabled: r.riskLoginEnabled && (!env.TANGYOU_PRODUCTION || !!(smtpHost && smtpUser && smtpPass && mailFromAddress)),
     lockoutEnabled: r.lockoutEnabled,
     lockoutThreshold: r.lockoutThreshold || 5,
     lockoutMinutes: r.lockoutMinutes || 15,
-    apiEnabled: r.apiEnabled,
-    appsEnabled: r.appsEnabled,
-    qrLoginEnabled: r.qrLoginEnabled,
+    apiEnabled: !env.TANGYOU_PRODUCTION && r.apiEnabled,
+    appsEnabled: !env.TANGYOU_PRODUCTION && r.appsEnabled,
+    qrLoginEnabled: !env.TANGYOU_PRODUCTION && r.qrLoginEnabled,
     defaultLocale: r.defaultLocale || "zh-CN",
     forceAdminMfa: r.forceAdminMfa,
     // 列不存在(老库、或者迁移器记账脱节)时回落到**保持现状**那一侧,
     // 和列默认值一致 —— 三处写别的,「补上了」反而是改了行为。
     requirePasskeyUv: r.requirePasskeyUv ?? true,
     ssoSatisfiesMfa: r.ssoSatisfiesMfa ?? true,
-    embedEnabled: r.embedEnabled,
+    embedEnabled: !env.TANGYOU_PRODUCTION && r.embedEnabled,
     embedFrameAncestors: r.embedFrameAncestors ?? "",
     vapidPublicKey: r.vapidPublicKey,
     vapidPrivateKey: r.vapidPrivateKey,
@@ -201,7 +206,7 @@ export function toView(r: SettingsRow): SettingsView {
     emailFooterNote: r.emailFooterNote || "日历共享平台",
     bimiSvgUrl: r.bimiSvgUrl ?? null,
     bimiVmcUrl: r.bimiVmcUrl ?? null,
-    idpApiEnabled: r.idpApiEnabled,
+    idpApiEnabled: !env.TANGYOU_PRODUCTION && r.idpApiEnabled,
     idpApiServiceClients: r.idpApiServiceClients || "",
     idpApiAutoProvision: r.idpApiAutoProvision,
   };
@@ -248,7 +253,7 @@ export async function getSsoConfig(): Promise<SsoSecret> {
 export async function updateSettings(patch: Partial<{
   siteName: string;
   logoUrl: string | null;
-  registrationMode: "closed" | "public" | "invite";
+  registrationMode: SettingsView["registrationMode"];
   signupDomainAllowlist: string;
   signupDailyQuota: number;
   icpNumber: string | null;

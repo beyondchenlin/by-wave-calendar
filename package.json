@@ -1,6 +1,6 @@
 {
   "name": "by-wave-calendar",
-  "version": "1.9.2",
+  "version": "1.9.3-tangyou.8",
   "private": true,
   "type": "module",
   "engines": {
@@ -99,7 +99,10 @@
       "esbuild": "$esbuild"
     },
     "@parse/node-apn": {
-      "node-forge": "1.4.3"
+      "node-forge": "1.4.4"
+    },
+    "jsdom": {
+      "ws": "8.23.1"
     },
     "isomorphic-dompurify": {
       "dompurify": "$dompurify"

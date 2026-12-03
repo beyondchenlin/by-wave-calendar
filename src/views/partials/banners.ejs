@@ -1,4 +1,4 @@
-<% if (typeof currentUser !== 'undefined' && currentUser && !currentUser.emailVerified) { %>
+<% if (typeof currentUser !== 'undefined' && currentUser && !currentUser.emailVerified && (typeof mailVerificationAvailable === 'undefined' || mailVerificationAvailable)) { %>
   <div id="bwc-verify-banner" class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center gap-3">
     <div class="flex-1 text-sm text-amber-900">
       <%# t() output is raw because the dictionary string carries <strong>;
@@ -17,7 +17,7 @@
 
 <div id="bwc-pwa-banner" class="hidden rounded-lg border border-brand-200 bg-brand-50 px-4 py-3 mb-4 flex flex-col sm:flex-row sm:items-center gap-3">
   <div class="flex-1 text-sm text-brand-900">
-    <%- t("banners.pwa.text", { name: (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' }) %>
+    <%- t("banners.pwa.text", { name: installName }) %>
   </div>
   <div class="flex gap-2">
     <button type="button" id="bwc-pwa-install" class="rounded-md bg-brand-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-700"><%= t("banners.pwa.install") %></button>

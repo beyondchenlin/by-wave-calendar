@@ -77,8 +77,14 @@ export function pickRemote(): string {
 }
 
 export function pickBranch(): string {
-  return process.env.UPDATE_BRANCH || "main";
+  return process.env.UPDATE_BRANCH || "dev";
 }
+
+export function isSelfUpdateManaged(): boolean {
+  return process.env.NODE_ENV === "production";
+}
+
+const MANAGED_UPDATE = "Updates require a verified Tangyou release and system service access.";
 
 export type RemoteEntry = { name: string; url: string };
 
@@ -110,6 +116,7 @@ function sanitizeRemoteUrl(raw: string): string {
  *  admin UI never displays embedded tokens. Used by the admin UI to
  *  populate the source selector (GitHub origin vs Gitee mirror, etc). */
 export async function listRemotes(): Promise<RemoteEntry[]> {
+  if (isSelfUpdateManaged()) return [];
   try {
     const out = (await run("git", ["remote", "-v"])).stdout.trim();
     const seen = new Map<string, string>();
@@ -123,24 +130,14 @@ export async function listRemotes(): Promise<RemoteEntry[]> {
   }
 }
 
-// Default URLs for the maintained mirrors — admin UI uses these when
-// the server doesn't yet have the corresponding remote configured and
-// the user clicks "添加 GitHub / Gitee 镜像". Keep in sync with README.
-//
-// Both are checked-out parts of the same source tree; admins can pick
-// whichever is faster from their network. Servers that install.sh from
-// Gitee end up with `origin` pointing at Gitee, so adding the GitHub
-// URL as a separate `github` remote is how they get the choice back.
-const DEFAULT_GITEE_URL = "https://gitee.com/zhaorunsen/by-wave-calendar.git";
-const DEFAULT_GITHUB_URL = "https://github.com/wuha-like-sleep/by-wave-calendar.git";
+const DEFAULT_GITHUB_URL = "https://github.com/beyondchenlin/by-wave-calendar.git";
 
 /** Add a new remote (idempotent: if the name already exists, set-url
  *  to the new value). Used by the admin UI's "添加 GitHub / Gitee 镜像"
  *  buttons so admins can switch between sources without SSH-ing in. */
 export async function addRemote(name: string, url?: string): Promise<{ ok: boolean; url: string; error?: string }> {
-  const target = url ||
-    (name === "gitee" ? DEFAULT_GITEE_URL :
-     name === "github" ? DEFAULT_GITHUB_URL : "");
+  if (isSelfUpdateManaged()) return { ok: false, url: "", error: MANAGED_UPDATE };
+  const target = url || (name === "github" ? DEFAULT_GITHUB_URL : "");
   if (!target) return { ok: false, url: "", error: "未提供仓库 URL" };
   try {
     // Idempotent: if remote exists, just set-url. If not, add.
@@ -165,6 +162,7 @@ function fetchUpdateArgs(remote: string, branch: string): string[] {
 }
 
 export async function checkForUpdates(remoteOverride?: string, cwd = CWD): Promise<UpdateStatus> {
+  if (isSelfUpdateManaged()) throw new Error(MANAGED_UPDATE);
   const remote = remoteOverride || pickRemote();
   const branch = pickBranch();
   const git = async (args: string[]) => (await exec("git", args, { cwd, timeout: STEP_TIMEOUT_MS, maxBuffer: 4 * 1024 * 1024 })).stdout.trim();
@@ -202,6 +200,11 @@ const STEPS = (npm: { cmd: string; prefixArgs: string[] }, remote: string, branc
 ];
 
 export async function* applyUpdateStream(remoteOverride?: string): AsyncGenerator<UpdateProgressEvent> {
+  if (isSelfUpdateManaged()) {
+    yield { type: "done", step: "policy", index: 0, total: 1, ok: false, output: MANAGED_UPDATE };
+    yield { type: "final", ok: false };
+    return;
+  }
   const npm = resolveNpm();
   const steps = STEPS(npm, remoteOverride || pickRemote(), pickBranch());
   const total = steps.length;
@@ -268,6 +271,7 @@ const PUBLIC_KEY_CANDIDATES = [
 // 模块加载时读入公钥 PEM。读不到就置 null —— verifyUpdateSignature 会因此对所有
 // 输入返回 false（fail-closed：没有可信公钥时，宁可拒绝一切更新，也不放行）。
 const SIGNING_PUBLIC_KEY_PEM: string | null = (() => {
+  if (isSelfUpdateManaged()) return null;
   for (const p of PUBLIC_KEY_CANDIDATES) {
     try {
       return readFileSync(p, "utf8");
@@ -286,7 +290,7 @@ const SIGNING_PUBLIC_KEY_PEM: string | null = (() => {
  */
 export async function verifyUpdateSignature(tarballPath: string, sigBase64: string): Promise<boolean> {
   try {
-    if (!SIGNING_PUBLIC_KEY_PEM) return false;
+    if (isSelfUpdateManaged() || !SIGNING_PUBLIC_KEY_PEM) return false;
     const sig = Buffer.from(String(sigBase64 || "").trim(), "base64");
     // ed25519 签名固定 64 字节；长度不对直接判伪，省得把垃圾喂给 verify。
     if (sig.length !== 64) return false;
@@ -351,6 +355,11 @@ export async function* applyUploadedUpdate(
   tarballPath: string,
   sigBase64: string,
 ): AsyncGenerator<UploadedUpdateProgressEvent> {
+  if (isSelfUpdateManaged()) {
+    yield { type: "done", step: "policy", index: 0, total: 1, ok: false, output: MANAGED_UPDATE };
+    yield { type: "final", ok: false };
+    return;
+  }
   const npm = resolveNpm();
   const total = 5;
   let staging: string | null = null;
@@ -523,6 +532,7 @@ export async function* applyUploadedUpdate(
 }
 
 export async function restartProcess(): Promise<{ ok: boolean; output: string }> {
+  if (isSelfUpdateManaged()) return { ok: false, output: MANAGED_UPDATE };
   // 进程名优先用 PM2 注入的 `name`(它就是 pm2 list 里显示的那个),
   // 而不是写死 "by-wave-calendar" —— 装的时候用了别的名字(或者
   // ecosystem 文件里改过),写死的名字会让 `pm2 restart` 直接失败,

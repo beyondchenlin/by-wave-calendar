@@ -18,6 +18,7 @@
 // 的通知」，同步信号从不以可见通知的形式出现，所以不归它们管。
 
 import { and, eq, gt, inArray, lte, or } from "drizzle-orm";
+import { warnOperationFailed } from "./operation_log.js";
 import { db, schema } from "../db/client.js";
 import { syncWatermark } from "./event_sync.js";
 import { pushToUser, type PushPayload } from "./push.js";
@@ -201,7 +202,7 @@ export async function runSyncPushSweep(
     } catch (err) {
       // 单个用户出问题（DB 抖动、订阅行损坏）不能拖垮整轮清扫。
       stats.failed += 1;
-      console.warn("[sync-push] sweep failed for one user:", (err as Error).message);
+    warnOperationFailed("[sync-push] sweep failed for one user", err);
     }
   }
   return stats;

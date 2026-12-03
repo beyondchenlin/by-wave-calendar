@@ -24,6 +24,7 @@ declare module "fastify" {
 }
 
 export async function icsRoutes(app: FastifyInstance) {
+  if (env.TANGYOU_PRODUCTION) return;
   app.get<{ Params: { token: string } }>("/ics/:token", async (req, reply) => {
     const token = req.params.token.replace(/\.ics$/i, "");
     if (!token || token.length < 8) return reply.code(404).send({ error: "not_found" });

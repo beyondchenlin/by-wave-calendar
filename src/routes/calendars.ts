@@ -208,6 +208,7 @@ export async function calendarRoutes(app: FastifyInstance) {
   });
 
   app.get("/calendars/:id/share-tokens", async (req, reply) => {
+    if (env.TANGYOU_PRODUCTION) return reply.code(403).send({ error: "public_sharing_disabled" });
     const user = await requireUserOrSend(req, reply);
     if (!user) return reply;
     const parsedParams = idParam.safeParse(req.params);
@@ -225,6 +226,7 @@ export async function calendarRoutes(app: FastifyInstance) {
   });
 
   app.post("/calendars/:id/share-tokens", async (req, reply) => {
+    if (env.TANGYOU_PRODUCTION) return reply.code(403).send({ error: "public_sharing_disabled" });
     const user = await requireUserOrSend(req, reply);
     if (!user) return reply;
     const parsedParams = idParam.safeParse(req.params);

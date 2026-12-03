@@ -1,0 +1,15 @@
+[Unit]
+Description=Tangyou Calendar backup
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/tangyouctl backup
+Nice=10
+IOSchedulingClass=idle
+CPUQuota=50%
+MemoryMax=192M
+TimeoutStartSec=10min
+UMask=0077
+LogNamespace=tangyou-calendar

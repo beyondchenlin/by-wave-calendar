@@ -1,5 +1,5 @@
 import { registerNativeLoginRoutes } from "./native_login.js";
-import { registerTangyouPages } from "./tangyou.js";
+import { registerTangyouPages, renderTangyouDemo } from "./tangyou.js";
 import { readFlash, redirectWithFlash as redirectWith, type Flash } from "../lib/flash.js";
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { z } from "zod";
@@ -53,8 +53,9 @@ import { listTimezones, normalizeCalendarTimeZone } from "../lib/timezones.js";
 import { isLocked, lockedRemainingMinutes, recordFailedLogin, resetFailedLogin } from "../lib/login_lockout.js";
 import { invalidateCalDavAuthCache } from "../lib/caldav_auth.js";
 import { evictAllCredentials } from "../lib/user_state.js";
-import { createReset, loadValidReset, consumeReset } from "../lib/password_reset.js";
-import { createLoginChallenge, isLoginFamiliar, verifyLoginChallenge } from "../lib/login_risk.js";
+import { createReset, loadValidReset, applyPasswordReset, issueRecoveryCode, exchangeRecoveryCode } from "../lib/password_reset.js";
+import { loginAddress, usernameAddress, tangyouUsername } from "../lib/tangyou_username.js";
+import { createLoginChallenge, destroyChallenge, isLoginFamiliar, verifyLoginChallenge } from "../lib/login_risk.js";
 import { createAppPassword, listAppPasswords, revokeAppPassword } from "../lib/app_password.js";
 import { createApiToken, listApiTokensForUser, revokeApiTokenForUser, countActiveApiTokensForUser, getApiTokenUsageSummary, rotateApiToken, verifyApiTokenStepUp, MAX_API_TOKENS_PER_USER } from "../lib/api_token.js";
 import { listOAuthGrantsForUser, revokeOAuthGrantForUser, oauthScopeDescKey } from "../lib/oauth_server.js";
@@ -275,8 +276,9 @@ async function ownsCalendar(calendarId: string, userId: string) {
 
 export async function webRoutes(app: FastifyInstance) {
   // -------- Public pages --------
-  app.get("/", async (_req, reply) => {
-    return reply.redirect("/app/home");
+  app.get("/", async (req, reply) => {
+    if (env.TANGYOU_PRODUCTION && !(await loadUserFromRequest(req))) return renderTangyouDemo(req, reply, "home");
+    return reply.header("Cache-Control", "no-store").redirect("/app/home");
   });
 
   app.get("/about", async (req, reply) => {
@@ -304,7 +306,8 @@ export async function webRoutes(app: FastifyInstance) {
     const settings = await getSettings();
     const user = await loadUserFromRequest(req);
     const locale = resolveLocaleFromRequest(req, user?.locale ?? null, settings.defaultLocale);
-    return reply.view(`legal/content/${page}/${locale}`, {
+    const template = env.TANGYOU_PRODUCTION && page !== "open-source" ? "legal/tangyou-pilot" : `legal/content/${page}/${locale}`;
+    return reply.view(template, {
       title: makeT(locale)(titleKey),
       // 支持页是 App Store 填的 Support URL，也是用户搜「怎么用」最
       // 常落到的页，给它单独的摘要；其余法律页走 layout 的全站缺省。
@@ -344,6 +347,7 @@ export async function webRoutes(app: FastifyInstance) {
   // buttons. Don't conditionally include the keys — the template reads
   // them with `<%= varName %>` which would print "undefined" on missing.
   app.get("/download", async (req, reply) => {
+    if (env.TANGYOU_PRODUCTION) return reply.redirect("/login");
     const settings = await getSettings();
     // Read the Android release manifest so the version + APK link shown on
     // /download stays in sync with what the in-app updater sees. Falls
@@ -540,7 +544,8 @@ export async function webRoutes(app: FastifyInstance) {
         // saw "邮箱或密码错误" even though they were correctly registered as
         // "me@x.com". Worse, the JSON API could create shadow rows in
         // mixed case that bypassed disabled-account checks keyed on lowercase.
-        email: z.string().email().transform((s) => s.toLowerCase().trim()),
+        email: z.preprocess(value => env.TANGYOU_PRODUCTION && typeof value === "string" ? loginAddress(value) : value,
+          z.string().email().transform((s) => s.toLowerCase().trim())),
         password: z.string().min(1).max(200),
         // "记住我" checkbox. Browsers submit the literal "on" when a
         // checkbox is checked; omit the field entirely when not. So
@@ -590,13 +595,17 @@ export async function webRoutes(app: FastifyInstance) {
     // Admin can disable the whole thing via /admin/security → riskLoginEnabled.
     const settings = await getSettings();
     const ua = String(req.headers["user-agent"] ?? "unknown");
-    const familiar = settings.riskLoginEnabled
+    const familiar = settings.riskLoginEnabled && !(env.TANGYOU_PRODUCTION && tangyouUsername(user.email))
       ? await isLoginFamiliar(user.id, req.ip, ua)
       : true;
     if (!familiar && !user.mfaEnabled) {
       const issued = await createLoginChallenge(user.id, req.ip, ua);
       try {
-        await sendMail(loginChallengeMail(user.email, issued.code, { ip: req.ip, userAgent: ua }));
+        const sent = await sendMail(loginChallengeMail(user.email, issued.code, { ip: req.ip, userAgent: ua }));
+        if (env.TANGYOU_PRODUCTION && !sent.ok) {
+          await destroyChallenge(issued.token);
+          return redirectWith(reply, "/login", { error: tr(req, "flash.login.challengeMailFailed") });
+        }
       } catch (err) {
         req.log.warn({ err }, "login_challenge_mail_failed");
         return redirectWith(reply, "/login", { error: tr(req, "flash.login.challengeMailFailed") });
@@ -682,6 +691,7 @@ export async function webRoutes(app: FastifyInstance) {
   app.get("/forgot-password", async (req, reply) => {
     return reply.view("auth/forgot-password", {
       title: tr(req, "page.forgotPassword"),
+      allowMailReset: !env.TANGYOU_PRODUCTION || await isMailerEnabled(),
       user: null,
       csrfToken: csrfTokenFor(req),
       flash: readFlash(req, reply),
@@ -696,12 +706,12 @@ export async function webRoutes(app: FastifyInstance) {
     const body = z.object({ email: z.string().email().max(254) }).safeParse(req.body);
     // Generic response regardless of whether the email exists, to prevent enumeration.
     const generic = tr(req, "flash.forgotPassword.generic");
-    if (!body.success) {
+    if (!body.success || (env.TANGYOU_PRODUCTION && !(await isMailerEnabled()))) {
       return redirectWith(reply, "/forgot-password", { success: generic });
     }
     const email = body.data.email.toLowerCase().trim();
     const [user] = await db.select().from(schema.users).where(eq(schema.users.email, email)).limit(1);
-    if (user) {
+    if (user && !(env.TANGYOU_PRODUCTION && tangyouUsername(email))) {
       try {
         const token = await createReset(user.id);
         await sendMail(passwordResetMail(user.email, token));
@@ -713,6 +723,31 @@ export async function webRoutes(app: FastifyInstance) {
     }
     return redirectWith(reply, "/forgot-password", { success: generic });
   });
+
+  if (env.TANGYOU_PRODUCTION) {
+    app.post("/recover-account", { config: { rateLimit: { max: 5, timeWindow: "5 minute" } } }, async (req, reply) => {
+      if (!verifyCsrf(req, reply)) return;
+      const input = z.object({ identifier: z.string().min(1).max(254), code: z.string().max(80) }).safeParse(req.body);
+      const token = input.success ? await exchangeRecoveryCode(loginAddress(input.data.identifier), input.data.code) : null;
+      if (!token) return redirectWith(reply, "/forgot-password", { error: tr(req, "ty.invalidRecovery") });
+      return reply.header("Cache-Control", "no-store").header("Referrer-Policy", "no-referrer").redirect("/reset-password/" + token);
+    });
+
+    app.post("/app/settings/recovery-code", { config: { rateLimit: { max: 5, timeWindow: "5 minute" } } }, async (req, reply) => {
+      const user = await loadAuthedUser(req, reply);
+      if (!user || !verifyCsrf(req, reply)) return reply;
+      const input = z.object({ password: z.string().min(1).max(200) }).safeParse(req.body);
+      if (!input.success || !(await verifyPassword(input.data.password, user.passwordHash))) {
+        return redirectWith(reply, "/app/settings/security", { error: tr(req, "flash.password.wrongCurrent") });
+      }
+      const recoveryCode = await issueRecoveryCode(user.id, user.passwordHash);
+      if (!recoveryCode) return reply.redirect("/login");
+      return reply.header("Cache-Control", "no-store").header("Referrer-Policy", "no-referrer").view("auth/recovery-code", {
+        title: tr(req, "ty.recoveryCode"), user, flash: {}, csrfToken: csrfTokenFor(req), bareLayout: true,
+        recoveryCode, next: "/app/settings/security",
+      });
+    });
+  }
 
   app.get<{ Params: { token: string } }>("/reset-password/:token", async (req, reply) => {
     const token = req.params.token;
@@ -767,11 +802,9 @@ export async function webRoutes(app: FastifyInstance) {
       return redirectWith(reply, `/reset-password/${encodeURIComponent(token)}`, { error: policyErr });
     }
     const passwordHash = await hashPassword(body.data.password);
-    await db
-      .update(schema.users)
-      .set({ passwordHash, passwordSet: true, failedLoginCount: 0, lockedUntil: null, updatedAt: new Date() })
-      .where(eq(schema.users.id, reset.userId));
-    await consumeReset(token);
+    if (!(await applyPasswordReset(token, reset.userId, passwordHash))) {
+      return redirectWith(reply, "/forgot-password", { error: tr(req, "flash.resetPassword.linkInvalid") });
+    }
     // 走到「忘记密码」这一步，账号多半已被怀疑失控 —— 所有钥匙一起作废。
     // 以前这里只清了会话和 App，应用密码、第三方授权、CalDAV 认证缓存都没动。
     await evictAllCredentials(reset.userId);
@@ -832,6 +865,35 @@ export async function webRoutes(app: FastifyInstance) {
     const settings = await getSettings();
     if (settings.registrationMode === "closed") {
       return redirectWith(reply, "/login", { error: tr(req, "flash.register.closed") });
+    }
+    if (env.TANGYOU_PRODUCTION && settings.registrationMode === "username") {
+      if (await loadUserFromRequest(req)) return reply.redirect("/app/home");
+      const candidate = z.object({
+        username: z.string().max(32), password: z.string().min(1).max(200),
+        company: z.literal("").optional(), agreeTerms: z.literal("on"),
+      }).safeParse(req.body);
+      if (!candidate.success) return redirectWith(reply, "/register", { error: tr(req, "ty.checkRegistration") });
+      const { username, password } = candidate.data;
+      const email = usernameAddress(username);
+      if (!email || tangyouUsername(email) === "admin") return redirectWith(reply, "/register", { error: tr(req, "ty.usernameUnavailable") });
+      const policy = passwordPolicyError(password);
+      if (policy || Buffer.byteLength(password) > 72) return redirectWith(reply, "/register", { error: policy || tr(req, "ty.passwordBytes") });
+      const captcha = await verifyCaptcha(await getCaptchaConfig(), req.body as Record<string, string>, req.ip);
+      if (!captcha.ok) return redirectWith(reply, "/register", { error: tr(req, "flash.register.captchaFailed") });
+      const passwordHash = await hashPassword(password);
+      const account = await provisionAccount({
+        email, passwordHash, displayName: username.trim(), origin: { kind: "username" }, emailVerified: false,
+        onExistingEmail: "refuse", ctx: { ip: req.ip, userAgent: String(req.headers["user-agent"] ?? "").slice(0, 500) },
+      });
+      if (!account.ok) return redirectWith(reply, "/register", {
+        error: account.reason.code === "email_taken" ? tr(req, "ty.usernameUnavailable") : registerDenialMsg(req, account.reason),
+      });
+      await createSession(reply, account.user.id, { kind: "password" });
+      const recoveryCode = await issueRecoveryCode(account.user.id, passwordHash);
+      return reply.header("Cache-Control", "no-store").header("Referrer-Policy", "no-referrer").view("auth/recovery-code", {
+        title: tr(req, "ty.recoveryCode"), user: null, flash: {}, csrfToken: csrfTokenFor(req), bareLayout: true,
+        recoveryCode, next: consumeReturnTo(req, reply) ?? "/app/home",
+      });
     }
     const body = z
       .object({
@@ -1072,6 +1134,10 @@ export async function webRoutes(app: FastifyInstance) {
   registerTangyouPages(app, loadAuthedUser);
   // Main calendar view (Google/Synology-style grid + sidebar).
   app.get("/app", async (req, reply) => {
+    // Previously installed home-screen icons launch this exact URL.
+    if (env.TANGYOU_PRODUCTION && req.url === "/app" && !(await loadUserFromRequest(req))) {
+      return reply.header("Cache-Control", "no-store").redirect("/");
+    }
     const user = await loadAuthedUser(req, reply);
     if (!user) return reply;
     const owned = await db
@@ -1869,6 +1935,7 @@ export async function webRoutes(app: FastifyInstance) {
   });
 
   app.post<{ Params: { id: string } }>("/app/calendars/:id/share-tokens", async (req, reply) => {
+    if (env.TANGYOU_PRODUCTION) return reply.code(403).send({ error: "public_sharing_disabled" });
     const user = await loadAuthedUser(req, reply);
     if (!user) return reply;
     if (!verifyCsrf(req, reply)) return;
@@ -2356,6 +2423,7 @@ export async function webRoutes(app: FastifyInstance) {
     const user = await loadAuthedUser(req, reply);
     if (!user) return reply;
     if (!verifyCsrf(req, reply)) return;
+    if (env.TANGYOU_PRODUCTION && (tangyouUsername(user.email) || !(await isMailerEnabled()))) return reply.redirect("/app/settings/security");
     if (user.emailVerified) {
       return redirectWith(reply, "/app", { success: tr(req, "flash.verifyEmail.alreadyVerified") });
     }

@@ -1,3 +1,9 @@
+# 糖友日历部署
+
+糖友日历网页使用独立签名发布包和共享主机部署流程。 [部署方案](docs/tangyou-production-deploy/DEPLOYMENT.md) · [运维手册](docs/tangyou-production-deploy/OPERATIONS.md)
+
+以下保留 ByWave Calendar 的开源项目说明。
+
 <p align="center"><b>简体中文</b> | <a href="README.en.md">English</a> | <a href="README.zh-TW.md">繁體中文</a></p>
 
 <div align="center">

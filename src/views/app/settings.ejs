@@ -22,7 +22,7 @@
 <section id="profile" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 mb-6 scroll-mt-32"<% if (!isVisible('profile')) { %> style="display:none"<% } %>>
   <h2 class="text-lg font-semibold text-slate-900 mb-4"><%= t("settings.account.profileTitle") %></h2>
   <dl class="space-y-3 text-sm">
-    <div class="flex justify-between"><dt class="text-slate-500"><%= t("settings.account.emailLabel") %></dt><dd class="font-medium text-slate-900"><%= user.email %></dd></div>
+    <div class="flex justify-between"><dt class="text-slate-500"><%= t(typeof localAccountName !== 'undefined' && localAccountName ? "ty.username" : "settings.account.emailLabel") %></dt><dd class="font-medium text-slate-900"><%= (typeof localAccountName !== 'undefined' && localAccountName) || user.email %></dd></div>
     <div class="flex justify-between"><dt class="text-slate-500"><%= t("settings.account.displayNameLabel") %></dt><dd class="font-medium text-slate-900"><%= user.displayName || '—' %></dd></div>
     <div class="flex justify-between"><dt class="text-slate-500"><%= t("settings.account.createdAtLabel") %></dt><dd class="font-medium text-slate-900"><%- createdAtLocal %></dd></div>
   </dl>
@@ -995,6 +995,17 @@ const fmt = (s, vars) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
   })();
 </script>
 
+<% if (typeof tangyouProduction !== 'undefined' && tangyouProduction && isVisible('password') && user.passwordSet !== false) { %>
+<section class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 mb-6">
+  <h2 class="text-lg font-semibold"><%= t("ty.recoveryCode") %></h2>
+  <p class="my-2 text-sm text-slate-600"><%= t("ty.recoveryHelp") %></p>
+  <form action="/app/settings/recovery-code" method="post" class="space-y-3 max-w-md">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <label class="block text-sm"><%= t("settings.security.currentPasswordLabel") %><input class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" type="password" name="password" required autocomplete="current-password"></label>
+    <button class="inline-flex justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white" type="submit"><%= t("ty.makeRecovery") %></button>
+  </form>
+</section>
+<% } %>
 <section id="password" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 mb-6 scroll-mt-32"<% if (!isVisible('password')) { %> style="display:none"<% } %>>
   <h2 class="text-lg font-semibold text-slate-900 mb-4"><%= t("settings.security.passwordTitle") %></h2>
   <p class="text-sm text-slate-500 mb-3"><%= t("settings.security.passwordDesc") %></p>

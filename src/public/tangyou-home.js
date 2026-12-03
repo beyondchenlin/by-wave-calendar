@@ -5,6 +5,8 @@
   if (!page || !dates) return;
   var $ = function (id) { return document.getElementById(id); };
   var strings = JSON.parse($("ty-home-strings").textContent);
+  var demoNode = $("ty-demo-data");
+  var demo = demoNode ? JSON.parse(demoNode.textContent) : null;
   var ownedIds = new Set(JSON.parse($("ty-owned-calendar-ids")?.textContent || "[]"));
   function t(key, values) {
     var text = strings["ty." + key] || key;
@@ -76,10 +78,12 @@
     return node;
   }
   function calendarUrl(day, create) {
+    if (demo) return create ? "/login?return_to=%2Fapp%2Fcalendars" : "/demo/calendar?date=" + encodeURIComponent(dates.dateKey(day));
     return "/app?date=" + encodeURIComponent(dates.dateKey(day)) + (create ? "&new=1" : "");
   }
   function eventUrl(event, day) {
     var url = calendarUrl(day, false);
+    if (demo) return url + "&event=" + encodeURIComponent(event.id);
     // The read API includes shared calendars. Only server-supplied ownership
     // authorizes an edit entry point; all actual writes stay in the calendar.
     if (!ownedIds.has(event.calendarId) || typeof event.id !== "string" || !event.id) return url;
@@ -140,9 +144,9 @@
     page.querySelectorAll("[data-ty-new]").forEach(function (link) {
       var isFab = link.id === "ty-new-fab";
       var isDayAction = link.id === "ty-day-new";
-      link.href = canCreate ? calendarUrl(selected, true) : "/app/calendars";
+      link.href = demo ? calendarUrl(selected, true) : canCreate ? calendarUrl(selected, true) : "/app/calendars";
       link.setAttribute("aria-label", canCreate ? t("addToDay") + " · " + formatter.format(selected) : t("createCalendar"));
-      if (!canCreate && (isFab || isDayAction)) {
+      if (!demo && !canCreate && (isFab || isDayAction)) {
         link.hidden = true;
         return;
       }
@@ -157,7 +161,6 @@
     }
     $("ty-today").hidden = dates.dateKey(selected) === dates.dateKey(today);
   }
-  var CATEGORY_TONE = { work: "0", meeting: "0", travel: "3", family: "2", health: "4", personal: "5" };
   function useAutoPastelTones() {
     var colors = new Set();
     calendars.forEach(function (c) {
@@ -165,14 +168,7 @@
     });
     return colors.size <= 1;
   }
-  function eventTone(event) {
-    var cat = event && (event.category || (event.extra && event.extra.category));
-    if (cat && CATEGORY_TONE[cat]) return CATEGORY_TONE[cat];
-    var key = String((event && (event.summary || event.id)) || "");
-    var h = 3;
-    for (var i = 0; i < key.length; i++) h = (Math.imul(h, 33) + key.charCodeAt(i)) >>> 0;
-    return String(h % 6);
-  }
+  function eventTone(event) { return String(dates.eventToneIndex(event)); }
   function renderWeek() {
     var end = dates.addDays(start, 6);
     var periodFormat = new Intl.DateTimeFormat(locale, {month:"numeric",day:"numeric"});
@@ -276,7 +272,7 @@
     $("ty-day-count").textContent = t("items", {count:dayEvents.length});
     $("ty-week-total").textContent = String(dates.eventsForWeek(events, start).length);
     if (!dayEvents.length) {
-      status(t("emptyTitle"), canCreate ? t("emptyDescription") : t("noCalendars"));
+      status(t("emptyTitle"), canCreate || demo ? t("emptyDescription") : t("noCalendars"));
       $("ty-empty-add").hidden = false;
       return;
     }
@@ -399,6 +395,7 @@
   // The timeout rejects even if a browser/mock ignores AbortSignal, so a late
   // successful response can never resurrect a timed-out request.
   async function readWindow(from, to, signalController) {
+    if (demo) return { calendars: demo.calendars, events: dates.demoEventsInRange(demo, from, to) };
     var timer;
     var abortListener;
     var cancelled = new Promise(function (_resolve, reject) {

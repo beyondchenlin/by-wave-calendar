@@ -1,0 +1,29 @@
+<section class="ty-page" aria-labelledby="ty-demo-heading">
+  <h1 id="ty-demo-heading" class="<%= guestSection === 'search' ? '' : 'ty-sr-only' %>"><%= title %></h1>
+  <% if (guestSection === 'profile') { %>
+  <section class="ty-card ty-guest-account" aria-labelledby="ty-guest-account-title">
+    <div><h2 id="ty-guest-account-title"><%= t('ty.myCalendars') %></h2><p><%= t('ty.loginHint') %></p></div>
+    <nav aria-label="<%= t('ty.account') %>">
+      <a class="ty-button ty-primary" href="/login"><%= t('nav.signIn') %></a>
+      <% if (typeof registrationOpen !== 'undefined' && registrationOpen) { %>
+      <a href="/register"><%= t('nav.register') %></a>
+      <% } %>
+    </nav>
+  </section>
+  <%- include('../partials/tangyou-install') %>
+  <div id="reading" class="ty-anchor"><%- include('../partials/reading-preferences', {readingId:'demo-reading'}) %></div>
+  <% } else { %>
+  <% if (guestSection === 'search') { %>
+  <form action="/demo/search" method="get" class="ty-demo-controls" role="search">
+    <label><span class="ty-sr-only"><%= t('ty.searchSchedules') %></span><input class="ty-button" name="q" type="search" value="<%= query %>" maxlength="200" placeholder="<%= t('ty.searchPlaceholder') %>"></label>
+    <button type="submit" class="ty-button ty-secondary"><%= t('nav.search') %></button>
+  </form>
+  <% if (query && !results.length) { %><p role="status"><%= t('search.emptyState') %></p><% } %>
+  <% } %>
+  <ul class="ty-demo-list">
+    <% for (const event of results) { %>
+      <li class="ty-card"><a href="/demo/calendar?date=<%= event.day %>&amp;event=<%= encodeURIComponent(event.id) %>"><time datetime="<%= event.startsAt %>"><%= new Intl.DateTimeFormat(currentLocale, {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Shanghai'}).format(new Date(event.startsAt)) %></time><%= event.summary %></a></li>
+    <% } %>
+  </ul>
+  <% } %>
+</section>

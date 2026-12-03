@@ -37,6 +37,7 @@ export async function geoRoutes(app: FastifyInstance) {
     async (req, reply) => {
       const user = await requireUserOrSend(req, reply);
       if (!user) return reply;
+      if (env.TANGYOU_PRODUCTION) return reply.send(EMPTY);
       const parsed = z
         .object({
           q: z.string().trim().min(2).max(100),

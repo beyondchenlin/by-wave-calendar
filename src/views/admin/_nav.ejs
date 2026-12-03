@@ -37,6 +37,10 @@
       { href: '/admin/client-release', label: t('adminNav.clientRelease') },
     ] },
   ];
+  if (typeof tangyouProduction !== 'undefined' && tangyouProduction) {
+    const managed = new Set(['/admin/backup', '/admin/geo-packs', '/admin/client-release']);
+    for (const group of adminGroups) group.items = group.items.filter(item => !managed.has(item.href));
+  }
   const adminFlat = adminGroups.reduce(function (a, g) { return a.concat(g.items); }, []);
   const _active = typeof activeNav !== 'undefined' ? activeNav : '';
 %>

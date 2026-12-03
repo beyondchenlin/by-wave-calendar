@@ -1,0 +1,42 @@
+[Unit]
+Description=Tangyou Calendar
+Requires=docker.service
+After=docker.service network-online.target
+StartLimitIntervalSec=120
+StartLimitBurst=12
+
+[Service]
+User=tangyou-calendar
+Group=tangyou-calendar
+WorkingDirectory=/opt/tangyou-calendar/current
+EnvironmentFile=/etc/tangyou-calendar/app.env
+Environment=NODE_OPTIONS=--max-old-space-size=220
+ExecStartPre=/usr/bin/test -S /var/lib/tangyou-calendar/pg-socket/.s.PGSQL.5432
+ExecStart=/opt/tangyou-calendar/node/bin/node dist/src/server.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=25
+UMask=0077
+MemoryHigh=256M
+MemoryMax=384M
+CPUQuota=100%
+TasksMax=64
+LimitNOFILE=4096
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/tangyou-calendar/data /var/lib/tangyou-calendar/uploads
+LogNamespace=tangyou-calendar
+SyslogIdentifier=tangyou-calendar
+
+[Install]
+WantedBy=multi-user.target

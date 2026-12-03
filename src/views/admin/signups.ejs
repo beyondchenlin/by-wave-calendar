@@ -20,6 +20,7 @@
       <dt class="text-xs text-slate-400"><%= t("adminSignups.gates.modeLabel") %></dt>
       <dd class="mt-0.5 text-slate-900">
         <% if (gates.registrationMode === 'closed') { %><%= t("adminSite.registrationClosed") %>
+        <% } else if (gates.registrationMode === 'username') { %><%= t("ty.usernameSignup") %>
         <% } else if (gates.registrationMode === 'invite') { %><%= t("adminSite.registrationInvite") %>
         <% } else { %><%= t("adminSite.registrationPublic") %><% } %>
       </dd>

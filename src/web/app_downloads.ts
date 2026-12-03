@@ -28,6 +28,7 @@
 //    普通接口的额度算,但也不该彻底不设防 —— 给一个宽松的专用桶。
 
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
+import { env } from "../env.js";
 
 /** 一次要发的那个文件。 */
 type Served = { path: string; size: number; contentType: string; filename: string };
@@ -126,6 +127,7 @@ function rolloutQuery(req: FastifyRequest): { deviceId: string | null; currentVe
 }
 
 export async function appDownloadRoutes(app: FastifyInstance) {
+  if (env.TANGYOU_PRODUCTION) return;
   const android = await import("../lib/android_release.js");
   const desktop = await import("../lib/desktop_release.js");
   const rollout = await import("../lib/rollout.js");

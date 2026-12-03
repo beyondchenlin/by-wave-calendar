@@ -19,6 +19,8 @@ import { db, schema } from "../db/client.js";
 import { hashPassword } from "./password.js";
 import { getSettings } from "./site_settings.js";
 import { consumeInvite, validateInvite, type InviteValidation } from "./signup_invite.js";
+import { tangyouUsername } from "./tangyou_username.js";
+import { env } from "../env.js";
 
 // ---------------------------------------------------------------------------
 // 来源
@@ -29,6 +31,7 @@ import { consumeInvite, validateInvite, type InviteValidation } from "./signup_i
 // 不能建完再 UPDATE —— apple_sub 上有唯一索引,分成两步的话两个请求能同时
 // 插入成功、第二步才撞,那时账号已经建出来了。
 export type SignupOrigin =
+  | { kind: "username" }
   | { kind: "self" }                      // 自己在网页 / JSON 接口注册
   | { kind: "sso"; slug: string }         // 浏览器 SSO 首次登录自动开通
   | { kind: "idp"; client: string }       // 外部 IdP 受信任服务客户端懒建号
@@ -46,6 +49,7 @@ export type SignupOriginKind = SignupOrigin["kind"];
  */
 export function signupSourceFor(origin: SignupOrigin, usedInvite: boolean): string {
   switch (origin.kind) {
+    case "username": return "self";
     case "self": return usedInvite ? "invite" : "self";
     case "sso": return `sso:${origin.slug}`;
     case "idp": return `idp:${origin.client}`;
@@ -114,7 +118,7 @@ export type ProvisionRequest = {
 // ---------------------------------------------------------------------------
 
 export type SignupGateSettings = {
-  registrationMode: "closed" | "public" | "invite";
+  registrationMode: import("./site_settings.js").SettingsView["registrationMode"];
   signupDomainAllowlist: string;
   signupDailyQuota: number;
 };
@@ -283,7 +287,7 @@ export type EmailClaimDecision = "adopt" | "adopt_after_eviction" | "refuse";
 
 export type EmailClaimInput = {
   /** 被认领的那一行现在的样子。 */
-  row: { emailVerified: boolean; ssoProviderSlug: string | null };
+  row: { email?: string; emailVerified: boolean; ssoProviderSlug: string | null };
   /**
    * 认领者所属的 IdP slug。苹果这类没有 slug 概念的来路传 null ——
    * 传 null 就等于宣告「这一行不可能是我的延续」,判定会按最严的那一支走。
@@ -314,6 +318,7 @@ export type EmailClaimInput = {
  * 把邮箱回落**收窄**而不是关掉,说的就是第 2 条。
  */
 export function decideEmailClaim(input: EmailClaimInput): EmailClaimDecision {
+  if (env.TANGYOU_PRODUCTION && input.row.email && tangyouUsername(input.row.email)) return "refuse";
   const continuation = input.claimProvider !== null && input.row.ssoProviderSlug === input.claimProvider;
   // 既没为这个邮箱背书,这一行也不是他自己那条路的延续 → 凭什么说这是他。
   if (!input.provenEmail && !continuation) return "refuse";
@@ -509,6 +514,10 @@ export async function provisionAccount(
   if (!/^[^\s@]+@[^\s@]+$/.test(email)) {
     return { ok: false, reason: { code: "invalid_email" } };
   }
+  const localSignup = reqInput.origin.kind === "username";
+  if (env.TANGYOU_PRODUCTION && Boolean(tangyouUsername(email)) !== localSignup) {
+    return { ok: false, reason: { code: "invalid_email" } };
+  }
 
   // ---- 已有账号:不是建号,不过闸门 ----------------------------------------
   // 顺序很关键。放到闸门后面的话,管理员一关注册,所有老用户的 SSO / Apple
@@ -526,7 +535,7 @@ export async function provisionAccount(
   // ---- 闸门 a:注册策略 ----------------------------------------------------
   // closed 是「一个都不建」,对所有来源一视同仁 —— 包括 SSO / IdP / Apple。
   // 以前这几条路根本不看这个开关,那正是 30 个号是怎么进来的。
-  if (settings.registrationMode === "closed") {
+  if (settings.registrationMode === "closed" || (settings.registrationMode === "username") !== localSignup) {
     return { ok: false, reason: { code: "registration_closed" } };
   }
 

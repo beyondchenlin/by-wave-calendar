@@ -1,10 +1,11 @@
 <div class="ty-page ty-profile">
-  <div class="ty-page-heading"><p class="ty-eyebrow"><%= t('ty.atYourPace') %></p><h1><%= t('ty.profile') %></h1><p class="ty-muted"><%= t('ty.profileDescription') %></p></div>
+  <h1 class="ty-sr-only"><%= t('ty.profile') %></h1>
   <section class="ty-card ty-profile-card" aria-labelledby="ty-account-name">
     <div class="ty-avatar"><%- include('../partials/tangyou-icon', {icon:'person'}) %></div>
-    <div><h2 id="ty-account-name"><%= user.displayName || t('ty.account') %></h2><p class="ty-muted ty-account-email"><%= user.email %></p></div>
+    <div><h2 id="ty-account-name"><%= user.displayName || t('ty.account') %></h2><p class="ty-muted ty-account-email"><%= (typeof localAccountName !== 'undefined' && localAccountName) || user.email %></p></div>
     <a class="ty-button" href="/app/settings"><%= t('ty.accountSettings') %></a>
   </section>
+  <%- include('../partials/tangyou-install') %>
   <div id="reading" class="ty-anchor"><%- include('../partials/reading-preferences', {readingId:'profile-reading'}) %></div>
   <section class="ty-card ty-profile-links" aria-labelledby="ty-manage-heading">
     <h2 id="ty-manage-heading"><%= t('ty.manage') %></h2>

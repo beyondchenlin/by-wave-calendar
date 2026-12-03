@@ -15,7 +15,11 @@
       <label class="block text-sm font-medium text-slate-700"><%= t("adminSite.registrationModeLabel") %></label>
       <select name="registrationMode" required
               class="mt-1 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100">
-        <option value="public" <%= settings.registrationMode === "public" ? "selected" : "" %>><%= t("adminSite.registrationPublic") %></option>
+        <% if (typeof tangyouProduction === 'undefined' || !tangyouProduction) { %>
+          <option value="public" <%= settings.registrationMode === "public" ? "selected" : "" %>><%= t("adminSite.registrationPublic") %></option>
+        <% } else { %>
+          <option value="username" <%= settings.registrationMode === "username" ? "selected" : "" %>><%= t("ty.usernameSignup") %></option>
+        <% } %>
         <option value="invite" <%= settings.registrationMode === "invite" ? "selected" : "" %>><%= t("adminSite.registrationInvite") %></option>
         <option value="closed" <%= settings.registrationMode === "closed" ? "selected" : "" %>><%= t("adminSite.registrationClosed") %></option>
       </select>

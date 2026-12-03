@@ -1,6 +1,7 @@
 <header class="ty-header ty-home-header">
+  <% const guest = typeof tyGuest !== 'undefined' && tyGuest; %>
   <div class="ty-header-inner">
-    <a class="ty-brand" href="/app/home" aria-label="<%= t('ty.brand') %>">
+    <a class="ty-brand" href="<%= guest ? '/' : '/app/home' %>" aria-label="<%= t('ty.brand') %>">
       <span class="ty-brand-mark"><%- include('tangyou-icon', {icon:'leaf'}) %></span>
       <strong class="ty-brand-name"><%= t('ty.brand') %></strong>
     </a>
@@ -11,15 +12,15 @@
         {id:'notifications', href:'/app/notifications', icon:'bell', label:'ty.notifications'},
         {id:'profile', href:'/app/profile', icon:'person', label:'ty.profile'}
       ].forEach(function(item) { %>
-      <a href="<%= item.href %>" title="<%= t(item.label) %>" aria-label="<%= t(item.label) %>"<% if (tySection === item.id) { %> aria-current="page"<% } %>>
+      <a href="<%= guest ? (item.id === 'home' ? '/' : '/demo/' + item.id) : item.href %>" title="<%= t(item.label) %>" aria-label="<%= t(item.label) %>"<% if (tySection === item.id) { %> aria-current="page"<% } %>>
         <%- include('tangyou-icon', {icon:item.icon}) %><span class="ty-nav-label"><%= t(item.label) %></span>
-        <% if (item.id === 'notifications') { %><span id="bwc-notif-badge" class="ty-notification-badge" hidden></span><% } %>
+        <% if (!guest && item.id === 'notifications') { %><span id="bwc-notif-badge" class="ty-notification-badge" hidden></span><% } %>
       </a>
       <% }) %>
     </nav>
     <div class="ty-header-actions" aria-label="<%= t('ty.shortcuts') %>">
-      <%- include('tangyou-reading-popover') %>
-      <a class="ty-icon-button ty-utility-action ty-home-search-link" href="/app/search"<% if (typeof tySection !== 'undefined' && tySection !== 'home') { %> data-bwc-search<% } %> aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %><span><%= t('nav.search') %></span></a>
+      <%- include('tangyou-reading-popover', {tyGuest:guest}) %>
+      <a class="ty-icon-button ty-utility-action ty-home-search-link" href="<%= guest ? '/demo/search' : '/app/search' %>"<% if (!guest && typeof tySection !== 'undefined' && tySection !== 'home') { %> data-bwc-search<% } %> aria-label="<%= t('nav.search') %>"><%- include('tangyou-icon', {icon:'search'}) %><span><%= t('nav.search') %></span></a>
     </div>
     <% if (tySection === 'home') { %>
     <section class="ty-shortcuts" aria-label="<%= t('ty.shortcuts') %>">

@@ -1,6 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 import { env } from "../env.js";
 import { getSettings } from "./site_settings.js";
+import { tangyouUsername } from "./tangyou_username.js";
 
 let cached: { transport: Transporter; key: string } | null = null;
 
@@ -53,6 +54,7 @@ export type SendArgs = {
 };
 
 export async function sendMail(args: SendArgs): Promise<{ ok: boolean; reason?: string }> {
+  if (env.TANGYOU_PRODUCTION && tangyouUsername(args.to)) return { ok: false, reason: "local_account" };
   const transport = await getTransport();
   const s = await getSettings();
   if (!transport || !s.mailFromAddress) {

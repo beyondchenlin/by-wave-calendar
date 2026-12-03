@@ -107,6 +107,7 @@
       <%= t("calendar.share.downloadIcs") %>
     </a>
 
+  <% if (typeof tangyouProduction === 'undefined' || !tangyouProduction) { %>
   <form method="post" action="/app/calendars/<%= calendar.id %>/share-tokens" class="flex flex-col sm:flex-row gap-2 mb-4">
     <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
     <input type="text" name="label" maxlength="100" placeholder="<%= t('calendar.share.labelPlaceholder') %>"
@@ -146,6 +147,7 @@
         </li>
       <% }) %>
     </ul>
+  <% } %>
   <% } %>
   </details>
 </section>

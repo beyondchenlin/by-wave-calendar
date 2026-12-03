@@ -1,0 +1,365 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 077
+
+name=tangyou-calendar
+db_container=tangyou-calendar-db
+role=tangyou_calendar
+base=/opt/tangyou-calendar
+state=/var/lib/tangyou-calendar
+config=/etc/tangyou-calendar
+backups=/var/backups/tangyou-calendar
+node=$base/node/bin/node
+stage=
+backup_tmp=
+rollback_pending=0
+previous=
+was_active=0
+
+fail() { printf 'tangyouctl: %s\n' "$*" >&2; exit 1; }
+(( EUID == 0 )) || fail 'Use the authorized server administrator account.'
+[[ -f "$config/bootstrap-owned" && -f "$config/app.env" ]] || fail 'Run the verified bootstrap first.'
+
+load_config() {
+    while IFS='=' read -r key value; do
+        [[ "$key" =~ ^[A-Z_][A-Z_0-9]*$ ]] || continue
+        export "$key=$value"
+    done <"$config/app.env"
+    domain=${PUBLIC_BASE_URL#https://}
+    active_db=${DATABASE_URL##*/}
+    [[ "$active_db" =~ ^tangyou_calendar(_[a-z0-9_]+)?$ ]] || fail 'Unexpected database name.'
+}
+load_config
+export PATH="$base/node/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+db() { docker exec -i --user postgres "$db_container" psql -X -v ON_ERROR_STOP=1 "$@"; }
+db_up() {
+    local attempt
+    for attempt in {1..25}; do
+        if [[ -S "$state/pg-socket/.s.PGSQL.5432" ]] &&
+            [[ "$(docker exec --user postgres "$db_container" cat /proc/1/comm 2>/dev/null || true)" == postgres ]] &&
+            db -Atq -d postgres -c 'SELECT 1' >/dev/null 2>&1; then return; fi
+        sleep 2
+    done
+    fail 'PostgreSQL did not become ready.'
+}
+wait_app() {
+    local expected=$1 attempt body
+    for attempt in {1..20}; do
+        body=$(curl --noproxy '*' -fsS --max-time 2 "http://127.0.0.1:$PORT/readyz" 2>/dev/null) || body=''
+        if [[ "$body" == "{\"status\":\"ok\",\"version\":\"$expected\"}" ]]; then
+            printf '%s\n' "$body"
+            return
+        fi
+        sleep 1
+    done
+    fail "Application health check failed for $expected."
+}
+checksum() { sha256sum -- "$1" | cut -d' ' -f1; }
+version_ok() { [[ "$1" =~ ^[0-9]+\.[0-9]+\.[0-9]+-tangyou\.[0-9]+$ ]]; }
+as_app() {
+    local dir=$1
+    shift
+    (cd -- "$dir" && runuser --preserve-environment -u "$name" -- "$@")
+}
+disk_budget() {
+    local need=$1 available
+    available=$(df -Pm "$base" | awk 'NR == 2 {print $4}')
+    (( available >= 10240 + need )) || fail 'The operation would use the reserved 10 GiB.'
+}
+set_current() {
+    ln -s -- "$1" "$stage/current.next"
+    mv -Tf -- "$stage/current.next" "$base/current"
+}
+set_database() {
+    [[ "$1" =~ ^tangyou_calendar(_[a-z0-9_]+)?$ ]] || fail 'Unexpected recovery database name.'
+    sed -E "s@^(DATABASE_URL=.*)/tangyou_calendar[^/]*\$@\1/$1@" "$config/app.env" >"$config/app.env.next"
+    mv -Tf -- "$config/app.env.next" "$config/app.env"
+    load_config
+}
+cleanup() {
+    local result=$?
+    trap - EXIT
+    set +e
+    if (( rollback_pending )); then
+        systemctl stop "$name"
+        install -m 0600 "$stage/app.env.before" "$config/app.env"
+        if [[ -n "$previous" ]]; then
+            set_current "$previous"
+            if (( was_active )); then systemctl start "$name"; fi
+        elif [[ -L "$base/current" ]]; then
+            unlink "$base/current"
+            systemctl disable "$name" "$name-backup.timer"
+            systemctl stop "$name-backup.timer"
+        fi
+        printf 'Candidate activation failed. Previous configuration was restored. Check service status.\n' >&2
+    fi
+    if [[ -n "$stage" && "$(realpath -m -- "$stage")" == "$base"/releases/.stage.* ]]; then
+        rm -rf -- "$stage"
+    fi
+    if [[ -n "$backup_tmp" && "$(realpath -m -- "$backup_tmp")" == "$backups"/.stage.* ]]; then
+        rm -rf -- "$backup_tmp"
+    fi
+    exit "$result"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+lock() {
+    exec 9>"$config/operation.lock"
+    flock -n 9 || fail 'Another Tangyou operation is running.'
+}
+make_stage() { stage=$(mktemp -d "$base/releases/.stage.XXXXXXXX"); }
+db_init() {
+    db_up
+    if [[ "$(db -Atq -d postgres -c "SELECT 1 FROM pg_roles WHERE rolname='$role'")" != 1 ]]; then
+        local secret
+        secret=$(<"$config/db-app-password")
+        [[ "$secret" =~ ^[a-f0-9]{64}$ ]] || fail 'Invalid generated database password.'
+        printf "CREATE ROLE %s LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION CONNECTION LIMIT 8 PASSWORD '%s';\n" "$role" "$secret" |
+            db -d postgres
+    fi
+    if [[ "$(db -Atq -d postgres -c "SELECT 1 FROM pg_database WHERE datname='$role'")" != 1 ]]; then
+        db -d postgres -c "CREATE DATABASE $role OWNER $role" >/dev/null
+        db -d postgres -c "REVOKE CONNECT ON DATABASE $role FROM PUBLIC" >/dev/null
+    fi
+    [[ "$(db -Atq -d postgres -c "SELECT NOT (rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls) FROM pg_roles WHERE rolname='$role'")" == t ]] ||
+        fail 'Database role is broader than the application requires.'
+}
+backup() {
+    local label=$1 stamp size destination
+    stamp=$(date -u +%Y%m%dT%H%M%SZ)-$$
+    size=$(db -d postgres -Atq -c "SELECT 1 + (pg_database_size('$active_db') / 1048576)")
+    disk_budget "$(( 2 * size + 64 ))"
+    destination="$backups/$label-$stamp.tar"
+    backup_tmp=$(mktemp -d "$backups/.stage.XXXXXXXX")
+    docker exec --user postgres "$db_container" pg_dump --format=custom --no-owner --no-privileges \
+        --dbname="$active_db" >"$backup_tmp/database.dump"
+    tar -cf "$backup_tmp/assets.tar" -C "$state" data uploads
+    printf '%s\n' "$(basename -- "$(readlink -e "$base/current")")" >"$backup_tmp/version"
+    (cd "$backup_tmp" && sha256sum database.dump assets.tar version >SHA256SUMS)
+    tar -cf "$backup_tmp/bundle.tar" -C "$backup_tmp" database.dump assets.tar version SHA256SUMS
+    mv -T -- "$backup_tmp/bundle.tar" "$destination"
+    printf '%s\n' "$destination"
+}
+initial_admin() {
+    local dir=$1 handoff=$config/initial-admin email=admin@tangyou.invalid secret
+    if [[ "$(db -Atq -d "$active_db" -c "SELECT 1 FROM users WHERE email='$email' AND is_admin")" == 1 ]]; then
+        return
+    fi
+    if [[ ! -f "$handoff" ]]; then
+        printf 'Email: %s\nPassword: Ty1-%s\n' "$email" "$(openssl rand -hex 24)" >"$handoff"
+    fi
+    secret=$(sed -n 's/^Password: //p' "$handoff")
+    printf '%s\n' "$secret" | ADMIN_EMAIL="$email" as_app "$dir" "$node" dist/scripts/create-admin.js --create-only
+}
+prepare_activation() {
+    previous=$(readlink -e "$base/current" || true)
+    if [[ -n "$previous" ]]; then
+        [[ "$previous" == "$base/releases/"* ]] || fail 'Unexpected active release path.'
+        systemctl is-active --quiet "$name" && was_active=1
+    fi
+    cp -p -- "$config/app.env" "$stage/app.env.before"
+    rollback_pending=1
+    systemctl stop "$name"
+}
+activate() {
+    set_current "$1"
+    systemctl reset-failed "$name" || true
+    systemctl start "$name"
+    wait_app "$(basename -- "$1")"
+    systemctl enable "$name"
+    systemctl enable --now "$name-backup.timer"
+    rollback_pending=0
+}
+deploy() {
+    local archive=$1 file version sig_sha sha destination payload bytes schema_path
+    archive=$(realpath -e -- "$archive")
+    file=$(basename -- "$archive")
+    version=${file#tangyou-}
+    version=${version%.tar.gz}
+    [[ "$file" == "tangyou-$version.tar.gz" ]] && version_ok "$version" || fail 'Unexpected release filename.'
+    [[ -f "$archive" && -f "$archive.sig" && -f "$archive.sha256" ]] || fail 'Archive, signature and digest file are required.'
+    bytes=$(stat -c '%s' -- "$archive")
+    (( bytes > 0 && bytes <= 67108864 )) || fail 'Unexpected archive size.'
+    disk_budget 768
+    make_stage
+    cp -- "$archive" "$stage/release"
+    cp -- "$archive.sig" "$stage/release.sig"
+    [[ "$(stat -c '%s' -- "$stage/release.sig")" == 64 ]] || fail 'Unexpected signature size.'
+    sha=$(checksum "$stage/release")
+    read -r sig_sha _ <"$archive.sha256"
+    [[ "$sha" == "$sig_sha" ]] || fail 'SHA-256 mismatch.'
+    openssl pkeyutl -verify -pubin -inkey "$config/signing-public.pem" -rawin \
+        -in "$stage/release" -sigfile "$stage/release.sig" >/dev/null || fail 'Release signature rejected.'
+    destination="$base/releases/$version"
+    if [[ -d "$destination" ]]; then
+        [[ "$(<"$destination/.archive.sha256")" == "$sha" ]] || fail 'Release ID was already used for a different archive.'
+    else
+        payload="$stage/payload"
+        install -d -m 0755 "$payload"
+        (umask 022; tar --extract --gzip --file "$stage/release" --no-same-owner --no-same-permissions --directory "$payload")
+        [[ -z "$(find "$payload" ! -type f ! -type d -print -quit)" ]] || fail 'Unexpected special file in release.'
+        [[ "$(cd "$payload" && "$node" -p 'require("./package.json").version')" == "$version" ]] ||
+            fail 'Signed package version and filename differ.'
+        [[ -s "$payload/src/public/_built/calendar-app.js" && -s "$payload/asset-version.txt" ]] ||
+            fail 'Production assets are missing.'
+        printf '%s\n' "$sha" >"$payload/.archive.sha256"
+        (
+            cd "$payload"
+            find drizzle/migrations -type f -name '*.sql' -print0 | sort -z | xargs -0 sha256sum
+            sha256sum drizzle/migrations/meta/_journal.json dist/src/lib/data_migrations.js
+        ) | sha256sum | cut -d' ' -f1 >"$payload/.schema.sha256"
+        chmod 0755 "$stage"
+        install -d -m 0700 -o "$name" -g "$name" "$stage/npm-cache"
+        install -d -m 0755 -o "$name" -g "$name" "$payload/node_modules"
+        chown "$name:$name" "$payload"
+        as_app "$payload" "$base/node/bin/npm" ci --omit=dev --ignore-scripts --no-audit --no-fund \
+            --cache "$stage/npm-cache" --fetch-retries=2
+        as_app "$payload" "$node" --input-type=module -e 'import sharp from "sharp"; console.log("sharp", sharp.versions.sharp)'
+        chown -R root:root "$payload"
+        chmod -R a+rX,go-w "$payload"
+        ln -s -- "$state/data" "$payload/data"
+        ln -s -- "$state/uploads" "$payload/src/public/uploads"
+        mv -T -- "$payload" "$destination"
+    fi
+    if [[ "$(readlink -e "$base/current" || true)" == "$destination" ]]; then
+        systemctl start "$name"
+        wait_app "$version"
+        return
+    fi
+    db_up
+    prepare_activation
+    if [[ -n "$previous" ]]; then
+        backup before-upgrade
+        if ! cmp -s "$previous/.schema.sha256" "$destination/.schema.sha256"; then
+            schema_path="tangyou_calendar_$(date -u +%Y%m%d%H%M%S)_$$"
+            local db_mib
+            db_mib=$(db -d postgres -Atq -c "SELECT 1 + (pg_database_size('$active_db') / 1048576)")
+            disk_budget "$(( db_mib + 128 ))"
+            db -d postgres -c "CREATE DATABASE $schema_path TEMPLATE $active_db OWNER $role" >/dev/null
+            db -d postgres -c "REVOKE CONNECT ON DATABASE $schema_path FROM PUBLIC" >/dev/null
+            set_database "$schema_path"
+        fi
+    fi
+    as_app "$destination" "$node" dist/scripts/migrate.js --strict
+    if [[ -z "$previous" ]]; then initial_admin "$destination"; fi
+    activate "$destination"
+}
+rollback() {
+    local version=$1 destination
+    version_ok "$version" || fail 'Invalid release version.'
+    destination="$base/releases/$version"
+    [[ -d "$destination" && ! -L "$destination" && -f "$destination/.archive.sha256" ]] ||
+        fail 'Verified release was not installed.'
+    cmp -s "$base/current/.schema.sha256" "$destination/.schema.sha256" ||
+        fail 'Database migrations differ. Validate a backup with the required schema in a recovery database.'
+    if [[ "$(readlink -e "$base/current")" == "$destination" ]]; then
+        wait_app "$version"
+        return
+    fi
+    make_stage
+    prepare_activation
+    backup before-rollback
+    activate "$destination"
+}
+restore() {
+    local bundle work target size expected
+    bundle=$(realpath -e -- "$1")
+    [[ -f "$bundle" && ! -L "$1" ]] || fail 'A regular backup file is required.'
+    size=$(stat -c '%s' -- "$bundle")
+    disk_budget "$(( size / 1048576 * 5 + 128 ))"
+    target="tangyou_calendar_restore_$(date -u +%Y%m%d%H%M%S)_$$"
+    install -d -m 0700 "$backups/recovery"
+    work=$(mktemp -d "$backups/recovery/$target.XXXXXXXX")
+    expected=$(printf '%s\n' SHA256SUMS assets.tar database.dump version)
+    [[ "$(tar -tf "$bundle" | LC_ALL=C sort)" == "$expected" ]] || fail 'Unexpected backup contents.'
+    tar -xf "$bundle" -C "$work" --no-same-owner --no-same-permissions
+    [[ -z "$(find "$work" ! -type f ! -type d -print -quit)" ]] || fail 'Unexpected special file in backup.'
+    (cd "$work" && sha256sum database.dump assets.tar version | cmp -s - SHA256SUMS) || fail 'Backup checksums differ.'
+    db -d postgres -c "CREATE DATABASE $target OWNER $role" >/dev/null
+    db -d postgres -c "REVOKE CONNECT ON DATABASE $target FROM PUBLIC" >/dev/null
+    docker exec -i --user postgres "$db_container" pg_restore --exit-on-error --single-transaction \
+        --no-owner --no-privileges --role="$role" --dbname="$target" <"$work/database.dump"
+    db -d "$target" -c 'SELECT (SELECT count(*) FROM users) AS users, (SELECT count(*) FROM events) AS events'
+    printf '%s\n' "$target" >"$work/database-name"
+    printf 'Recovery database: %s\nRecovery files: %s\n' "$target" "$work"
+}
+account() {
+    local mode=$1 email=$2 pass confirm
+    [[ "$mode" == user || "$mode" == admin ]] || fail 'Use account user or account admin.'
+    [[ -t 0 ]] || fail 'A terminal is required for password input.'
+    read -rsp 'Password: ' pass
+    echo
+    read -rsp 'Repeat password: ' confirm
+    echo
+    [[ "$pass" == "$confirm" ]] || fail 'Passwords differ.'
+    local -a flags=(--create-only)
+    if [[ "$mode" == user ]]; then flags+=(--ordinary-user); fi
+    printf '%s\n' "$pass" | ADMIN_EMAIL="$email" as_app "$base/current" "$node" dist/scripts/create-admin.js "${flags[@]}"
+}
+proxy() {
+    local mode=$1 target="$www_nginx/$name.conf" action='return 404;'
+    if [[ -e "$target" ]]; then
+        [[ ! -L "$target" ]] && grep -Fxq '# tangyou-calendar managed site' "$target" ||
+            fail 'An unrelated Nginx configuration already exists.'
+    fi
+    make_stage
+    if [[ -f "$target" ]]; then cp -p -- "$target" "$stage/nginx.before"; fi
+    if [[ "$mode" == tls ]]; then
+        wait_app "$(basename -- "$(readlink -e "$base/current")")"
+        [[ -s "/etc/letsencrypt/live/$domain/fullchain.pem" ]] || fail 'The site certificate is missing.'
+        action='return 308 https://$host$request_uri;'
+    elif [[ -f "$target" ]] && grep -Fq 'listen 443 ssl' "$target"; then
+        fail 'A TLS site is already active.'
+    fi
+    local templates=$base/current/deploy/tangyou
+    sed -e "s/@DOMAIN@/$domain/g" -e "s~@HTTP_ACTION@~$action~" "$templates/nginx-http.conf" >"$stage/nginx.conf"
+    if [[ "$mode" == tls ]]; then
+        sed -e "s/@DOMAIN@/$domain/g" -e "s/@PORT@/$PORT/g" "$templates/nginx-https.conf" >>"$stage/nginx.conf"
+    fi
+    install -m 0644 "$stage/nginx.conf" "$target"
+    if ! nginx -t || ! systemctl reload nginx; then
+        if [[ -f "$stage/nginx.before" ]]; then
+            install -m 0644 "$stage/nginx.before" "$target"
+        else
+            unlink "$target"
+        fi
+        nginx -t && systemctl reload nginx
+        fail 'Nginx rejected the candidate configuration.'
+    fi
+}
+
+command=${1:-status}
+shift || true
+www_nginx=/www/server/panel/vhost/nginx
+case "$command" in
+    status)
+        systemctl is-active "$name" || true
+        systemctl is-enabled "$name" || true
+        curl --noproxy '*' -fsS --max-time 3 "http://127.0.0.1:$PORT/readyz" && echo
+        docker exec --user postgres "$db_container" pg_isready -d "$active_db"
+        ;;
+    logs) journalctl --namespace="$name" -u "$name" -u "$name-backup" -n 100 --no-pager ;;
+    resources)
+        free -m
+        df -h "$base"
+        systemctl show "$name" -p MemoryCurrent -p MemoryPeak -p CPUUsageNSec -p TasksCurrent
+        docker stats --no-stream --format '{{.Name}} {{.CPUPerc}} {{.MemUsage}}' "$db_container"
+        db -Atq -d postgres -c "SELECT count(*) FROM pg_stat_activity WHERE datname='$active_db'"
+        ;;
+    start|stop|restart) lock; systemctl "$command" "$name" ;;
+    db-init) lock; db_init ;;
+    account) lock; account "${1:?mode required}" "${2:?email required}" ;;
+    deploy) lock; deploy "${1:?signed archive required}" ;;
+    rollback) lock; rollback "${1:?version required}" ;;
+    backup)
+        lock
+        backup daily
+        find "$backups" -maxdepth 1 -type f -name 'daily-20*T*Z-*.tar' -mtime +6 -delete
+        ;;
+    restore) lock; restore "${1:?backup path required}" ;;
+    proxy-http) lock; proxy http ;;
+    proxy-tls) lock; proxy tls ;;
+    *) fail 'Use status, start, stop, restart, logs, resources, account, backup, restore, deploy or rollback.' ;;
+esac

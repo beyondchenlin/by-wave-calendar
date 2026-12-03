@@ -1,4 +1,5 @@
 import { eq } from "drizzle-orm";
+import { warnOperationFailed } from "./operation_log.js";
 import { db, schema } from "../db/client.js";
 import { createNotification } from "./notifications.js";
 import { translate, isValidLocale, type LocaleCode } from "./i18n.js";
@@ -98,6 +99,6 @@ export async function notifySecurityEvent(
       push: { actionLabel: translate(locale, "notif.push.view") },
     });
   } catch (err) {
-    console.warn("[security-inbox] mirror failed:", (err as Error).message);
+    warnOperationFailed("[security-inbox] mirror failed", err);
   }
 }

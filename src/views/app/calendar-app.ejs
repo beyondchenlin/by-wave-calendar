@@ -2,7 +2,8 @@
   // The body is rendered before layout.ejs, so its local tySection is unavailable.
   // Resolve the same shell condition from the real server view locals.
   const tyCalendarPath = typeof currentPath === 'string' ? currentPath.split('?')[0] : '';
-  const tyCalendarShell = Boolean(typeof currentUser !== 'undefined' && currentUser && (tyCalendarPath === '/app' || tyCalendarPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
+  const guestCalendar = typeof guestSection !== 'undefined' && guestSection === 'calendar';
+  const tyCalendarShell = guestCalendar || Boolean(typeof currentUser !== 'undefined' && currentUser && (tyCalendarPath === '/app' || tyCalendarPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
   const tyQuickAddLabel = t(tyCalendarShell ? 'ty.quickAddPlaceholder' : 'app.event.nlPlaceholder');
 %>
 <%# toastui 样式表已移到 layout 的 head（仅 appShell 时输出）：
@@ -52,17 +53,13 @@
       <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
       <span><%= t("app.toolbar.newEvent") %></span>
     </button>
-  </header>
-
-  <!-- Mobile FAB: one-thumb reach for creating events. Hidden on
-       sm+ where the toolbar's text button is already visible. The
-       click handler is shared with #btn-new-event (calendar-app.js
-       binds the same handler to both ids). -->
-  <button type="button" id="btn-new-event-fab"
+    <!-- Keep the mobile create action next to the date, clear of the grid. -->
+    <button type="button" id="btn-new-event-fab"
           class="sm:hidden fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full bg-brand-500 text-white shadow-lg shadow-brand-500/25 flex items-center justify-center hover:bg-brand-600 active:scale-95 transition-transform"
           aria-label="<%= t("app.toolbar.newEvent") %>">
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-  </button>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+  </header>
 
   <!-- Floating shortcuts hint -->
   <button type="button" id="btn-shortcuts" class="hidden lg:inline-flex fixed bottom-4 right-4 z-30 items-center justify-center h-9 w-9 rounded-full border border-slate-200 bg-white text-slate-500 shadow-sm hover:bg-slate-50 hover:text-brand-600" aria-label="<%= t("app.shortcuts.title") %>" title="<%= t("app.shortcuts.titleHint") %>">
@@ -170,7 +167,7 @@
         <a href="/app/booking-links" class="block py-1.5 hover:text-slate-700"><%= t("app.sidebar.bookingLinks") %></a>
         <a href="/app/shopping-lists" class="block py-1.5 hover:text-slate-700"><%= t("app.sidebar.shoppingLists") %></a>
         <a href="/app/settings" class="block py-1.5 hover:text-slate-700"><%= t("app.sidebar.accountSettings") %></a>
-        <% if (user.isAdmin) { %>
+        <% if (user && user.isAdmin) { %>
           <a href="/admin" class="block py-1.5 text-amber-700 hover:text-amber-900"><%= t("app.sidebar.admin") %></a>
         <% } %>
       </div>
@@ -791,6 +788,7 @@
           </div>
         </form>
       </section>
+      <% if (typeof tangyouProduction === 'undefined' || !tangyouProduction) { %>
       <section>
         <h4 class="text-sm font-semibold text-slate-800 mb-3"><%= t("app.calMenu.subscribeLinks") %></h4>
         <form id="form-new-share-token" class="flex gap-2 mb-3">
@@ -800,6 +798,7 @@
         </form>
         <ul id="share-tokens-list" class="space-y-2 text-sm"></ul>
       </section>
+      <% } %>
       <section>
         <h4 class="text-sm font-semibold text-slate-800 mb-3"><%= t("app.calMenu.actions") %></h4>
         <div class="flex flex-wrap gap-2">
@@ -812,7 +811,8 @@
 
 <script nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>">
   window.__bwc = <%- jsonForScript({
-    userId: user.id,
+    userId: user ? user.id : null,
+    demo: guestCalendar ? demoData : undefined,
     calendars: calendars.map(c => ({
       id: c.id,
       name: c.name,
@@ -878,6 +878,6 @@
 <script src="/static/lib/nl-parse.js?v=<%= calV %>" defer></script>
 <!-- Offline event store (IndexedDB cache + outbox queue) must load BEFORE
      calendar-app.js so window.bwcStore exists when loadEvents() runs. -->
-<script src="<%= calJs %>/event-store.js?v=<%= calV %>" defer></script>
+<% if (!guestCalendar) { %><script src="<%= calJs %>/event-store.js?v=<%= calV %>" defer></script><% } %>
 <script src="<%= calJs %>/tangyou-dates.js?v=<%= calV %>" defer></script>
 <script src="<%= calJs %>/calendar-app.js?v=<%= calV %>" defer></script>

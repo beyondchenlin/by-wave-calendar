@@ -1,10 +1,12 @@
 <%
   const tyPath = typeof currentPath === 'string' ? currentPath.split('?')[0] : '';
-  const tyShell = Boolean(typeof currentUser !== 'undefined' && currentUser && (tyPath === '/app' || tyPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
-  const tySection = tyPath === '/app/home' ? 'home' : (tyPath === '/app' || tyPath.startsWith('/app/calendars')) ? 'calendar' : tyPath.startsWith('/app/notifications') ? 'notifications' : 'profile';
+  const tyGuest = typeof guestSection === 'string' && !!guestSection;
+  const tyShell = tyGuest || Boolean(typeof currentUser !== 'undefined' && currentUser && (tyPath === '/app' || tyPath.startsWith('/app/')) && !(typeof bareLayout !== 'undefined' && bareLayout));
+  const tySection = tyGuest ? guestSection : tyPath === '/app/home' ? 'home' : (tyPath === '/app' || tyPath.startsWith('/app/calendars')) ? 'calendar' : tyPath.startsWith('/app/notifications') ? 'notifications' : 'profile';
   const rawSiteName = (typeof siteName !== 'undefined' && siteName) ? String(siteName).trim() : '';
   const hasCustomSiteName = Boolean(rawSiteName && rawSiteName !== 'ByWave-Calendar');
-  const displaySiteName = tyShell
+  const tyInstallBrand = typeof tangyouProduction !== 'undefined' && tangyouProduction;
+  const displaySiteName = tyShell || tyInstallBrand
     ? (hasCustomSiteName ? rawSiteName : t('ty.brand'))
     : (rawSiteName || 'ByWave-Calendar');
   const hasCustomLogo = Boolean(typeof siteLogoUrl !== 'undefined' && siteLogoUrl);
@@ -83,9 +85,11 @@
     <meta name="twitter:title" content="<%= title %> · <%= displaySiteName %>" />
     <meta name="twitter:description" content="<%= metaDesc %>" />
     <% const v = typeof assetVersion !== 'undefined' ? assetVersion : '1'; %>
-    <link rel="icon" type="image/svg+xml" href="<%= hasCustomLogo ? siteLogoUrl : (tyShell ? '/static/tangyou-favicon.svg?v=' + encodeURIComponent(v) : '/static/favicon.svg?v=' + encodeURIComponent(v)) %>" />
+    <link rel="icon" type="image/svg+xml" href="<%= hasCustomLogo ? siteLogoUrl : ((tyShell || tyInstallBrand) ? '/static/tangyou-favicon.svg?v=' + encodeURIComponent(v) : '/static/favicon.svg?v=' + encodeURIComponent(v)) %>" />
     <% if (hasCustomLogo) { %>
     <link rel="apple-touch-icon" href="<%= siteLogoUrl %>" />
+    <% } else if (tyInstallBrand) { %>
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/icons/tangyou-180.png?v=<%= encodeURIComponent(v) %>" />
     <% } else { %>
     <%# Default icon in the three sizes iOS asks for (180 current phones,
         167 iPad, 152 older iPads) so no device has to upscale a favicon. %>
@@ -310,7 +314,7 @@
       <div class="bwc-boot-splash__logo">
         <% if (hasCustomLogo) { %>
           <img src="<%= siteLogoUrl %>" alt="" />
-        <% } else if (tyShell) { %>
+        <% } else if (tyShell || tyInstallBrand) { %>
           <span class="bwc-boot-splash__ty-mark" aria-hidden="true"><%- include('partials/tangyou-icon', { icon: 'leaf' }) %></span>
         <% } else { %>
           <%- include('partials/default-brand') %>
@@ -370,9 +374,9 @@
           <% if (typeof siteLogoUrl !== 'undefined' && siteLogoUrl) { %>
             <img src="<%= siteLogoUrl %>" alt="" class="h-9 w-9 rounded-xl object-cover ring-1 ring-slate-200" />
           <% } else { %>
-            <img src="/static/brand/logo-small.svg?v=<%= v %>" alt="" width="36" height="36" class="h-9 w-9" />
+            <img src="<%= tyInstallBrand ? '/static/tangyou-favicon.svg' : '/static/brand/logo-small.svg' %>?v=<%= v %>" alt="" width="36" height="36" class="h-9 w-9" />
           <% } %>
-          <span class="text-base font-semibold text-slate-900"><%= (typeof siteName !== 'undefined' && siteName) ? siteName : 'ByWave-Calendar' %></span>
+          <span class="text-base font-semibold text-slate-900"><%= displaySiteName %></span>
         </div>
         <%- include('partials/flash', { flash: flash }) %>
         <%- body %>
@@ -382,9 +386,9 @@
       </div>
     <% } else { %>
     <% if (tyShell) { %>
-      <%- include('partials/tangyou-header', {tySection:tySection}) %>
+      <%- include('partials/tangyou-header', {tySection:tySection, tyGuest:tyGuest}) %>
     <% } else { %>
-    <%- include('partials/nav', { user: user, siteName: typeof siteName !== 'undefined' ? siteName : 'ByWave-Calendar', siteLogoUrl: typeof siteLogoUrl !== 'undefined' ? siteLogoUrl : null }) %>
+    <%- include('partials/nav', { user, siteName: displaySiteName, siteLogoUrl: hasCustomLogo ? siteLogoUrl : (tyInstallBrand ? '/static/tangyou-favicon.svg?v=' + encodeURIComponent(v) : null) }) %>
     <% } %>
     <% if (typeof appShell !== 'undefined' && appShell) { %>
       <main class="flex-1 min-h-0 flex flex-col">
@@ -393,14 +397,16 @@
     <% } else { %>
       <main class="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
         <%- include('partials/flash', { flash: flash }) %>
-        <%- include('partials/banners') %>
+        <%- include('partials/banners', {installName:displaySiteName}) %>
         <%- body %>
       </main>
       <footer class="mt-16 border-t border-slate-200 bg-white<%= tyShell ? ' ty-app-footer' : '' %>">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6 text-sm text-slate-500 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div class="flex items-center gap-3 flex-wrap">
             <span>© <%= displaySiteName %> · <%= t("footer.copyrightSeparator") %></span>
-            <a href="https://github.com/wuha-like-sleep/by-wave-calendar" target="_blank" rel="noopener"
+            <% const sourceRepo = typeof tangyouProduction !== 'undefined' && tangyouProduction
+              ? 'https://github.com/beyondchenlin/by-wave-calendar' : 'https://github.com/wuha-like-sleep/by-wave-calendar'; %>
+            <a href="<%= sourceRepo %>" target="_blank" rel="noopener"
                class="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 underline decoration-slate-300 underline-offset-4 hover:decoration-slate-500 transition-colors">
               <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.387.6.113.82-.26.82-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.305-5.467-1.334-5.467-5.93 0-1.31.468-2.382 1.235-3.222-.135-.303-.54-1.524.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.4 3-.405 1.02.005 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.652.24 2.873.12 3.176.765.84 1.23 1.912 1.23 3.222 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .32.21.694.825.577C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12z"/></svg>
               <%= t("footer.ourOpenSource") %>
@@ -408,14 +414,16 @@
           </div>
           <div class="flex flex-wrap gap-3 text-xs text-slate-400 items-center">
             <a href="/" class="bwc-tap hover:text-slate-700"><%= t("footer.linkHome") %></a>
-            <a href="/download" class="bwc-tap hover:text-slate-700"><%= t("footer.linkDownload") %></a>
+            <% if (typeof tangyouProduction === 'undefined' || !tangyouProduction) { %>
+              <a href="/download" class="bwc-tap hover:text-slate-700"><%= t("footer.linkDownload") %></a>
+            <% } %>
             <a href="/about" class="bwc-tap hover:text-slate-700"><%= t("footer.linkAbout") %></a>
             <a href="/privacy" class="bwc-tap hover:text-slate-700"><%= t("footer.linkPrivacy") %></a>
             <a href="/data-processing" class="bwc-tap hover:text-slate-700"><%= t("footer.linkDataProcessing") %></a>
             <a href="/terms" class="bwc-tap hover:text-slate-700"><%= t("footer.linkTerms") %></a>
             <a href="/support" class="bwc-tap hover:text-slate-700"><%= t("footer.linkSupport") %></a>
             <a href="/open-source" class="bwc-tap hover:text-slate-700"><%= t("footer.linkOpenSource") %></a>
-            <a href="https://github.com/wuha-like-sleep/by-wave-calendar" target="_blank" rel="noopener" class="bwc-tap hover:text-slate-700"><%= t("footer.linkSource") %></a>
+            <a href="<%= sourceRepo %>" target="_blank" rel="noopener" class="bwc-tap hover:text-slate-700"><%= t("footer.linkSource") %></a>
             <% if (typeof icpNumber !== 'undefined' && icpNumber) { %>
               <span class="text-slate-300">·</span>
               <a href="<%= icpUrl %>" target="_blank" rel="noopener" class="bwc-tap hover:text-slate-700"><%= icpNumber %></a>
@@ -434,7 +442,7 @@
       </div>
     <% } %>
     <% } %>
-    <% if (tyShell) { %><%- include('partials/tangyou-bottom-nav', {tySection:tySection}) %><% } %>
+    <% if (tyShell) { %><%- include('partials/tangyou-bottom-nav', {tySection:tySection, tyGuest:tyGuest}) %><% } %>
     <div id="toast-root" class="fixed inset-x-0 bottom-4 z-50 flex flex-col items-center gap-2 px-4 sm:items-end sm:right-4 sm:left-auto pointer-events-none"></div>
 
     <!-- Cmd+K command palette — available on every page so users can jump

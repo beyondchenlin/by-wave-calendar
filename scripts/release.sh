@@ -4,6 +4,11 @@
 
 set -euo pipefail
 
+if [[ "${BWC_LEGACY_RELEASE:-}" != 1 ]]; then
+  echo '糖友日历使用 scripts/tangyou-release.mjs 和 deploy/tangyou。旧版发布需显式设置 BWC_LEGACY_RELEASE=1。' >&2
+  exit 1
+fi
+
 cd "$(dirname "$0")/.."
 
 VERSION=$(node -p "require('./package.json').version")

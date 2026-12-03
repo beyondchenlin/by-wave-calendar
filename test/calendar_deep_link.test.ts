@@ -50,6 +50,7 @@ function mount(options: {
   event?: EventRow;
   fresh?: EventRow;
   modalOpen?: boolean;
+  demo?: object;
 } = {}) {
   const event = options.event ?? occurrence;
   const params = new URLSearchParams({
@@ -77,6 +78,8 @@ function mount(options: {
   // Execute the shipped link/editor functions and the real form-identity
   // setup. Only unrelated form rendering and network transport are replaced.
   page.window.eval(
+    (options.demo ? readFileSync(new URL("../src/public/tangyou-dates.js", import.meta.url), "utf8") : "") +
+    "const demo = " + JSON.stringify(options.demo ?? null) + ";\n" +
     'const $ = selector => document.querySelector(selector);\n' +
     'const fetchOpts = (extra = {}) => Object.assign({credentials:"same-origin",headers:{"X-CSRF-Token":"test","X-BWC-Account":"account-1"}},extra);\n' +
     dateHelpers + occurrenceRef + modalIdentity + "window.recordPayload(payload);\n}\n" +
@@ -89,6 +92,21 @@ function mount(options: {
 }
 
 describe("home event deep links preserve the verified occurrence", () => {
+  it("opens only published guest occurrences in the shared modal without requesting private events", async () => {
+    const start = Date.parse(occurrence.startsAt);
+    const demo = { calendars: [{ id: "demo-calendar", timezone: "Asia/Shanghai" }],
+      series: [{ id: "morning", summary: "晨间生活记录", starts: [start], duration: 600000 }] };
+    for (const time of [start, start + 1]) {
+      const link = mount({ demo, params: { event: "morning~" + time, cal: undefined,
+        occurrenceStart: undefined, occurrenceEnd: undefined } });
+      await link.done;
+      expect(link.fetcher).not.toHaveBeenCalled();
+      expect(link.opened).toHaveLength(time === start ? 1 : 0);
+      if (time === start) expect(link.opened[0]).toMatchObject({
+        calendarId: "demo-calendar", summary: "晨间生活记录", startsAt: occurrence.startsAt,
+      });
+    }
+  });
   it("keeps existing notification links and consumes only their own parameters", async () => {
     const m = mount({ params: { occurrenceStart: undefined, occurrenceEnd: undefined } });
     await m.done;
@@ -200,7 +218,7 @@ describe("home event deep links preserve the verified occurrence", () => {
       "const page=new JSDOM('<!doctype html><body><form id=\"form-event\"><input name=\"id\"></form></body>',{url:'https://calendar.test/app?'+p,runScripts:'outside-only'});",
       "const w=page.window;let opened;w.recordPayload=value=>{opened=value;};",
       "w.fetch=async url=>({ok:true,json:async()=>url.startsWith('/api/events?')?{calendars:[{id:'c'}],events:[e]}:[{...e,startsAt:'2026-11-01T00:00:00.000Z'}]});",
-      "w.eval('const $=selector=>document.querySelector(selector);const fetchOpts=(x={})=>x;\\n'+helpers+ref+identity+'window.recordPayload(payload);\\n}\\n'+existing+'\\nwindow.linkDone = '+deep);",
+      "w.eval('const demo=null;const $=selector=>document.querySelector(selector);const fetchOpts=(x={})=>x;\\n'+helpers+ref+identity+'window.recordPayload(payload);\\n}\\n'+existing+'\\nwindow.linkDone = '+deep);",
       "w.linkDone.then(()=>{if(!opened)throw Error('Editor did not open');const start=new Date(opened.startsAt),end=new Date(opened.endsAt);",
       "process.stdout.write(JSON.stringify({startDay:start.getDate(),startHour:start.getHours(),endDay:end.getDate(),endHour:end.getHours(),offset:start.getTimezoneOffset(),identity:w.document.getElementById('form-event').dataset.recurrenceId}));page.window.close();}).catch(error=>{page.window.close();console.error(error);process.exitCode=1;});",
     ].join("\n");

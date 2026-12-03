@@ -1,4 +1,6 @@
-<% const tyCreateHref = canCreatePlan ? '/app?new=1' : '/app/calendars'; %>
+<% const guest = typeof guestSection !== 'undefined' && guestSection === 'home';
+   const tyCreateHref = guest ? '/login?return_to=%2Fapp%2Fcalendars' : canCreatePlan ? '/app?new=1' : '/app/calendars';
+   const tyCalendarHref = guest ? '/demo/calendar' : '/app'; %>
 <div id="tangyou-home" class="ty-page ty-home" data-can-create="<%= canCreatePlan ? 'true' : 'false' %>" data-locale="<%= typeof currentLocale !== 'undefined' ? currentLocale : 'zh-CN' %>" aria-busy="true">
   <div class="ty-home-top">
     <section class="ty-home-greeting" aria-labelledby="ty-home-heading">
@@ -6,7 +8,7 @@
       <h1 id="ty-home-heading"><%= t('ty.loading') %></h1>
     </section>
     <div class="ty-home-top-actions">
-      <form id="ty-search-form" class="ty-home-search" action="/app/search" method="get" role="search">
+      <form id="ty-search-form" class="ty-home-search" action="<%= guest ? '/demo/search' : '/app/search' %>" method="get" role="search">
         <%- include('../partials/tangyou-icon', {icon:'search'}) %>
         <label class="ty-sr-only" for="ty-search-input"><%= t('ty.searchSchedules') %></label>
         <input id="ty-search-input" name="q" type="search" placeholder="<%= t('ty.searchPlaceholder') %>" autocomplete="off" maxlength="200" />
@@ -32,7 +34,7 @@
           </div>
           <p id="ty-next-note" class="ty-next-note"></p>
           <div class="ty-next-actions">
-            <a id="ty-next-open" class="ty-button ty-next-open" href="/app"><%= t('ty.viewEdit') %></a>
+            <a id="ty-next-open" class="ty-button ty-next-open" href="<%= tyCalendarHref %>"><%= t(guest ? 'ty.viewOnly' : 'ty.viewEdit') %></a>
             <button id="ty-next-day" class="ty-button ty-next-day" type="button" hidden><%= t('ty.viewThatDay') %></button>
           </div>
         </div>
@@ -66,8 +68,8 @@
           <%- include('../partials/tangyou-icon', {icon:'plus'}) %><span data-ty-new-label><%= t(canCreatePlan ? 'ty.addOne' : 'ty.createCalendar') %></span>
         </a>
         <ul id="ty-event-list" class="ty-event-list" aria-label="<%= t('ty.agenda') %>"></ul>
-        <a class="ty-text-link ty-full-calendar" href="/app" id="ty-calendar-link"><%= t('ty.fullCalendar') %><%- include('../partials/tangyou-icon', {icon:'right'}) %></a>
-        <noscript><p class="ty-muted"><%= t('ty.noScript') %></p><a class="ty-button" href="/app"><%= t('ty.fullCalendar') %></a></noscript>
+        <a class="ty-text-link ty-full-calendar" href="<%= tyCalendarHref %>" id="ty-calendar-link"><%= t('ty.fullCalendar') %><%- include('../partials/tangyou-icon', {icon:'right'}) %></a>
+        <noscript><p class="ty-muted"><%= t('ty.noScript') %></p><a class="ty-button" href="<%= tyCalendarHref %>"><%= t('ty.fullCalendar') %></a></noscript>
       </section>
       <section class="ty-card ty-month" aria-labelledby="ty-month-heading">
         <h2 id="ty-month-heading" class="ty-sr-only"><%= t('ty.monthCalendar') %></h2>
@@ -112,24 +114,9 @@
 
     <div class="ty-modal-body">
       <div id="ty-ev-view" class="ty-ev-view" hidden>
-        <div id="ty-ev-hero" class="ty-ev-hero">
-          <div id="ty-ev-summary" class="ty-ev-summary"></div>
-          <div id="ty-ev-time" class="ty-ev-time"></div>
-          <div id="ty-ev-badges" class="ty-ev-badges" hidden></div>
-        </div>
-        <div class="ty-ev-meta-list">
-          <div id="ty-ev-cal-row" class="ty-ev-meta-row" hidden>
-            <span id="ty-ev-cal-dot" class="ty-ev-cal-dot"></span>
-            <span id="ty-ev-cal-name"></span>
-          </div>
-          <div id="ty-ev-loc-row" class="ty-ev-meta-row" hidden>
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="ty-ev-loc-text"></span>
-          </div>
-          <div id="ty-ev-notes-row" class="ty-ev-notes" hidden></div>
-        </div>
+        <%- include('../partials/tangyou-event-details') %>
         <div class="ty-ev-view-footer">
-          <a id="ty-ev-open-cal" class="ty-ev-cal-link" href="/app">
+          <a id="ty-ev-open-cal" class="ty-ev-cal-link" href="<%= tyCalendarHref %>">
             <span><%= t('ty.fullCalendar') %></span>
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
           </a>
@@ -208,6 +195,7 @@
     </div>
   </div>
 </div>
+<% if (guest) { %><script type="application/json" id="ty-demo-data" nonce="<%= cspNonce %>"><%- jsonForScript(demoData) %></script><% } %>
 <script type="application/json" id="ty-home-strings" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(homeStrings) : JSON.stringify(homeStrings).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
 <script type="application/json" id="ty-owned-calendar-ids" nonce="<%= typeof cspNonce !== 'undefined' ? cspNonce : '' %>"><%- typeof jsonForScript !== 'undefined' ? jsonForScript(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []) : JSON.stringify(typeof ownedCalendarIds !== 'undefined' ? ownedCalendarIds : []).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026') %></script>
 <script src="<%= typeof jsBasePath !== 'undefined' ? jsBasePath : '/static' %>/tangyou-dates.js?v=<%= typeof assetVersion !== 'undefined' ? assetVersion : '1' %>" defer></script>

@@ -14,7 +14,7 @@ import { loadSession } from "../lib/session.js";
 import { csrfTokenFor, verifyCsrf, verifyMultipartCsrf } from "../lib/csrf.js";
 import { bumpCaldavSyncEpoch, getSettings, updateSettings } from "../lib/site_settings.js";
 import { CAPTCHA_PROVIDERS, isCaptchaProvider, isBuiltinMode } from "../lib/captcha/index.js";
-import { sendMail } from "../lib/mailer.js";
+import { isMailerEnabled, sendMail } from "../lib/mailer.js";
 import { createReset } from "../lib/password_reset.js";
 import { issueCode } from "../lib/email_verification.js";
 import {
@@ -33,7 +33,7 @@ import { createInvite, listInvites, revokeInvite, validateInvite } from "../lib/
 import { notifySecurityEvent } from "../lib/security_inbox.js";
 import { likeNeedle } from "../lib/search_query.js";
 import { normalizeBimiSvg, bimiDnsRecord } from "../lib/bimi.js";
-import { addRemote, applyUpdate, applyUpdateStream, applyUploadedUpdate, checkForUpdates, listRemotes, MAX_UPLOAD_BYTES, pickBranch, pickRemote, restartProcess } from "../lib/self_update.js";
+import { addRemote, applyUpdate, applyUpdateStream, applyUploadedUpdate, checkForUpdates, isSelfUpdateManaged, listRemotes, MAX_UPLOAD_BYTES, pickBranch, pickRemote, restartProcess } from "../lib/self_update.js";
 import { createProvider, deleteProvider, getProviderById, listAllProviders, updateProvider } from "../lib/sso_providers.js";
 import { createApiToken, listAllApiTokens, revokeApiTokenAdmin, rotateApiToken } from "../lib/api_token.js";
 import {
@@ -579,6 +579,15 @@ function multipartField(fields: Record<string, unknown> | undefined, name: strin
 }
 
 export async function adminRoutes(app: FastifyInstance) {
+  app.addHook("onRequest", async (req, reply) => {
+    const route = req.routeOptions.url ?? "";
+    if (isSelfUpdateManaged() && route.startsWith("/admin/update/") && route !== "/admin/update/check") {
+      return reply.code(403).send({ error: "update_managed" });
+    }
+    if (env.TANGYOU_PRODUCTION && (
+      /^\/admin\/(?:client-release|geo-packs|backup)(?:\/|$)/.test(route)
+    )) return reply.code(404).send({ error: "not_found" });
+  });
   // Overview / settings dashboard
   app.get("/admin", async (req, reply) => {
     const user = await requireAdmin(req, reply);
@@ -876,11 +885,20 @@ export async function adminRoutes(app: FastifyInstance) {
     if (!verifyCsrf(req, reply)) return;
     const body = z.object({
       siteName: z.string().min(1).max(200),
-      registrationMode: z.enum(["closed", "public", "invite"]),
+      registrationMode: z.enum(["closed", "public", "invite", "username"]),
       icpNumber: z.string().max(100).optional().transform((v) => (v?.trim() ? v.trim() : null)),
       icpUrl: z.string().url().optional().transform((v) => (v?.trim() ? v.trim() : "https://beian.miit.gov.cn/")),
     }).safeParse(req.body);
     if (!body.success) return redirectWithFlash(reply, "/admin/site?error=" + encodeURIComponent(tr(req, "adminCommon.invalidParams")));
+    if (env.TANGYOU_PRODUCTION && body.data.registrationMode === "public") {
+      return reply.code(403).send({ error: "public_registration_disabled" });
+    }
+    if (!env.TANGYOU_PRODUCTION && body.data.registrationMode === "username") {
+      return reply.code(400).send({ error: "unsupported_registration_mode" });
+    }
+    if (env.TANGYOU_PRODUCTION && body.data.registrationMode === "invite" && !(await isMailerEnabled())) {
+      return reply.code(409).send({ error: "smtp_required" });
+    }
     await updateSettings({
       siteName: body.data.siteName,
       registrationMode: body.data.registrationMode,
@@ -2934,6 +2952,12 @@ export async function adminRoutes(app: FastifyInstance) {
       const pkg = JSON.parse(await fs.readFile("package.json", "utf8"));
       pkgVersion = pkg.version || "0.0.0";
     } catch { /* fallthrough */ }
+    if (isSelfUpdateManaged()) {
+      return reply.view("admin/update-managed", {
+        title: tr(req, "adminUpdate.heading"), user, csrfToken: csrfTokenFor(req),
+        flash: readFlash(req, reply), activeNav: "/admin/update", pkgVersion,
+      });
+    }
     const remotes = await listRemotes();
     // Detect by host (not just by remote name) — install.sh from Gitee
     // leaves the server with `origin` pointing to gitee.com, not github,
@@ -2975,6 +2999,11 @@ export async function adminRoutes(app: FastifyInstance) {
     const user = await requireAdmin(req, reply);
     if (!user) return reply;
     if (!verifyCsrf(req, reply)) return;
+    if (isSelfUpdateManaged()) {
+      const { readFile } = await import("node:fs/promises");
+      const pkg = JSON.parse(await readFile("package.json", "utf8"));
+      return reply.send({ ok: true, status: { managed: true, currentVersion: pkg.version } });
+    }
     try {
       const status = await checkForUpdates(await resolveRemoteParam(req));
       return reply.send({ ok: true, status });

@@ -28,6 +28,8 @@ import { discoverOidc } from "./sso.js";
 import { getSettings } from "./site_settings.js";
 import { userIsActive } from "./user_state.js";
 import { isUnprovenSelfSignup, provisionAccount, type ProvisionDenial } from "./account_provisioning.js";
+import { env } from "../env.js";
+import { tangyouUsername } from "./tangyou_username.js";
 
 // Asymmetric algorithms only — Keycloak signs access tokens with RS256 by
 // default. Pinning this (vs letting jose accept whatever the JWK advertises)
@@ -223,7 +225,7 @@ export async function resolveExternalIdpUser(token: string, req: FastifyRequest)
   // 就可以替任何账号说话。
   // signup_source 为 null 的存量行也不在里面(见 isUnprovenSelfSignup)——
   // 那一列是后加的、明确不回填,把「不知道」当成「自助注册」会误伤一整批老账号。
-  if (user && !isServiceClient && isUnprovenSelfSignup(user)) {
+  if (user && !isServiceClient && (isUnprovenSelfSignup(user) || (env.TANGYOU_PRODUCTION && tangyouUsername(user.email)))) {
     // 403 不是 401:401 在 App 的 api.dart 里的意思是「会话没了」,会把已登录
     // 的人直接登出。「这次不认你是这个号」跟「你是谁我不认」是两回事。
     return { matched: true, user: null, provider, code: 403, error: "account_claim_unproven" };
