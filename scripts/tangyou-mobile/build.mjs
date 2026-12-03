@@ -7,9 +7,9 @@ import { pathToFileURL } from "node:url";
 const repo = path.resolve(import.meta.dirname, "../..");
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const variants = [
-  { scope: "lite", file: "糖友日历-.html", label: "糖友日历", seed: "share-v1",
+  { scope: "lite", file: "糖友日历v7-.html", label: "糖友日历", seed: "share-v1",
     description: "保存在本机的个人日历，可离线使用，支持备份和恢复。" },
-  { scope: "demo", file: "糖友日历-示例版.html", label: "糖友日历演示", seed: "starter",
+  { scope: "demo", file: "糖友日历v7-示例版.html", label: "糖友日历演示", seed: "starter",
     description: "体验带有示例日程的糖友日历，可离线浏览和试用。" },
 ];
 

@@ -103,7 +103,7 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   for (const scope of ["lite", "demo"]) {
     const url = origin + "/" + scope + "/";
     const file = pathToFileURL(path.resolve(import.meta.dirname, "../../release",
-      scope === "demo" ? "糖友日历-示例版.html" : "糖友日历-.html")).href;
+      scope === "demo" ? "糖友日历v7-示例版.html" : "糖友日历v7-.html")).href;
     const android = await browser.newPage({ ...phone, viewport: { width: 320, height: 640 },
       userAgent: "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36" });
     android.setDefaultTimeout(6500);
