@@ -53,7 +53,7 @@ function onlinePage(file, app) {
     + '<meta name="apple-mobile-web-app-title" content="' + app.label + '"><!--/WEB-->\n';
   const page = file.replace("connect-src 'none';", "connect-src 'self'; manifest-src 'self'; worker-src 'self';")
     .replace("img-src data:", "img-src 'self' data:")
-    .replace("<style>#install-bar", head + "<style>#install-bar");
+    .replace('<style id="install-styles">', head + '<style id="install-styles">');
   assert.ok(page.includes(head) && page.includes("worker-src 'self'"));
   if (!demo) return page;
   // Keep the live demo's existing store separate from the file and Lite.

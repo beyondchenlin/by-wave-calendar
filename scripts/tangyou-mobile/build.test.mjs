@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { once } from "node:events";
+import { pathToFileURL } from "node:url";
+import path from "node:path";
 import test from "node:test";
 import { build } from "./build.mjs";
 
@@ -32,7 +34,7 @@ for (const scope of ["demo", "lite"]) {
 }
 
 // Optional browser checks use an isolated local origin, no production accounts or data.
-test("handoff, all-day validation, concurrent tabs and cache recovery", {
+test("file and web installation, all-day validation, concurrent tabs and cache recovery", {
   skip: !process.env.PLAYWRIGHT_MODULE && "Set PLAYWRIGHT_MODULE to the Playwright ESM entry URL",
   timeout: 60000,
 }, async t => {
@@ -65,6 +67,61 @@ test("handoff, all-day validation, concurrent tabs and cache recovery", {
   };
   for (const scope of ["lite", "demo"]) {
     const url = origin + "/" + scope + "/";
+    const file = pathToFileURL(path.resolve(import.meta.dirname, "../../release",
+      scope === "demo" ? "糖友日历-示例版.html" : "糖友日历-.html")).href;
+    const android = await browser.newPage({ ...phone, viewport: { width: 320, height: 640 },
+      userAgent: "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/140.0.0.0 Mobile Safari/537.36" });
+    android.setDefaultTimeout(6500);
+    const errors = [];
+    android.on("pageerror", e => errors.push(e.message));
+    await android.goto(file);
+    await android.waitForSelector("dialog[open] #go-install");
+    assert.equal(await android.locator("#install-bar").count(), 0);
+    assert.equal(await android.locator("#go-install").getAttribute("href"),
+      "https://tangyou.dongfengqi.top/" + scope + "/install.html");
+    assert.ok(await android.locator("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
+    await android.locator("[data-do=deferInstall]").tap();
+    assert.ok(await android.evaluate(key => Number(localStorage.getItem(key)) > Date.now() + 86300000,
+      "tangyou.install.v2." + scope + ".file.until"));
+    await android.locator("nav [data-do=profile]").tap();
+    await android.locator("[data-do=install]").tap();
+    await android.locator("#go-install").evaluate(a => a.onclick = e => e.preventDefault());
+    await android.locator("#go-install").tap();
+    await android.waitForSelector("#install-backup input");
+    assert.equal(await android.inputValue("#install-backup input"),
+      "https://tangyou.dongfengqi.top/" + scope + "/install.html");
+    // Android can report appinstalled before the launcher has created an icon.
+    await android.addInitScript(() => {
+      window.addEventListener("beforeinstallprompt", e => {
+        if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); }
+      }, true);
+    });
+    await android.goto(url + "install.html");
+    await android.waitForSelector("#install-guide");
+    assert.ok(await android.locator("#native-install").isHidden());
+    assert.match(await android.innerText("#install-guide"), /创建快捷方式/);
+    await android.evaluate(() => {
+      const ev = new Event("beforeinstallprompt", { cancelable: true });
+      ev.prompt = async () => {
+        window.guideWasClosed = !document.querySelector("dialog").open;
+        window.dispatchEvent(new Event("appinstalled"));
+        return { outcome: "accepted" };
+      };
+      window.dispatchEvent(ev);
+    });
+    await android.locator("#native-install").tap();
+    assert.ok(await android.evaluate(() => window.guideWasClosed));
+    assert.ok(await android.locator("#toast").isHidden());
+    assert.equal(await android.evaluate(key => localStorage.getItem(key),
+      "tangyou.install.v2." + scope + ".web.done"), null);
+    await android.locator("nav [data-do=profile]").tap();
+    await android.locator("[data-do=install]").tap();
+    assert.match(await android.innerText("#install-help"), /快捷方式/);
+    await android.locator("#install-dismiss").tap();
+    await android.locator("header [data-do=search]").tap();
+    assert.ok(await android.locator("dialog[open]:not(.install-sheet) #query").isVisible());
+    assert.deepEqual(errors, []);
+    await android.close();
     const embedded = await browser.newPage({ ...phone, userAgent: safari + " MicroMessenger/8.0" });
     await embedded.goto(url + "install.html");
     await embedded.waitForSelector("#install-guide");

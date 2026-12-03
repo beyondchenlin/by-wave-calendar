@@ -90,25 +90,28 @@ SOFTWARE.
 
 TOAST UI Calendar 2.1.3, Copyright (c) NHN Cloud Corp. MIT License, as above.
 -->
-<style>#install-bar{flex:none;display:flex;align-items:center;gap:9px;padding:10px 12px;background:#fff;border-top:1px solid #e2e8fa;box-shadow:0 -6px 20px #233d810a;animation:invite-in .22s ease-out;z-index:5}
-@keyframes invite-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#install-bar{animation:none}}
-.install-logo{display:grid;place-items:center;width:36px;height:36px;background:var(--blue);border-radius:11px;color:white;flex:none}
-.install-label{display:grid;flex:1;min-width:0;gap:2px}.install-label b{font-size:clamp(15px,1rem,17px);line-height:1.3}.install-label small{font-size:clamp(12px,.78rem,14px);line-height:1.4;color:#5f697e}
-#go-install,.install-later,.install-alt,.install-confirm{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;white-space:nowrap}
-#go-install{padding:4px 12px;background:var(--blue);color:white;border-radius:12px;font-size:clamp(14px,.9rem,16px);font-weight:650}
-.install-later{flex:none;min-width:40px;color:#52617a;font-size:clamp(14px,.86rem,16px)}
-#fab{bottom:calc(82px + var(--safe) + var(--install-bar,0px))}
+<style id="install-styles">
+dialog.install-sheet{width:min(440px,calc(100% - 32px));margin:auto auto calc(30px + var(--safe));border-radius:32px;padding:24px 16px 16px;max-height:calc(100dvh - var(--safe) - 50px);box-shadow:0 8px 40px #16284514}
+dialog.install-sheet::backdrop{background:#11152038;backdrop-filter:none}
+.install-sheet h2{text-align:center;font-size:clamp(18px,1.1rem,22px)}
+.install-app{display:grid;justify-items:center;gap:9px;margin:12px 0 15px;color:#606775;font-size:clamp(14px,.9rem,18px)}
+.install-app img{width:44px;height:44px;border-radius:11px}
+.install-help{text-align:center;margin:8px auto;color:#555f70;font-size:clamp(14px,.89rem,18px);text-wrap:pretty}
+.install-actions{display:flex;gap:9px;margin-top:14px}
+.install-actions>*{flex:1;display:grid;place-items:center;text-decoration:none;min-height:46px;border-radius:99px;background:#eff0f2;color:var(--ink);font-size:clamp(15px,.94rem,18px);font-weight:600}
+.install-actions>.primary{background:#116de3;color:#fff}
+#install-guide .install-manual{font-size:clamp(14px,.875rem,18px);padding:0;border:0}
+#install-guide .install-manual summary{text-align:center;font-size:inherit;line-height:1.5;padding:8px}
+.install-alt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none}
+@media (prefers-reduced-motion:no-preference){dialog.install-sheet[open]{animation:invite-in .18s ease-out}@keyframes invite-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
+@media (max-height:460px){dialog.install-sheet{padding-top:14px;margin-bottom:calc(10px + var(--safe))}.install-app{margin:6px 0}.install-app img{display:none}}
 #install-guide{line-height:1.62;overflow-wrap:anywhere}#install-guide ol{margin:12px 0;padding-left:1.6em}#install-guide li{padding:3px 0 4px 3px}
 #install-guide li::marker{color:var(--blue);font-weight:650}#install-guide li svg{vertical-align:middle;color:var(--blue)}
-.install-app{display:flex;align-items:center;gap:10px;margin:0 0 15px}.install-app b{font-size:1.05rem}
 #install-guide h3{margin:15px 0 6px}.install-copy{display:flex;gap:7px;margin-top:10px}.install-copy input[readonly]{padding:9px;color:#3858b0;background:#f5f7ff;font-size:16px}
 #install-guide details{margin-top:14px;border-block:1px solid var(--line);padding-block:10px}
-#install-guide summary,.install-alt,.install-confirm{font-size:.92rem;color:#385edc;cursor:pointer}
+#install-guide summary,.install-alt{font-size:.92rem;color:#385edc;cursor:pointer}
 #install-guide summary{padding:6px 0}#install-guide details p{font-size:.89rem;margin:6px 0}
-.install-note{margin:14px 0 5px}.install-confirm{display:flex;margin:auto;color:#5e6b83}.install-fallback a{word-break:break-all;color:#365bd9}.install-fallback p{margin-top:8px}
-@media(max-width:370px){#install-bar{gap:6px;padding:9px 8px}#install-bar .install-logo{display:none}#go-install{font-size:14px;padding-inline:10px}.install-label b{font-size:15px}.install-label small{font-size:12px}.install-later{font-size:14px}}
-@media(max-width:329px){#go-install{padding-inline:8px}.install-label small{font-size:11px}}
+.install-fallback a{word-break:break-all;color:#365bd9}.install-fallback p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -394,47 +397,54 @@ const ios=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(navigator.platform==='
 const embedded=/MicroMessenger|QQ\/|Weibo|; wv\)|Douyin|BytedanceWebview|aweme|AlipayClient|FBAN|Instagram|DingTalk|XiaoHongShu/i.test(navigator.userAgent);
 const safari=ios&&/Safari\//i.test(navigator.userAgent)&&!/CriOS|FxiOS|EdgiOS|OPiOS|DuckDuckGo/i.test(navigator.userAgent)&&!embedded;
 let nativePrompt=null,offlineStatus=isWeb?'正在准备离线使用…':'本地文件可离线打开';
-let bannerReady=false,ignoreThisTime=false,installBusy=false;
+let installPending=false,installBusy=false;
 const ready=()=>{if($('#offlineState'))$('#offlineState').textContent=offlineStatus};
 function reportStatus(what){offlineStatus=what;ready()}
 function readFlag(s){try{return localStorage.getItem(signalKey+'.'+s)||''}catch{return ''}}
 function flag(s,v){try{localStorage.setItem(signalKey+'.'+s,v)}catch{}}
 const confirmed=()=>standalone()||!!readFlag('done');
 const installButton=()=>!isWeb||confirmed()?'':action('install','添加到桌面'+icon('right'),'pill');
-const banner=document.createElement('aside');
-banner.id='install-bar';banner.hidden=true;banner.setAttribute('aria-label','添加到主屏幕');
-banner.innerHTML='<span class="install-logo">'+icon('leaf')+'</span><div class="install-label"><b>'+appName+'</b><small>装到桌面，离线也能用</small></div><a id="go-install" href="'+guideUrl+'" rel="noreferrer">添加到主屏幕</a>'+action('deferInstall','稍后','install-later','aria-label="稍后，24 小时内不再提示"');
-$('nav').before(banner);
-function syncInstallBar(){
- const visible=!isWeb&&bannerReady&&tab==='home'&&!sheet.open&&!document.hidden&&!ignoreThisTime&&!confirmed()&&Number(readFlag('until'))<=Date.now();
- banner.hidden=!visible;
- $('#app').style.setProperty('--install-bar',visible?banner.offsetHeight+'px':'0px');
-}
-function deferInstall(){ignoreThisTime=true;flag('until',String(Date.now()+86400000));syncInstallBar()}
+function deferInstall(){flag('until',String(Date.now()+86400000));close()}
 function rememberInstall(type){
- flag('done',type);ignoreThisTime=true;syncInstallBar();
+ flag('done',type);
  if(sheet.open&&$('#install-guide'))close();
  if(!sheet.open&&tab!=='calendar')render(true);
 }
 function syncNative(){
  const b=$('#native-install');
- if(b)b.hidden=!nativePrompt||installBusy;
+ if(!b)return;
+ const available=!!nativePrompt&&!installBusy;
+ b.hidden=!available;
+ $('#install-help').textContent=available?'点“添加”，再按手机提示确认。':installPending?'桌面还没有图标？可以用浏览器创建快捷方式。':'点浏览器右上角 ⋮，选择“添加到主屏幕”。';
+ $('#install-menu').hidden=available;
+ $('#install-dismiss').textContent=available?'取消':'知道了';
 }
 window.addEventListener('beforeinstallprompt',e=>{
  if(!isWeb)return;
- e.preventDefault();nativePrompt=e;
+ e.preventDefault();nativePrompt=e;installPending=false;
  if(!standalone()&&readFlag('done')==='browser')flag('done','');
  syncNative();
 });
-window.addEventListener('appinstalled',()=>{nativePrompt=null;rememberInstall('browser');say('已添加，请从桌面图标打开')});
-window.addEventListener('pageshow',syncInstallBar);
-window.addEventListener('resize',syncInstallBar);
-document.addEventListener('visibilitychange',syncInstallBar);
-sheet.addEventListener('close',syncInstallBar);
-if(window.ResizeObserver)new ResizeObserver(syncInstallBar).observe(banner);
+// On Android appinstalled can fire before the launcher has received an icon.
+function installationRequested(){
+ nativePrompt=null;installPending=true;
+ if(sheet.open&&$('#install-guide'))close();
+}
+window.addEventListener('appinstalled',installationRequested);
 if(standalone())flag('done','browser');
 function startInstallUi(){
- if(!isWeb){setTimeout(()=>{bannerReady=true;syncInstallBar()},1800);return}
+ if(!isWeb){
+  if(confirmed()||Number(readFlag('until'))>Date.now())return;
+  // Never interrupt a user who has already started reading or editing.
+  const timer=setTimeout(()=>{
+   if(!sheet.open&&tab==='home'&&!document.hidden&&!confirmed()&&Number(readFlag('until'))<=Date.now())installGuide();
+  },1800);
+  const cancel=()=>clearTimeout(timer);
+  for(const event of ['pointerdown','keydown','blur','pagehide'])window.addEventListener(event,cancel,{once:true});
+  document.addEventListener('visibilitychange',cancel,{once:true});
+  window.addEventListener('pagehide',()=>{if(sheet.open&&$('#install-guide'))close()});
+  return
+ }
  const request=location.pathname.endsWith('/install.html')||location.hash==='#install';
  if(request){
   // Keep the installation URL when the user still needs to switch browsers.
@@ -489,24 +499,41 @@ function protect(){
 }
 
 function installGuide(){
- if(!isWeb){location.assign(guideUrl);return}
  if(standalone()){say('已在桌面版中打开');return}
  const steps=arr=>'<ol>'+arr.map(v=>'<li>'+v+'</li>').join('')+'</ol>';
- let html='<div id="install-guide"><div class="install-app"><span class="install-logo">'+icon('leaf')+'</span><b>'+appName+'</b></div>';
+ const brand='<div class="install-app"><img width="44" height="44" alt="" src="'+$('link[rel=icon]').href+'"><span>'+appName+'</span></div>';
+ let html='<div id="install-guide">';
+ const cancel=action('close','取消','','id="install-dismiss" autofocus');
  const copyControl=(url)=>'<div class="install-copy"><input readonly aria-label="安装网址" value="'+url+'" onclick="this.select()">'+action('copyInstall','复制链接','pill')+'</div><p class="note" id="copy-status" role="status"></p>';
- if(embedded||(ios&&!safari)){
+ if(!isWeb){
+  html+='<p class="install-help">打开安装页，按手机提示添加到桌面。</p>'+brand
+   +'<div class="install-actions">'+action('deferInstall','稍后','','aria-label="稍后，24 小时内不再提示"')
+   +'<a class="primary" id="go-install" href="'+guideUrl+'" rel="noreferrer">打开安装页</a></div>'
+   +'<div id="install-backup" hidden><p class="install-help">如果没有跳转，请复制链接到 '+(ios?'Safari':'Chrome')+' 打开。</p>'+copyControl(guideUrl)+'</div>';
+ }else if(embedded||(ios&&!safari)){
   const which=ios?'Safari':'Chrome';
-  html+='<h3>请用 '+which+' 打开</h3><p>点右上角菜单，选择「在浏览器打开」。如果没有这个选项，复制下方链接，粘贴到 '+which+' 的地址栏。</p>'+copyControl(guideUrl);
+  html+=brand+'<h3>请用 '+which+' 打开</h3><p>点右上角菜单，选择「在浏览器打开」。如果没有这个选项，复制下方链接，粘贴到 '+which+' 的地址栏。</p>'+copyControl(guideUrl);
  }else if(ios){
-  html+=steps(['在 Safari 点「分享」<svg aria-label="分享图标" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg>。','向下滑，选择「添加到主屏幕」。','如有「作为网页 App 打开」，保持开启，再点「添加」。']);
+  html+=brand+steps(['在 Safari 点「分享」<svg aria-label="分享图标" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-4 4 4-4 4 4M7 9H4v12h16V9h-3"/></svg>。','向下滑，选择「添加到主屏幕」。','如有「作为网页 App 打开」，保持开启，再点「添加」。']);
   html+='<p class="note">找不到这一项时，可在分享菜单底部点「编辑操作」添加。</p>';
   html+='<details><summary>其他添加方式</summary><h3>用快捷指令打开</h3><p>复制日历网址，新建「打开 URL」快捷指令，粘贴网址，再选择「添加到主屏幕」。</p>'+copyControl(appUrl)+'<a class="install-alt" href="shortcuts://create-shortcut">打开快捷指令</a><h3>添加网页图标</h3><p>可选的描述文件只添加一个可移除的网页图标，不含证书或设备管理设置。文件未签名，建议优先使用上方的 Safari 方式。</p><p>下载后前往「设置」→「已下载描述文件」，核对网址和内容后自行决定是否安装。</p><a class="install-alt" href="./ios.mobileconfig">下载网页图标描述文件</a></details>';
  }else{
-  html+=action('nativeInstall','立即安装','action primary wide','id="native-install" hidden');
-  html+='<h3>也可以用浏览器菜单添加</h3>'+steps(['点浏览器右上角的「⋮」菜单。','选择「安装应用」或「添加到主屏幕」，按提示确认。'])+'<p class="note">如果菜单里没有安装选项，请复制链接到 Chrome 打开。</p>'+copyControl(guideUrl);
+  html+='<p id="install-help" class="install-help" role="status"></p>'+brand
+   +'<p id="install-menu" class="install-help">在菜单中选“安装应用”或“创建快捷方式”，再点“添加”。</p>'
+   +'<details class="install-manual"><summary>桌面没有图标？</summary><p>先在手机应用列表里找“'+appName+'”。如果找不到，点 Chrome 右上角 ⋮ → 添加到主屏幕 → 创建快捷方式（如有），再点“添加”。</p><p>没有这个菜单？复制链接到手机浏览器打开。</p>'+copyControl(guideUrl)+'</details>'
+   +'<div class="install-actions">'+cancel+action('nativeInstall','添加','primary','id="native-install" hidden')+'</div>';
  }
- html+='<p class="note install-note">先联网从桌面图标打开一次，在「我的」看到「已可离线使用」后即可断网。</p>'+action('confirmedInstall','已添加，不再提醒','textbtn install-confirm')+'</div>';
- show('添加到主屏幕',html);syncNative();
+ if(isWeb&&(embedded||ios))html+='<div class="install-actions">'+action('close','知道了')+'</div>';
+ sheet.classList.add('install-sheet');
+ sheet.innerHTML='<h2 id="sheet-title">添加至桌面</h2>'+html+'</div>';
+ syncNative();
+ if(!sheet.open)sheet.showModal();
+ sheet.scrollTop=0;
+ const link=$('#go-install');
+ if(link)link.addEventListener('click',()=>{
+  const fallback=$('#install-backup');
+  setTimeout(()=>{if(sheet.open&&fallback.isConnected)fallback.hidden=false},1200);
+ });
 }
 async function copyInstall(b){
  const el=b.parentElement.querySelector('input'),status=$('#copy-status');
@@ -520,11 +547,16 @@ async function copyInstall(b){
 async function nativeInstall(){
  const ev=nativePrompt;
  if(!ev||installBusy)return;
- nativePrompt=null;installBusy=true;syncNative();
+ nativePrompt=null;installBusy=true;
+ // Leave only the browser's own confirmation on the screen.
+ close();
  try{
-  await ev.prompt();const choice=await ev.userChoice;
-  if(choice.outcome==='accepted'&&$('#install-guide')&&sheet.open){close();say('请在桌面查看安装进度')}
- }catch{}finally{installBusy=false;syncNative()}
+  const result=await ev.prompt();
+  const choice=result||await ev.userChoice;
+  if(choice?.outcome==='accepted')installationRequested();
+ }catch{
+  if(!installPending&&!sheet.open)installGuide();
+ }finally{installBusy=false}
 }
 
 function list(es,dated=false){
@@ -568,7 +600,7 @@ function render(keep=false){
  refs=[];root.style.fontSize=state.scale+'%';
  $('nav').innerHTML=Object.entries(pages).map(([id,[symbol,label]])=>action(id,icon(symbol)+'<span>'+label+'</span>','',id===tab?'aria-current="page"':'')).join('');
  $('#fab').hidden=tab!=='home';main.className=tab==='calendar'?'cal':'';
- ({home,calendar,notice,profile})[tab]();main.scrollTop=keep?pos:0;syncInstallBar();
+ ({home,calendar,notice,profile})[tab]();main.scrollTop=keep?pos:0;
 }
 
 function calendar(){
@@ -628,8 +660,9 @@ function calendar(){
  });
 }
 function show(title,body,extra=''){
+ sheet.classList.remove('install-sheet');
  sheet.innerHTML='<div class="row sheetTop"><h2 id="sheet-title">'+title+'</h2><div class="controls">'+extra+action('close','×','ico','aria-label="关闭"')+'</div></div><div class="sheetBody">'+body+'</div>';
- if(!sheet.open)sheet.showModal();sheet.scrollTop=0;syncInstallBar();
+ if(!sheet.open)sheet.showModal();sheet.scrollTop=0;
 }
 function close(){if(sheet.open)sheet.close()}
 function details(e){
@@ -740,7 +773,11 @@ document.addEventListener('click',e=>{
  else if(b.dataset.date){day=b.dataset.date;render(true)}
  else if(b.hasAttribute('data-event'))details(refs[b.dataset.event]);
 });
-sheet.addEventListener('click',e=>{if(e.target===sheet&&e.clientY<sheet.getBoundingClientRect().top)close()});
+sheet.addEventListener('click',e=>{
+ if(e.target!==sheet)return;
+ const r=sheet.getBoundingClientRect();
+ if(e.clientY<r.top||e.clientY>r.bottom||e.clientX<r.left||e.clientX>r.right)close();
+});
 document.addEventListener('change',e=>{
  if(e.target.name==='all'||e.target.name==='repeat')syncEditorFields();
 });
