@@ -11,6 +11,9 @@ for (const scope of ["demo", "lite"]) {
   const read = file => assets.get(scope + "/" + file).toString();
   test(scope + " has a clean calendar, its own install route and a removable Web Clip", () => {
     const html = read("index.html");
+    assert.doesNotMatch(html, /shortcuts:\/\/|install-sheet|startInstallUi|已添加，请从桌面图标打开/);
+    assert.equal((html.match(/beforeinstallprompt/g) || []).length, 1);
+    assert.equal((html.match(/href="\.\/ios\.mobileconfig"/g) || []).length, 1);
     const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(seed.items, []);
     assert.equal(seed.id, scope === "demo" ? "demo-pwa-v1" : "share-v1");
@@ -36,7 +39,7 @@ for (const scope of ["demo", "lite"]) {
 // Optional browser checks use an isolated local origin, no production accounts or data.
 test("file and web installation, all-day validation, concurrent tabs and cache recovery", {
   skip: !process.env.PLAYWRIGHT_MODULE && "Set PLAYWRIGHT_MODULE to the Playwright ESM entry URL",
-  timeout: 60000,
+  timeout: 90000,
 }, async t => {
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
   const server = createServer((request, response) => {
@@ -75,16 +78,14 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     const errors = [];
     android.on("pageerror", e => errors.push(e.message));
     await android.goto(file);
-    await android.waitForSelector("dialog[open] #go-install");
+    await android.waitForSelector("main #go-install");
+    assert.equal(await android.locator("dialog[open]").count(), 0);
     assert.equal(await android.locator("#install-bar").count(), 0);
     assert.equal(await android.locator("#go-install").getAttribute("href"),
       "https://tangyou.dongfengqi.top/" + scope + "/install.html");
-    assert.ok(await android.locator("dialog").evaluate(el => el.scrollWidth <= el.clientWidth));
-    await android.locator("[data-do=deferInstall]").tap();
-    assert.ok(await android.evaluate(key => Number(localStorage.getItem(key)) > Date.now() + 86300000,
-      "tangyou.install.v2." + scope + ".file.until"));
+    assert.ok(await android.locator("#install-guide").evaluate(el => el.scrollWidth <= el.clientWidth));
     await android.locator("nav [data-do=profile]").tap();
-    await android.locator("[data-do=install]").tap();
+    assert.equal(await android.locator("#go-install").count(), 1);
     await android.locator("#go-install").evaluate(a => a.onclick = e => e.preventDefault());
     await android.locator("#go-install").tap();
     await android.waitForSelector("#install-backup input");
@@ -99,11 +100,12 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await android.goto(url + "install.html");
     await android.waitForSelector("#install-guide");
     assert.ok(await android.locator("#native-install").isHidden());
-    assert.match(await android.innerText("#install-guide"), /创建快捷方式/);
+    assert.equal(await android.locator("dialog[open],a[href*=mobileconfig]").count(), 0);
+    assert.match(await android.innerText("#install-guide"), /安装应用.*添加到主屏幕/);
     await android.evaluate(() => {
       const ev = new Event("beforeinstallprompt", { cancelable: true });
       ev.prompt = async () => {
-        window.guideWasClosed = !document.querySelector("dialog").open;
+        window.guideWasClosed = !document.querySelector("dialog").open && navigator.userActivation.isActive;
         window.dispatchEvent(new Event("appinstalled"));
         return { outcome: "accepted" };
       };
@@ -115,9 +117,8 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.equal(await android.evaluate(key => localStorage.getItem(key),
       "tangyou.install.v2." + scope + ".web.done"), null);
     await android.locator("nav [data-do=profile]").tap();
-    await android.locator("[data-do=install]").tap();
-    assert.match(await android.innerText("#install-help"), /快捷方式/);
-    await android.locator("#install-dismiss").tap();
+    assert.match(await android.innerText("#install-guide"), /桌面确认/);
+    assert.equal(await android.locator("dialog[open]").count(), 0);
     await android.locator("header [data-do=search]").tap();
     assert.ok(await android.locator("dialog[open]:not(.install-sheet) #query").isVisible());
     assert.deepEqual(errors, []);
@@ -126,6 +127,8 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await embedded.goto(url + "install.html");
     await embedded.waitForSelector("#install-guide");
     assert.equal(embedded.url(), url + "install.html");
+    assert.equal(await embedded.locator("dialog[open],a[href*=mobileconfig]").count(), 0);
+    assert.ok(await embedded.locator("[data-do=copyInstall]").isVisible());
     const ctx = await browser.newContext({ ...phone, userAgent: safari });
     ctx.setDefaultTimeout(6500);
     const first = await ctx.newPage(), second = await ctx.newPage();
@@ -133,6 +136,13 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await first.waitForSelector("#install-guide");
     assert.equal(first.url(), url);
     assert.match(await first.locator("#install-guide").innerText(), /分享/);
+    assert.equal(await first.locator("dialog[open]").count(), 0);
+    const profile = first.locator("#install-guide a[href='./ios.mobileconfig']");
+    assert.ok(await profile.isHidden());
+    await first.locator("#install-guide summary").tap();
+    assert.ok(await profile.isVisible());
+    assert.equal(await profile.evaluate(link => link.href), url + "ios.mobileconfig");
+    await first.locator("header [data-do=search]").tap();
     await second.goto(url);
     await add(second, "全天安排");
     await first.locator("#sheet [data-do=close]").tap();
@@ -164,5 +174,11 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.equal(await first.locator(".agenda .item").count(), 3);
     await ctx.close();
     await embedded.close();
+    const installed = await browser.newPage(phone);
+    await installed.addInitScript(() => Object.defineProperty(navigator, "standalone", { value: true }));
+    await installed.goto(url + "install.html");
+    await installed.locator("nav [data-do=profile]").tap();
+    assert.equal(await installed.locator("dialog[open],#install-guide,[data-do=install]").count(), 0);
+    await installed.close();
   }
 });
