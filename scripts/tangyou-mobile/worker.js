@@ -1,59 +1,102 @@
-// The builder prepends the version, cache prefix and the four public icon paths.
-const root = self.registration.scope;
-const urls = ["", "manifest.webmanifest", ...icons].map(file => new URL(file, root).href);
-const fresh = url => new Request(url, { cache: "reload", credentials: "omit", redirect: "error" });
+'use strict';
+const CACHE = 'tangyou-v11-__SCOPE__-r1';
+const CORE_SHELL = './';
+const STATIC_ASSETS = [
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png'
+];
 
-self.addEventListener("install", event => {
-  event.waitUntil((async () => {
-    const cache = await caches.open(version);
-    await cache.addAll(urls.map(fresh));
+async function cleanResponse(res) {
+  if (!res) return null;
+  if (!res.redirected) return res;
+  const body = await res.arrayBuffer();
+  return new Response(body, { status: res.status, statusText: res.statusText, headers: new Headers(res.headers) });
+}
+
+async function cacheUrl(cache, reqUrl, storeKey) {
+  const res = await fetch(reqUrl, { cache: 'no-cache' });
+  if (!res || !res.ok) throw new Error('Failed to fetch ' + reqUrl);
+  const clean = await cleanResponse(res);
+  await cache.put(storeKey || reqUrl, clean);
+}
+
+self.addEventListener('install', ev => {
+  ev.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cacheUrl(cache, './', CORE_SHELL);
+    await Promise.all(STATIC_ASSETS.map(u => cacheUrl(cache, u, u)));
     await self.skipWaiting();
   })());
 });
 
-self.addEventListener("activate", event => {
-  event.waitUntil((async () => {
-    await self.clients.claim();
-    for (const key of await caches.keys()) {
-      if (key.startsWith(prefix) && key !== version) await caches.delete(key);
-    }
-  })());
+self.addEventListener('activate', ev => {
+  ev.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => /^tangyou-(?:v\d+-)?__SCOPE__-/.test(k) && k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
 });
 
-// A registered worker may outlive its cache. Restore only the app's public
-// resources. A failed write must not prevent the online page from opening.
-async function resource(url) {
-  const cache = await caches.open(version).catch(() => null);
-  const cached = await cache?.match(url).catch(() => null);
-  if (cached) return cached;
-  const response = await fetch(fresh(url));
-  if (cache && response.ok && response.type === "basic") {
-    await cache.put(url, response.clone()).catch(() => {});
+self.addEventListener('message', ev => {
+  if (ev.data === 'tangyou:offline-ready' && ev.ports && ev.ports[0]) {
+    ev.waitUntil((async () => {
+      try {
+        const cache = await caches.open(CACHE);
+        const [hasShell, hasManifest] = await Promise.all([
+          cache.match(CORE_SHELL),
+          cache.match('./manifest.webmanifest')
+        ]);
+        ev.ports[0].postMessage(!!(hasShell && hasManifest));
+      } catch {
+        ev.ports[0].postMessage(false);
+      }
+    })());
   }
-  return response;
-}
-
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const u = new URL(event.request.url);
-  u.search = u.hash = "";
-  const url = u.href === root + "index.html" ? root : u.href;
-  if (urls.includes(url)) event.respondWith(resource(url));
 });
 
-self.addEventListener("message", event => {
-  const port = event.ports[0];
-  if (event.data !== "tangyou:offline-ready" || !port) return;
-  event.waitUntil((async () => {
-    try {
-      const cache = await caches.open(version);
-      const checks = await Promise.all(urls.map(async url => {
-        if (!await cache.match(url)) await resource(url);
-        return !!(await cache.match(url))?.ok;
-      }));
-      port.postMessage(checks.every(Boolean));
-    } catch {
-      port.postMessage(false);
+self.addEventListener('fetch', ev => {
+  const req = ev.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (req.mode === 'navigate') {
+    ev.respondWith((async () => {
+      const cache = await caches.open(CACHE);
+      const cached = await cache.match(CORE_SHELL);
+      const netFetch = fetch(req).then(async res => {
+        if (res && res.ok && res.type === 'basic') {
+          const clean = await cleanResponse(res.clone());
+          if (clean) await cache.put(CORE_SHELL, clean);
+        }
+        return res;
+      }).catch(() => null);
+      if (cached) {
+        ev.waitUntil(netFetch);
+        return cached;
+      }
+      const fresh = await netFetch;
+      return fresh || new Response('离线缓存尚未就绪，请联网刷新一次。', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    })());
+    return;
+  }
+
+  ev.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const cached = await cache.match(req, { ignoreSearch: true });
+    const netFetch = fetch(req).then(async res => {
+      if (res && res.ok && res.type === 'basic') {
+        const clean = await cleanResponse(res.clone());
+        if (clean) await cache.put(req, clean);
+      }
+      return res;
+    }).catch(() => null);
+    if (cached) {
+      ev.waitUntil(netFetch);
+      return cached;
     }
+    return (await netFetch) || Response.error();
   })());
 });
