@@ -9,13 +9,14 @@ import { build } from "./build.mjs";
 const assets = build();
 for (const scope of ["demo", "lite"]) {
   const read = file => assets.get(scope + "/" + file).toString();
-  test(scope + " has native installation only and no profile downloads", () => {
+  test(scope + " uses one installer and no profile downloads", () => {
     const html = read("index.html");
     assert.doesNotMatch(html, /install-area|install-guide|install-sheet|install-bar|shortcuts:|copyInstall|打开安装页|从桌面打开日历/i);
     assert.doesNotMatch(html, /desktop-invite|openInvite|inviteTimer|ios[.]mobileconfig|install[.]html|webClip|discuz/i);
     assert.match(html, /apple-touch-icon/);
     assert.match(html, /apple-mobile-web-app-capable/);
     assert.equal((html.match(/beforeinstallprompt/g) || []).length, 1);
+    assert.equal((html.match(/id="calendar-install-script"/g) || []).length, 1);
     assert.ok(html.includes("view='week',cal=null"));
     const seed = JSON.parse(html.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(seed.items, []);
@@ -28,6 +29,8 @@ for (const scope of ["demo", "lite"]) {
     }
     const app = JSON.parse(read("manifest.webmanifest"));
     for (const k of ["id", "start_url", "scope"]) assert.equal(app[k], "/" + scope + "/");
+    assert.deepEqual(app.related_applications, [{platform:"webapp", url:app.scope+"manifest.webmanifest",
+      id:"https://tangyou.dongfengqi.top"+app.scope}]);
     for (const icon of app.icons) assert.ok(assets.has(scope + "/" + icon.src));
     const url = "https://tangyou.dongfengqi.top/" + scope + "/";
     assert.ok(html.includes('href="' + url + '"'));
@@ -39,7 +42,7 @@ for (const scope of ["demo", "lite"]) {
 // Optional browser checks use an isolated local origin, no production accounts or data.
 test("file and web installation, all-day validation, concurrent tabs and cache recovery", {
   skip: !process.env.PLAYWRIGHT_MODULE && "Set PLAYWRIGHT_MODULE to the Playwright ESM entry URL",
-  timeout: 160000,
+  timeout: 210000,
 }, async t => {
   const { chromium } = await import(process.env.PLAYWRIGHT_MODULE);
   const server = createServer((request, response) => {
@@ -60,24 +63,39 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   const origin = "http://127.0.0.1:" + server.address().port;
   const safari = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_4 like Mac OS X) AppleWebKit/605.1.15 Version/18.4 Mobile/15E148 Safari/604.1";
   const phone = { isMobile: true, hasTouch: true, viewport: { width: 375, height: 812 } };
+  const invite = "#calendar-install[open]";
   const noPopup = async page => {
     await page.waitForTimeout(2250);
     assert.equal(await page.locator("dialog[open],#desktop-invite,#bwc-pwa-banner,.install-sheet").count(), 0);
   };
+  const expectInvite = async page => {
+    await page.locator(invite).waitFor({timeout: 5000});
+    assert.equal(await page.locator("dialog[open]").count(), 1);
+    const delay = await page.evaluate(() => window.inviteTime);
+    assert.ok(delay >= 1960 && delay < 4000, "delay in milliseconds " + delay);
+  };
+  const cancel = page => page.locator(invite + " footer button").first().click();
   const profile = page => page.locator("nav [data-do=profile]").click();
   const home = page => page.locator("nav [data-do=home]").click();
   const row = "#bwc-pwa-banner";
-  const simulate = async page => page.evaluate(() => {
+  const simulate = async (page, outcome = "accepted") => page.evaluate(outcome => {
     const event = new Event("beforeinstallprompt", {cancelable: true});
     event.prompt = async () => {
       window.promptCount = (window.promptCount || 0) + 1;
       window.userTap = navigator.userActivation.isActive && !document.querySelector("dialog[open]");
+      if (outcome === "expired") throw new Error("event expired");
     };
-    event.userChoice = Promise.resolve({outcome: "accepted"});
+    event.userChoice = Promise.resolve({outcome});
     window.dispatchEvent(event);
-  });
+  }, outcome);
   // Isolate native event timing from the browser used to run the test.
   const controlled = page => page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => {
+      const start = performance.now();
+      new MutationObserver(() => {
+        if (document.querySelector("#calendar-install[open]")) window.inviteTime ??= performance.now() - start;
+      }).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["open"]});
+    });
     window.addEventListener("beforeinstallprompt", e => {
       if (e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
@@ -112,6 +130,11 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await controlled(android);
     const fileCheck = async page => {
       await page.goto(file);
+      await expectInvite(page);
+      assert.equal(await page.locator(invite + " a").getAttribute("href"),
+        "https://tangyou.dongfengqi.top/" + scope + "/#install");
+      await cancel(page);
+      await page.reload();
       await noPopup(page);
       await profile(page);
       await simulate(page);
@@ -124,16 +147,16 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await fileCheck(android);
     await week(android);
     await android.goto(url);
-    await noPopup(android);
-    await profile(android);
-    assert.equal(await android.locator(row).count(), 0);
     await simulate(android);
+    await simulate(android);
+    await expectInvite(android);
     assert.equal(await android.evaluate(() => window.promptCount || 0), 0);
-    await android.locator("#bwc-pwa-install").tap();
+    await android.locator(invite + " footer button").last().tap();
     assert.ok(await android.evaluate(() => window.userTap && window.promptCount === 1));
     assert.equal(await android.locator(row).count(), 0);
     await android.reload();
     await simulate(android);
+    await noPopup(android);
     await profile(android);
     assert.equal(await android.locator(row).count(), 0);
     await home(android);
@@ -147,10 +170,10 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await fileCheck(desktop);
     await desktop.goto(url);
     await simulate(desktop);
-    await noPopup(desktop);
     await profile(desktop);
     await desktop.locator("[data-dismiss=bwc-pwa-banner]").click();
     await desktop.reload();
+    await noPopup(desktop);
     await profile(desktop);
     await simulate(desktop);
     assert.equal(await desktop.locator(row).count(), 0);
@@ -178,7 +201,9 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     await controlled(first);
     await fileCheck(first);
     await first.goto(url);
-    await noPopup(first);
+    await expectInvite(first);
+    assert.match(await first.locator(invite).innerText(), /分享.*添加到主屏幕/);
+    await cancel(first);
     await profile(first);
     assert.equal(await first.locator("#bwc-pwa-banner, a.profile-link, a[href*=mobileconfig]").count(), 0);
     await home(first);
@@ -235,6 +260,55 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     assert.equal(await reopened.locator(row).count(), 0);
     await existing.close();
   }
+  // A late install event, an existing icon and a pending form must all win
+  // over the timer, without changing any calendar data.
+  const lite = origin + "/lite/";
+  const checks = await browser.newContext(phone);
+  checks.setDefaultTimeout(6000);
+  const edit = await checks.newPage();
+  await controlled(edit);
+  await edit.goto(lite);
+  await edit.locator("#fab").tap();
+  await edit.fill("[name=title]", "草稿保留");
+  await edit.waitForTimeout(2300);
+  assert.equal(await edit.locator(invite).count(), 0);
+  assert.equal(await edit.inputValue("[name=title]"), "草稿保留");
+  await edit.locator("#sheet [data-do=close]").first().tap();
+  await edit.locator(invite).waitFor();
+  await simulate(edit, "dismissed");
+  await edit.locator(invite + " footer button").last().tap();
+  await edit.reload();
+  await simulate(edit);
+  await noPopup(edit);
+  await edit.goto(origin + "/demo/#install");
+  await expectInvite(edit);
+  assert.equal(await edit.evaluate(() => location.hash), "");
+  await simulate(edit, "expired");
+  await edit.locator(invite + " footer button").last().tap();
+  await edit.locator(invite + " footer button:only-child").waitFor();
+  await edit.keyboard.press("Escape");
+  await edit.reload();
+  await noPopup(edit);
+  await checks.close();
+
+  const known = await browser.newPage(phone);
+  await controlled(known);
+  await known.addInitScript(() => {
+    Object.defineProperty(navigator, "getInstalledRelatedApps", {value: async () => [
+      {platform: "webapp", url: location.origin + "/lite/manifest.webmanifest"},
+    ]});
+  });
+  await known.goto(lite);
+  await simulate(known);
+  await profile(known);
+  await noPopup(known);
+  await known.goto(origin + "/demo/");
+  await expectInvite(known);
+  await known.evaluate(() => window.dispatchEvent(new Event("appinstalled")));
+  await known.locator(invite).waitFor({state:"detached"});
+  await known.reload();
+  await noPopup(known);
+  await known.close();
   // Both icons share one origin. Exported files and offline launches must
   // stay separate, and neither app may evict the other's cached home page.
   const shared = await browser.newContext(phone);
@@ -243,6 +317,8 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
   const titles = { lite: "正式版的安排", demo: "演示版的安排" };
   for (const [scope, title] of Object.entries(titles)) {
     await page.goto(origin + "/" + scope + "/");
+    await page.locator(invite).waitFor();
+    await cancel(page);
     await add(page, title);
     await page.locator("nav [data-do=profile]").tap();
     await page.waitForFunction(() => document.querySelector("#offlineState")?.textContent.includes("已可离线"));
@@ -252,7 +328,8 @@ test("file and web installation, all-day validation, concurrent tabs and cache r
     const chunks = [];
     for await (const chunk of stream) chunks.push(chunk);
     const file = Buffer.concat(chunks).toString();
-    assert.doesNotMatch(file, /<link rel="manifest"|beforeinstallprompt|ios[.]mobileconfig|desktop-invite/);
+    assert.doesNotMatch(file, /<link rel="manifest"|ios[.]mobileconfig|desktop-invite/);
+    assert.equal((file.match(/id="calendar-install-script"/g) || []).length, 1);
     const personal = JSON.parse(file.match(/<script id="seed" type="application\/json">([^<]+)</)[1]);
     assert.deepEqual(personal.items.map(item => item.title), [title]);
     assert.ok(file.includes('href="https://tangyou.dongfengqi.top/' + scope + '/"'));

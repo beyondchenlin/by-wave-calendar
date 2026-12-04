@@ -13,8 +13,22 @@ const variants = [
     description: "体验带有示例日程的糖友日历，可离线浏览和试用。" },
 ];
 
-// Export strips both the install handler and the web metadata from portable files.
-const banner = readFileSync(path.join(import.meta.dirname, "install.js"), "utf8").replaceAll("\r\n", "\n");
+// Keep the offline files self-contained and check that all variants use the same prompt.
+const installer = readFileSync(path.join(import.meta.dirname, "install.js"), "utf8").replaceAll("\r\n", "\n").trimEnd();
+function installBlock(scope) {
+  return '<script id="calendar-install-script" data-scope="' + scope + '">\n' + installer + '\n</script>\n';
+}
+
+function syncInstaller() {
+  for (const app of variants) {
+    const target = path.join(repo, "release", app.file);
+    const before = readFileSync(target, "utf8");
+    const clean = before.replace(/<script id="calendar-install-script"[^>]*>[\s\S]*?<\/script>\r?\n/, "");
+    assert.equal(clean.match(/^<\/head>\r?$/gm)?.length, 1);
+    const output = clean.replace(/^<\/head>/m, () => installBlock(app.scope) + "</head>");
+    if (before !== output) writeFileSync(target, output);
+  }
+}
 
 function onlinePage(file, app) {
   const seed = JSON.parse(file.match(/<script id="seed" type="application\/json">([^<]+)<\/script>/)?.[1]);
@@ -30,10 +44,12 @@ function onlinePage(file, app) {
     + '<meta name="apple-mobile-web-app-title" content="' + app.label + '">'
     + '<meta name="apple-mobile-web-app-capable" content="yes">'
     + '<meta name="apple-mobile-web-app-status-bar-style" content="default">'
-    + '<script>' + banner + '</script><!--/WEB-->\n';
+    + '<!--/WEB-->\n';
+  const block = installBlock(app.scope);
+  assert.ok(file.includes(block), "Run node scripts/tangyou-mobile/build.mjs --sync-installer");
   const page = file.replace("connect-src 'none';", "connect-src 'self'; manifest-src 'self'; worker-src 'self';")
     .replace("img-src data:", "img-src 'self' data:")
-    .replace("</head>", () => head + "</head>");
+    .replace(block, () => head + block);
   assert.ok(page.includes(head) && page.includes("worker-src 'self'"));
   if (!demo) return page;
   // Keep the live demo's existing store separate from the file and Lite.
@@ -58,6 +74,8 @@ export function build(source = path.join(repo, "release")) {
     });
     const manifest = JSON.stringify({
       id: site, scope: site, start_url: site, display: "standalone",
+      related_applications: [{ platform: "webapp", url: site + "manifest.webmanifest",
+        id: "https://tangyou.dongfengqi.top" + site }],
       name: scope === "lite" ? "糖友日历 · 单机版" : label, short_name: label, lang: "zh-CN",
       background_color: "#f5f6f8", theme_color: "#f5f6f8", description: app.description, icons,
     }, null, 2);
@@ -74,6 +92,11 @@ export function build(source = path.join(repo, "release")) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv.includes("--sync-installer")) {
+    syncInstaller();
+    build();
+    process.exit(0);
+  }
   const destination = path.join(repo, ".local", "mobile-site");
   for (const [name, bytes] of build()) {
     const file = path.join(destination, name);
